@@ -202,7 +202,7 @@ hacer commit para poder volver atrás. El `.ai` sigue siendo la fuente.
 
 **Fondo nuevo (3 dic):** el relieve del PNG bajó 40 px y se movió 60 px a la izquierda
 (mismo tamaño); las ilustraciones quedaron en su lugar y el fondo ya no trae el logo de FDR
-ni el halo rojo. Para que el SVG calce sin reexportar, sus capas `territorio-borde`,
+ni el halo rojo (el logo se recuperó en el PNG del 3 dic, 15:00). Para que el SVG calce sin reexportar, sus capas `territorio-borde`,
 `concesiones`, `rios` y `poblados` van envueltas en `<g class="ap-desplazado"
 transform="translate(-60 40)">` (script `scripts/ap/desplazar-svg.py`). **Al reexportar
 desde Illustrator**: mover esas 4 capas X −60 · Y +40 en el .ai; el SVG nuevo ya no necesita

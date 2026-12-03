@@ -17,13 +17,7 @@
 /* ─── 4 indicadores ─────────────────────────────────────────────────────── */
 
 .diptico__stats.diptico__stats--ap {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-@media (max-width: 767px) {
-  .diptico__stats.diptico__stats--ap {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .stat--porcentaje .stat__valor {
@@ -46,16 +40,13 @@
   transition: width 600ms ease;
 }
 
-/* ─── 4 datos flotando sobre el banner ─────────────────────────────────────
- * Escritorio: grilla 2×2 en posición ABSOLUTA arriba a la derecha del banner;
- * el banner conserva su altura de siempre. Cifras compactas (18 px) con
- * etiquetas cortas en una línea (.stat__label-corta); la etiqueta larga queda
- * para lectores de pantalla y para móvil.
- * El kicker y el título se limitan en ancho para no pasar bajo la grilla.
- * Respaldo: si la columna derecha es muy angosta (<432 px de contenido), la
- * grilla deja de flotar y va en el flujo, debajo del título.
- * Móvil (≤767px): render-ap.js la saca debajo del banner, como antes.
- * Medidas acordadas con especialistas (arte, UX, frontend), 20 nov 2026.
+/* ─── 4 datos en una fila debajo del banner ────────────────────────────────
+ * Antes (20 nov) flotaban en 2×2 sobre la foto del banner; desde el 3 dic van
+ * fuera del banner, en una fila de 4 recuadros oscuros (2×2 en móvil), como en
+ * la Parte I. El recuadro conserva el estilo del que estaba sobre la foto:
+ * fondo verde muy oscuro, filete claro, cifra blanca y % en verde claro.
+ * Etiquetas cortas en escritorio (.stat__label-corta); la larga queda para
+ * lectores de pantalla y para móvil.
  * ─────────────────────────────────────────────────────────────────────────── */
 .diptico__header--ap::before {
   content: '';
@@ -69,105 +60,83 @@
       rgba(0, 0, 0, 0) 75%);
 }
 
+.diptico__header--ap .diptico__titulo {
+  text-wrap: balance;
+}
+
 .stat__label-corta { display: none; }
 
-@media (min-width: 768px) {
-  .diptico__info {
-    container-type: inline-size;
-    container-name: info;
-  }
+.diptico .diptico__stats.diptico__stats--ap {
+  --ap-acento-stat: #8fd0a6;
+  gap: 8px;
+  margin-bottom: 1.75rem;             /* sin tocar el margin-top de móvil (diptico.css) */
+}
 
-  .diptico__header--ap {
-    --stats-w: clamp(256px, 40cqi, 284px);
-  }
+.diptico .diptico__stats--ap .stat {
+  min-width: 0;
+  padding: 10px 12px;
+  background: #13261c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(10, 30, 20, 0.12);
+}
 
-  .diptico__header--ap .diptico__stats.diptico__stats--ap {
-    position: absolute;
-    z-index: 2;
-    top: calc(2.5rem + 12px);         /* el header está subido 2.5rem (diptico.css) */
-    right: 2rem;
-    width: var(--stats-w);
-    margin: 0;
+.diptico .diptico__stats--ap .stat__valor {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.diptico .diptico__stats--ap .stat__label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.diptico__stats--ap .stat__barra {
+  height: 3px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* La fila de 4 necesita ~520 px de columna; más angosta (tablet), 2×2 */
+.diptico__info {
+  container-type: inline-size;
+  container-name: info;
+}
+
+@media (max-width: 767px) {
+  .diptico .diptico__stats.diptico__stats--ap {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
   }
+}
 
-  /* El título no pasa por debajo de la grilla */
-  .diptico__header--ap .diptico__kicker,
-  .diptico__header--ap .diptico__titulo-fila {
-    max-width: calc(100% - var(--stats-w) - 1rem);
+@container info (max-width: 520px) {
+  .diptico .diptico__stats.diptico__stats--ap {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .diptico__header--ap .diptico__titulo {
-    text-wrap: balance;
-  }
-
-  .diptico .diptico__header--ap .stat {
-    padding: 6px 9px;
-    background: rgba(10, 18, 14, 0.6);
-    -webkit-backdrop-filter: blur(10px) brightness(0.8);
-    backdrop-filter: blur(10px) brightness(0.8);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 8px;
-  }
-
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .diptico .diptico__header--ap .stat { background: rgba(10, 18, 14, 0.8); }
-  }
-
-  .diptico .diptico__header--ap .stat__valor {
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1;
-    margin-bottom: 3px;
-    font-variant-numeric: tabular-nums;
-    color: #fff;
-  }
-
-  .diptico .diptico__header--ap .stat__label {
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.2;
+@media (min-width: 768px) {
+  .diptico .diptico__stats--ap .stat__label {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: rgba(255, 255, 255, 0.85);
   }
 
-  .diptico__header--ap .stat__label-corta { display: inline; }
+  .diptico__stats--ap .stat__label-corta { display: inline; }
 
-  .diptico__header--ap .stat__label-larga {          /* solo lectores de pantalla */
+  .diptico__stats--ap .stat__label-larga {          /* solo lectores de pantalla */
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-
-  .diptico__header--ap .stat__barra {
-    height: 3px;
-    margin-top: 4px;
-    background: rgba(255, 255, 255, 0.22);
-  }
-}
-
-/* Respaldo: columna muy angosta → la grilla va en el flujo, debajo del título */
-@container info (max-width: 432px) {
-  .diptico__header--ap .diptico__stats.diptico__stats--ap {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: 100%;
-  }
-
-  .diptico__header.diptico__header--ap {
-    flex-wrap: wrap;
-  }
-
-  .diptico__header--ap .diptico__kicker,
-  .diptico__header--ap .diptico__titulo-fila {
-    max-width: none;
   }
 }
 
@@ -180,40 +149,8 @@
   gap: 1.25rem;
 }
 
+.ficha[hidden],
 .ficha [hidden] { display: none !important; }
-
-/* Datos legales en una fila de 3 (flex); si hay un 4.º (RAMSAR) o la
- * columna es angosta, pasan a la línea siguiente. */
-.ficha__datos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  margin: 0;
-  padding: 0.5rem 0;                       /* antes 1rem */
-  border-top: 0.5px solid rgba(255, 255, 255, 0.15);
-  border-bottom: 0.5px solid rgba(255, 255, 255, 0.15);
-}
-
-.ficha__datos > div {
-  flex: 1 1 150px;
-  min-width: 0;
-}
-
-.ficha__datos dt {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(190, 225, 205, 0.65);
-  margin-bottom: 0.2rem;
-}
-
-.ficha__datos dd {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: rgba(235, 250, 240, 0.95);
-}
 
 .ficha__titulo {
   font-size: 11px;
@@ -222,28 +159,6 @@
   text-transform: uppercase;
   color: var(--ap-acento);
   margin-bottom: 0.5rem;
-}
-
-.ficha__chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ficha__chips li {
-  font-size: 12px;
-  line-height: 1.3;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(143, 208, 166, 0.14);
-  color: rgba(235, 250, 240, 0.95);
-}
-
-.ficha__chips--impacto li {
-  background: rgba(215, 98, 14, 0.18);
 }
 
 .ficha__enlaces {
@@ -268,13 +183,10 @@
   background: rgba(143, 208, 166, 0.15);
 }
 
-/* ─── Ecosistemas e impactos en el panel del mapa ──────────────────────────
- * Van dentro de .diptico__concesiones--mapa, encima de "Detalle de
- * concesiones" (templates/diptico-ap.html), SIN fondo ni título: quedan
- * directamente sobre el mapa, como una leyenda. El fondo blanco del panel
- * pasa a .ap-concesiones-card, que envuelve solo el detalle de concesiones.
- * Una sola copia en la página (ya no están en la columna derecha).
- * Al plegar la lista de concesiones, esta sección sigue visible.
+/* ─── Detalle de concesiones en el panel del mapa ──────────────────────────
+ * El contenedor queda transparente; el fondo va en .ap-concesiones-card.
+ * (Las etiquetas de ecosistemas e impactos que iban encima se quitaron el
+ * 3 dic 2026: repetían el texto de concesión minera.)
  * ─────────────────────────────────────────────────────────────────────────── */
 @media (min-width: 768px) {
   .diptico__concesiones--mapa {
@@ -296,77 +208,18 @@
   }
 }
 
-.ap-riesgos[hidden] { display: none !important; }
-
-.ap-riesgos {
-  margin: 0 0 10px;
-}
-
-/* halo blanco solo en los títulos (no tienen fondo y pasan sobre las ilustraciones) */
-.ap-riesgos .ficha__titulo {
-  text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 6px #fff;
-}
-
-.ap-riesgos__columnas {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 16px;
-}
-
-/* Si solo hay uno de los dos bloques, ocupa todo el ancho */
-.ap-riesgos__columnas:has(> .ficha__bloque[hidden]) {
-  grid-template-columns: 1fr;
-}
-
-.ap-riesgos .ficha__bloque[hidden] { display: none; }
-
-.ap-riesgos .ficha__titulo {
-  font-size: 9.5px;
-  margin-bottom: 4px;
-  color: #2e6b3e;                          /* verde oscuro: 6.3:1 sobre blanco */
-}
-
-.ap-riesgos .ficha__bloque:has(.ficha__chips--impacto) .ficha__titulo {
-  color: #9a4a00;                          /* naranja oscuro: 6.1:1 sobre blanco */
-}
-
-.ap-riesgos .ficha__chips {
-  gap: 4px;
-}
-
-.ap-riesgos .ficha__chips li {
-  font-size: 11px;
-  line-height: 1.25;
-  padding: 2px 8px;
-  background: rgba(255, 255, 255, 0.8);   /* pastillas: blanco al 80 % */
-  color: #1f3d2a;
-  border: 1px solid rgba(46, 107, 62, 0.55);
-}
-
-.ap-riesgos .ficha__chips--impacto li {
-  background: rgba(255, 255, 255, 0.8);
-  color: #6e3500;
-  border-color: rgba(154, 74, 0, 0.55);
-}
-
-/* Pantallas bajas: más compacto para no tapar el mapa */
-@media (min-width: 768px) and (max-height: 760px) {
-  .ap-riesgos { margin-bottom: 8px; }
-  .ap-riesgos .ficha__chips li { font-size: 10.5px; padding: 1px 7px; }
-}
-
-/* Móvil: el panel ya va debajo del mapa; una columna y un filete de separación */
-@media (max-width: 767px) {
-  .ap-riesgos__columnas { grid-template-columns: 1fr; }
-  .ap-riesgos {
-    padding-bottom: 10px;
-    border-bottom: 0.5px solid rgba(31, 61, 42, 0.25);
-  }
-}
-
 @media print {
   .ap-concesiones-card { background: #fff; backdrop-filter: none; }
-  .ap-riesgos { break-inside: avoid; }
+
+  /* Sin fondos al imprimir: cifras oscuras sobre blanco */
+  .diptico .diptico__stats--ap .stat {
+    background: #fff;
+    border-color: #ccc;
+    box-shadow: none;
+  }
+  .diptico .diptico__stats--ap .stat__valor,
+  .diptico .diptico__stats--ap .stat__label { color: #1c2b24; }
+  .diptico__stats--ap { --ap-acento-stat: #205736; }
 }
 
 /* ─── Ajustes de la columna derecha (solo Parte II) ─────────────────────── */
@@ -523,11 +376,6 @@
     #f2f4f2;
 }
 
-/* Las cifras sobre el banner (vidrio oscuro) conservan el verde claro */
-.diptico--info-claro .diptico__header--ap .diptico__stats--ap {
-  --ap-acento-stat: #8fd0a6;
-}
-
 /* Textos con color fijo del tema verde → oscuros (especificidad 0,4,0) */
 .diptico.diptico--tema-verde.diptico--info-claro .diptico__narrativa {
   color: #1c2b24;
@@ -544,20 +392,6 @@
 }
 
 .diptico.diptico--tema-verde.diptico--info-claro .concesion-minera-body {
-  color: #1c2b24;
-}
-
-/* Ficha legal */
-.diptico--info-claro .ficha__datos {
-  border-top-color: var(--ap-filete);
-  border-bottom-color: var(--ap-filete);
-}
-
-.diptico--info-claro .ficha__datos dt {
-  color: #3d4d45;
-}
-
-.diptico--info-claro .ficha__datos dd {
   color: #1c2b24;
 }
 
@@ -587,29 +421,4 @@
 .diptico--info-claro .atlas-nav select:focus-visible {
   outline: 2px solid #205736;
   outline-offset: 2px;
-}
-
-/* Móvil: las 4 cifras van debajo del banner → tarjetas blancas */
-@media (max-width: 767px) {
-  .diptico.diptico--tema-verde.diptico--info-claro .stat {
-    background: #fff;
-    border: 1px solid rgba(32, 87, 54, 0.15);
-  }
-
-  .diptico.diptico--tema-verde.diptico--info-claro .stat__valor {
-    color: #17402a;
-  }
-
-  .diptico.diptico--tema-verde.diptico--info-claro .stat__label {
-    color: #3d4d45;
-  }
-
-  .diptico--info-claro .diptico__stats--ap {
-    --ap-acento-stat: #2f7a4c;
-  }
-
-  .diptico--info-claro .stat__barra {
-    background: rgba(32, 87, 54, 0.15);
-  }
-
 }

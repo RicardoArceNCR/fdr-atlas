@@ -58,12 +58,12 @@ Prefijo `ap-` en todos los ids y carpetas para no chocar con los números de la 
 |---|---|
 | Categoría de manejo arriba del nombre (Reserva Natural, Humedal…) | `categoria` |
 | 4.º indicador: **% de superficie concesionada** con barra | `stats.porcentaje` |
-| Ficha legal: creación, ley/decreto, Reserva de Biosfera, RAMSAR | `ficha` |
-| Ecosistemas en riesgo e impactos como etiquetas, **en el panel del mapa** ("En esta área", encima de Detalle de concesiones; ya no en la columna derecha) | `ecosistemas`, `impactos`, `.ap-riesgos` en `css/ap.css` |
-| Los 4 datos en grilla 2×2 absoluta arriba a la derecha del banner (el banner no cambia de alto); etiquetas cortas en escritorio, largas en móvil y para lectores; degradado negro desde abajo | `.diptico__header--ap` y `.stat__label-corta` en `css/ap.css`, `initStatsEnBanner()` en render-ap.js |
+| Ficha legal (creación, ley/decreto, Biosfera, RAMSAR): **ya no se muestra** desde el 3 dic (repetía el texto descriptivo); los datos siguen en `ficha` | `ficha` |
+| Ecosistemas en riesgo e impactos: **ya no se muestran** como etiquetas desde el 3 dic (repetían el texto de Concesión minera); los datos siguen en los campos | `ecosistemas`, `impactos` |
+| Los 4 datos en una fila de 4 recuadros oscuros **debajo** del banner (2×2 si la columna mide menos de 520 px y en móvil); etiquetas cortas en escritorio, largas en móvil y para lectores | `.diptico__stats--ap` en `css/ap.css` |
 | Columna derecha en fondo claro con ramas (`img/fondos/fondo-info-claro.webp`, fuente `img/temp/mpas-reservas-2.png`); quitar `fondo_info` de COMUNES vuelve al verde oscuro | `fondo_info` en COMUNES, `.diptico--info-claro` en `css/ap.css` |
 | Poblados como triángulos (se construyen desde el círculo del SVG: el círculo queda inscrito) | `poblados_a_triangulos()` y `TRIANGULO_POBLADO.escala` en render-ap.js |
-| Ficha legal en una fila de 3 (flex; un 4.º dato pasa abajo) | `.ficha__datos` en `css/ap.css` |
+| Subtítulo del banner: solo la ubicación (departamento / región); los pueblos ya no se repiten ahí | `ubicacion`, `renderHeader()` |
 | Banner propio de la Parte II | `COMUNES.banner` → `img/banners/banner-ap.webp` |
 | Brillo de los ríos en bucle: 3 vetas con ritmo y respiración propios | `aplicarBrilloRios()` en render-ap.js, `#rios-brillo` en `css/ap.css` |
 | Enlaces "Ver también en la Parte I" | `territorios_relacionados` |
@@ -199,6 +199,14 @@ hacer commit para poder volver atrás. El `.ai` sigue siendo la fuente.
 | Logo encimado | Texto "FUNDACIÓN DEL RÍO" en el SVG + logo flotante de la página + logo en el fondo | El logo queda solo en el fondo PNG: se borró el texto del SVG y el `<img id="header-logo">` de `templates/diptico-ap.html` |
 | Borde de la concesión sin color del país | `border-…` era un grupo con un trazado de color propio | Desagrupar: el id va en el trazado |
 | Límite de grosor desigual | Expand convierte el trazo en forma rellena | No usar Expand; trazo normal de 3.3 px |
+
+**Fondo nuevo (3 dic):** el relieve del PNG bajó 40 px y se movió 60 px a la izquierda
+(mismo tamaño); las ilustraciones quedaron en su lugar y el fondo ya no trae el logo de FDR
+ni el halo rojo (el logo se recuperó en el PNG del 3 dic, 15:00). Para que el SVG calce sin reexportar, sus capas `territorio-borde`,
+`concesiones`, `rios` y `poblados` van envueltas en `<g class="ap-desplazado"
+transform="translate(-60 40)">` (script `scripts/ap/desplazar-svg.py`). **Al reexportar
+desde Illustrator**: mover esas 4 capas X −60 · Y +40 en el .ai; el SVG nuevo ya no necesita
+la envoltura.
 
 **Versión instalada (20 nov):** SVG de las 18:44 y fondo de las 18:43, que ya trae el logo de FDR (el fondo trae un halo
 rojo fijo alrededor de la concesión; el SVG, una flecha curva en el mapa de ubicación). Límite como trazo

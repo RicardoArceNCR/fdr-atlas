@@ -9,19 +9,6 @@
       </div>
 
       <div class="diptico__concesiones diptico__concesiones--mapa">
-        <!-- Parte II: ecosistemas e impactos del área, junto al mapa (una sola copia en la página) -->
-        <section class="ap-riesgos" id="ap-riesgos" aria-label="Ecosistemas e impactos del área">
-          <div class="ap-riesgos__columnas">
-            <div class="ficha__bloque">
-              <div class="ficha__titulo">Ecosistemas en riesgo</div>
-              <ul class="ficha__chips" id="ficha-ecosistemas"></ul>
-            </div>
-            <div class="ficha__bloque">
-              <div class="ficha__titulo">Impactos señalados</div>
-              <ul class="ficha__chips ficha__chips--impacto" id="ficha-impactos"></ul>
-            </div>
-          </div>
-        </section>
         <div class="ap-concesiones-card">
           <button class="diptico__seccion-titulo diptico__toggle-concesiones" type="button">
             Detalle de concesiones
@@ -48,29 +35,28 @@
             <select class="diptico__titulo-selector" id="nav-contador" aria-label="Ir a otra área protegida"
               title="Elegir otra área protegida"></select>
           </div>
-          <p class="diptico__subtitulo" id="pueblos-text"></p>
+          <p class="diptico__subtitulo" id="ubicacion-text"></p>
         </div>
-        <!-- Cifras: van DESPUÉS del título en el DOM (orden de lectura). En escritorio
-             flotan arriba a la derecha del banner (position absolute, css/ap.css);
-             en móvil render-ap.js las mueve debajo del banner (initStatsEnBanner). -->
-        <div class="diptico__stats diptico__stats--ap" role="group" aria-label="Cifras del área">
-          <div class="stat">
-            <div class="stat__valor" id="stat-ha-area"></div>
-            <div class="stat__label"><span class="stat__label-larga">Ha. del área protegida</span><span class="stat__label-corta" aria-hidden="true">Ha protegidas</span></div>
-          </div>
-          <div class="stat">
-            <div class="stat__valor" id="stat-concesiones"></div>
-            <div class="stat__label"><span class="stat__label-larga">Concesiones</span><span class="stat__label-corta" aria-hidden="true">Concesiones</span></div>
-          </div>
-          <div class="stat">
-            <div class="stat__valor" id="stat-ha-concesiones"></div>
-            <div class="stat__label"><span class="stat__label-larga">Concesionadas (ha)</span><span class="stat__label-corta" aria-hidden="true">Ha concesionadas</span></div>
-          </div>
-          <div class="stat stat--porcentaje">
-            <div class="stat__valor" id="stat-porcentaje"></div>
-            <div class="stat__label"><span class="stat__label-larga">De su superficie concesionada</span><span class="stat__label-corta" aria-hidden="true">% concesionado</span></div>
-            <div class="stat__barra" aria-hidden="true"><span id="stat-porcentaje-barra"></span></div>
-          </div>
+      </div>
+
+      <!-- Cifras: una fila de 4 recuadros debajo del banner (2×2 en móvil). -->
+      <div class="diptico__stats diptico__stats--ap" role="group" aria-label="Cifras del área">
+        <div class="stat">
+          <div class="stat__valor" id="stat-ha-area"></div>
+          <div class="stat__label"><span class="stat__label-larga">Ha. del área protegida</span><span class="stat__label-corta" aria-hidden="true">Ha protegidas</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat__valor" id="stat-concesiones"></div>
+          <div class="stat__label"><span class="stat__label-larga">Concesiones</span><span class="stat__label-corta" aria-hidden="true">Concesiones</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat__valor" id="stat-ha-concesiones"></div>
+          <div class="stat__label"><span class="stat__label-larga">Concesionadas (ha)</span><span class="stat__label-corta" aria-hidden="true">Ha concesionadas</span></div>
+        </div>
+        <div class="stat stat--porcentaje">
+          <div class="stat__valor" id="stat-porcentaje"></div>
+          <div class="stat__label"><span class="stat__label-larga">De su superficie concesionada</span><span class="stat__label-corta" aria-hidden="true">% concesionado</span></div>
+          <div class="stat__barra" aria-hidden="true"><span id="stat-porcentaje-barra"></span></div>
         </div>
       </div>
 
@@ -82,7 +68,6 @@
       </div>
 
       <section class="ficha" id="ficha-area" aria-label="Ficha del área protegida">
-        <dl class="ficha__datos" id="ficha-datos"></dl>
         <div class="ficha__bloque">
           <div class="ficha__titulo">Ver también en la Parte I</div>
           <div class="ficha__enlaces" id="ficha-relacionados"></div>

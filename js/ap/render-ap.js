@@ -5,10 +5,10 @@
  * aquel archivo). Cambios respecto al original:
  *   · datos desde ./data-areas-protegidas.js
  *   · template ../../templates/diptico-ap.html (4 indicadores + ficha)
- *   · cabecera: categoría como kicker, ubicación · pueblos como subtítulo
+ *   · cabecera: categoría como kicker, ubicación como subtítulo
  *   · indicador nuevo: % de superficie concesionada (con barra)
- *   · ficha: creación, instrumento legal, reserva de biosfera, RAMSAR,
- *     ecosistemas, impactos y enlaces a la Parte I
+ *   · ficha: enlaces a la Parte I (la ficha legal y las etiquetas de
+ *     ecosistemas/impactos se quitaron el 3 dic 2026 porque repetían el texto)
  *   · país nuevo: reino-unido
  *   · navegación dentro de areas-protegidas/, numeración propia de cada área
  */
@@ -90,7 +90,6 @@ async function init() {
     renderInsets(territorio);
     renderFicha(territorio);
     initToggleConcesiones();
-    initStatsEnBanner();
     initNavegacion();
   } catch (err) {
     console.error(err);
@@ -100,17 +99,17 @@ async function init() {
 function renderHeader(t) {
   const regionEl = document.getElementById("region-text");
   const tituloEl = document.getElementById("titulo-text");
-  const pueblosEl = document.getElementById("pueblos-text");
+  const ubicacionEl = document.getElementById("ubicacion-text");
   const descEl = document.getElementById("descripcion-text");
   const headerEl = document.getElementById("diptico-header");
   const logoEl = document.getElementById("header-logo");
 
   if (regionEl) regionEl.textContent = t.categoria || "";
   if (tituloEl) tituloEl.textContent = t.nombre || "Área protegida";
-  if (pueblosEl) {
-    const pueblos = Array.isArray(t.pueblos) && t.pueblos.length
-      ? `Pueblos ${t.pueblos.join(", ")}` : "";
-    pueblosEl.textContent = [t.ubicacion, pueblos].filter(Boolean).join(" · ");
+  // Solo dónde está el área (los pueblos ya los nombra el texto descriptivo)
+  if (ubicacionEl) {
+    ubicacionEl.textContent = t.ubicacion || "";
+    ubicacionEl.hidden = !t.ubicacion;
   }
   document.title = `Atlas Parte II - ${t.numero} ${t.categoria || ""} ${t.nombre}`.replace(/\s+/g, " ");
 
@@ -560,38 +559,17 @@ function renderFicha(t) {
   const ficha = document.getElementById("ficha-area");
   if (!ficha) return;
 
-  const filas = [
-    ["Creación", t.ficha?.creacion],
-    ["Marco legal", t.ficha?.instrumento],
-    ["Reserva de Biosfera", t.ficha?.biosfera],
-    ["Convención RAMSAR", t.ficha?.ramsar],
-  ].filter(([, v]) => v);
-
-  const dl = document.getElementById("ficha-datos");
-  if (dl) {
-    dl.innerHTML = filas.map(([k, v]) => `<div><dt>${k}</dt><dd>${escapeHtml(v)}</dd></div>`).join("");
-    dl.hidden = filas.length === 0;
-  }
-
-  const chips = (id, items) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const bloque = el.closest(".ficha__bloque");
-    if (!items || !items.length) { if (bloque) bloque.hidden = true; return; }
-    el.innerHTML = items.map(i => `<li>${escapeHtml(i)}</li>`).join("");
-  };
-  chips("ficha-ecosistemas", t.ecosistemas);
-  chips("ficha-impactos", t.impactos);
-  // Si el área no tiene ni ecosistemas ni impactos, no se muestra la sección del panel
-  const riesgos = document.getElementById("ap-riesgos");
-  if (riesgos) riesgos.hidden = !(t.ecosistemas?.length || t.impactos?.length);
-
+  // La ficha legal (creación, marco legal, biosfera, RAMSAR) y las etiquetas de
+  // ecosistemas e impactos ya no se muestran: repetían el texto descriptivo y el
+  // de concesión minera. Los datos siguen en data-areas-protegidas.js.
   const rel = document.getElementById("ficha-relacionados");
   if (rel) {
     const bloque = rel.closest(".ficha__bloque");
     const items = t.territorios_relacionados || [];
-    if (!items.length) { if (bloque) bloque.hidden = true; }
-    else {
+    if (!items.length) {
+      if (bloque) bloque.hidden = true;
+      ficha.hidden = true;          // sin enlaces, la ficha queda vacía
+    } else {
       rel.innerHTML = items.map(r =>
         `<a class="ficha__enlace" href="../../atlas/${r.id}/index.html">Territorio ${escapeHtml(r.nombre)} <span aria-hidden="true">→</span></a>`
       ).join("");
@@ -616,25 +594,6 @@ function renderInsets(t) {
       container.appendChild(el);
     });
   }
-}
-
-/* Los 4 datos van dentro del banner en escritorio (absolutos arriba a la
- * derecha, ver css/ap.css); en móvil (≤767px) se colocan justo después del
- * banner, como en la Parte I. */
-function initStatsEnBanner() {
-  const header = document.getElementById("diptico-header");
-  const stats = document.querySelector(".diptico__stats--ap");
-  if (!header || !stats) return;
-  const movil = window.matchMedia("(max-width: 767px)");
-  const ubicar = () => {
-    if (movil.matches) {
-      if (stats.parentElement === header) header.after(stats);
-    } else if (stats.parentElement !== header) {
-      header.append(stats);   // después del título: orden de lectura correcto
-    }
-  };
-  ubicar();
-  movil.addEventListener("change", ubicar);
 }
 
 function initToggleConcesiones() {

@@ -141,8 +141,9 @@ def main():
     mm = Matrix(f'translate({-(bx0 + bx1) / 2},{-(by0 + by1) / 2})') * Matrix(f'scale({k})') * Matrix(f'translate({MINI_CX},{MINI_CY})')
     sil = Path(borde) * mm
     sil.reify()
-    s = re.sub(r'(<path id="territorio-borde1" data-name="territorio-borde" class="st21" d=")[^"]*',
-               r'\g<1>' + redondear(sil.d()), s, count=1)
+    # id propio: si en Illustrator se reordenan capas, «territorio-borde» no debe caer en el minimapa
+    s = re.sub(r'<path id="territorio-borde1" data-name="territorio-borde" class="st21" d="[^"]*"',
+               f'<path id="ubicacion-borde" class="st21" d="{redondear(sil.d())}"', s, count=1)
 
     # Flecha: del círculo al punto del límite más cercano al minimapa
     import math
@@ -154,8 +155,7 @@ def main():
     ang = math.atan2(ey - cy1, ex - cx1)
     h1 = (ex - 14 * math.cos(ang - 0.45), ey - 14 * math.sin(ang - 0.45))
     h2 = (ex - 14 * math.cos(ang + 0.45), ey - 14 * math.sin(ang + 0.45))
-    flecha = (f'<path class="st42" d="M{ax:.1f},{ay:.1f}Q{cx1:.1f},{cy1:.1f} {ex:.1f},{ey:.1f}" '
-              f'style="fill:none;stroke:#202020;stroke-width:3.2px"/>\n      '
+    flecha = (f'<path class="st46" d="M{ax:.1f},{ay:.1f}Q{cx1:.1f},{cy1:.1f} {ex:.1f},{ey:.1f}"/>\n      '
               f'<path class="st42" d="M{ex:.1f},{ey:.1f}L{h1[0]:.1f},{h1[1]:.1f}L{h2[0]:.1f},{h2[1]:.1f}Z"/>')
     s = re.sub(r'<path class="st42" d="[^"]*"/>', flecha, s, count=1)
 
@@ -164,9 +164,13 @@ def main():
     s = s.replace('<path class="st39" d="M0,0h779.9l-35.6,70.2c-9,17.7-27.3,28.9-47.4,28.9H0V0Z"/>',
                   '<path class="st39" d="M0,0h620l-30,59.6c-7.6,15-23.2,24.4-40.2,24.4H0V0Z"/>', 1)
     s = s.replace('<text class="st19" transform="translate(42.2 42)">',
-                  '<text class="st19" style="font-size:25px" transform="translate(42.2 40)">', 1)
+                  '<text class="st19" transform="translate(42.2 40)">', 1)
+    # Sin estilos en línea (Illustrator los convierte igual): .st19 solo lo usa el título.
+    s = s.replace('.st19 {\n        font-size: 32px;', '.st19 {\n        font-size: 25px;', 1)
+    s = s.replace('    </style>', '      .st46 {\n        fill: none;\n        stroke: #202020;\n        stroke-width: 3.2px;\n      }\n    </style>', 1)
+    # x explícita como en Bosawás (358.6 a 32 px → 280.2 a 25 px), para que no dependa de la fuente instalada
     s = s.replace(f'<tspan class="st36" x="0" y="38.4">de la Reserva Natural </tspan><tspan class="st37" x="358.6" y="38.4">{NOMBRE_TITULO}</tspan>',
-                  f'<tspan class="st36" x="0" y="30">de la Reserva Natural </tspan><tspan class="st37" y="30">{NOMBRE_TITULO}</tspan>', 1)
+                  f'<tspan class="st36" x="0" y="30">de la Reserva Natural </tspan><tspan class="st37" x="280.2" y="30">{NOMBRE_TITULO}</tspan>', 1)
 
     # 9) La punta este de la reserva cae donde va la leyenda de países: bajarla 130 px.
     BAJA = 130
@@ -175,6 +179,7 @@ def main():
     s = s.replace('translate(807.1 350.2)', f'translate(807.1 {350.2 + BAJA:.1f})', 1)
 
     assert 'h620l' in s and f'translate(0 {BAJA})' in s and 'y="30">' + NOMBRE_TITULO in s, 'no se aplicó un ajuste de título/leyenda'
+    assert 'font-size: 25px' in s and '.st46 {' in s and 'id="ubicacion-borde"' in s and 'style="' not in s, 'quedó un estilo en línea o falta un ajuste'
     assert 'ap-desplazado' not in s, 'quedó un grupo desplazado de Bosawás'
     assert 'la-diabla' not in s, 'quedó una concesión de Bosawás'
     SALIDA.parent.mkdir(parents=True, exist_ok=True)

@@ -80,7 +80,7 @@ Sigue el orden del documento de contenido de FDR, agrupado por región:
 
 | Sección | Áreas |
 |---|---|
-| Reserva de Biosfera Río San Juan y Caribe Sur | 01 Indio Maíz · 02 Cerro Silva · 03 Humedales de Bluefields · 04 Río San Juan |
+| Reserva de Biosfera Río San Juan y Caribe Sur | 01 Indio Maíz · 02 Cerro Silva · 03 Humedales de Bluefields · 04 Río San Juan · **19 Serranías de Yolaina** (se agregó al final para no renumerar) |
 | Región de Bosawás | **05 Bosawás** · 06 Bana Cruz · 07 Cola Blanca · 08 Pis Pis · 09 Saslaya |
 | Caribe Norte | 10 Yulu |
 | Macizos del norte: Matagalpa y Estelí | 11 Yucul · 12 Guabule · 13 Cerro Frío–La Cumplida · 14 Apante · 15 Yasika · 16 Arenal · 17 Quiabuc–Las Brisas |
@@ -222,6 +222,46 @@ línea antigua, que no calza.
 
 ---
 
+## Yolaina (19): mapa armado desde capas sueltas
+
+Ricardo dejó las capas exportadas por separado (`mapas-svg/ap-20/`: límite, lote, ríos y
+rayado, cada una en su artboard) y el fondo con logos (`mapas-raster/20/mpas-reservas.png`).
+`scripts/ap/armar-yolaina.py` las junta usando el SVG de Bosawás como plantilla y escribe
+`mapas-svg/ap-19-yolaina/desktop-ap-19-Yolaina.svg`. El calce sobre el fondo se calculó
+(lote sobre límite, ríos dentro del límite, límite sobre el relieve del `.ai` y ese relieve
+sobre el PNG). Cambios respecto a Bosawás por el fondo nuevo: título a 25 px y barra más
+corta (para no tapar el logo de Heinrich Böll) y leyenda de países 130 px más abajo (la punta
+este de la reserva cae donde iba). Sin comunidades: se quitó la leyenda «Símbolo de comunidad».
+
+**Editar en Illustrator.** El SVG de Yolaina se abre y se edita normal (necesita Poppins
+instalada). Desde que se edite en Illustrator, ese archivo pasa a ser el original: no volver a
+correr `armar-yolaina.py`, porque lo pisaría. Al guardar, Illustrator renombra clases y quita
+grupos vacíos (`poblado-marcadores`); la página lo tolera. Lo que tiene que conservar su nombre:
+`territorio-borde`, `rios`, `concesiones › china › lote-yolaina › area-main, area-main-hover,
+border-lote-yolaina (trazado, no grupo), area-hover-target`, y los `pais-*`.
+
+### Lo que aprendimos: la forma económica para el próximo mapa
+
+Lo caro de Yolaina no fue el mapa sino **reconstruir posiciones**: cada capa venía en su
+propio artboard y hubo que calcular el calce con scripts. En Illustrator eso ya está resuelto.
+
+1. Abrir `mapas-svg/ap-05-bosawas/desktop-ap-05-Bosawas.svg` (o el de Yolaina) y **Save As**
+   `desktop-ap-NN-Nombre.svg` en su carpeta: hereda título, leyenda, minimapa y nombres de capa.
+2. Poner el PNG de fondo nuevo en una capa bloqueada (X 0 · Y 0 · 927 × 980, 50 %).
+3. Pegar límite, lote y ríos **dentro de los grupos que ya existen** (vaciando los de la
+   plantilla) y escalarlos sobre el relieve. Renombrar el grupo del lote con su `svg_id`.
+4. Cambiar el nombre en el título y mover el círculo del minimapa.
+5. Borrar la capa del PNG y **Save As → SVG**.
+
+Si se prefiere exportar capas sueltas, que salgan **todas desde un mismo artboard 927 × 980**
+con el PNG en su lugar: así ya vienen alineadas y no hay que calcular nada.
+
+Mandar junto con los archivos: **número del área, nombre del lote y empresa**. Y dejar los
+logos del fondo fuera de la barra del título (arriba a la izquierda, hasta x ≈ 780 · y ≈ 100)
+y de la columna de la leyenda (x > 790 · y 330–760).
+
+---
+
 ## Pendientes
 
 **De FDR**
@@ -229,12 +269,13 @@ línea antigua, que no calza.
 - Qué territorios de la Parte I corresponden a cada área (por ahora solo los que nombra el texto: Rama y Kriol, Creole de Bluefields).
 - Texto de presentación de la Parte II (el actual es borrador, marcado en la página).
 - Descripción completa e imagen de Cerro Cumaica – Cerro Alegre.
+- Yolaina: nombre del lote y empresa; el texto dice 26.27 % pero 4,533.8 / 17,347.1 da 26.14 %; «producción turismo rural» (falta una palabra); confirmar el número (los archivos venían como «20»).
 - Correcciones al documento fuente: "suroeste" → sureste (Humedales de Bluefields); concordancias ("1 empresas mineras chinas"); "Bosawas" sin tilde.
 
 **De diseño**
 - Imagen de portada propia de la Parte II (hoy usa la de la Parte I).
 - Bandera / leyenda de Reino Unido en los SVG de Humedales de Bluefields (03) y Quiabuc (17).
-- Mapas de las 17 áreas restantes.
+- Mapas de las 17 áreas restantes (Bosawás y Yolaina ya tienen).
 
 **De publicación**
 - Los archivos de la Parte II no están en git todavía.

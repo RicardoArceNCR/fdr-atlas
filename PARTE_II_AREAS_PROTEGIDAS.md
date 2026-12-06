@@ -80,7 +80,7 @@ Sigue el orden del documento de contenido de FDR, agrupado por región:
 
 | Sección | Áreas |
 |---|---|
-| Reserva de Biosfera Río San Juan y Caribe Sur | 01 Indio Maíz · 02 Cerro Silva · 03 Humedales de Bluefields · 04 Río San Juan |
+| Reserva de Biosfera Río San Juan y Caribe Sur | 01 Indio Maíz · 02 Cerro Silva · 03 Humedales de Bluefields · 04 Río San Juan · **19 Serranías de Yolaina** (se agregó al final para no renumerar) |
 | Región de Bosawás | **05 Bosawás** · 06 Bana Cruz · 07 Cola Blanca · 08 Pis Pis · 09 Saslaya |
 | Caribe Norte | 10 Yulu |
 | Macizos del norte: Matagalpa y Estelí | 11 Yucul · 12 Guabule · 13 Cerro Frío–La Cumplida · 14 Apante · 15 Yasika · 16 Arenal · 17 Quiabuc–Las Brisas |
@@ -222,6 +222,19 @@ línea antigua, que no calza.
 
 ---
 
+## Yolaina (19): mapa armado desde capas sueltas
+
+Ricardo dejó las capas exportadas por separado (`mapas-svg/ap-20/`: límite, lote, ríos y
+rayado, cada una en su artboard) y el fondo con logos (`mapas-raster/20/mpas-reservas.png`).
+`scripts/ap/armar-yolaina.py` las junta usando el SVG de Bosawás como plantilla y escribe
+`mapas-svg/ap-19-yolaina/desktop-ap-19-Yolaina.svg`. El calce sobre el fondo se calculó
+(lote sobre límite, ríos dentro del límite, límite sobre el relieve del `.ai` y ese relieve
+sobre el PNG). Cambios respecto a Bosawás por el fondo nuevo: título a 25 px y barra más
+corta (para no tapar el logo de Heinrich Böll) y leyenda de países 130 px más abajo (la punta
+este de la reserva cae donde iba). Sin comunidades: se quitó la leyenda «Símbolo de comunidad».
+
+---
+
 ## Pendientes
 
 **De FDR**
@@ -229,12 +242,13 @@ línea antigua, que no calza.
 - Qué territorios de la Parte I corresponden a cada área (por ahora solo los que nombra el texto: Rama y Kriol, Creole de Bluefields).
 - Texto de presentación de la Parte II (el actual es borrador, marcado en la página).
 - Descripción completa e imagen de Cerro Cumaica – Cerro Alegre.
+- Yolaina: nombre del lote y empresa; el texto dice 26.27 % pero 4,533.8 / 17,347.1 da 26.14 %; «producción turismo rural» (falta una palabra); confirmar el número (los archivos venían como «20»).
 - Correcciones al documento fuente: "suroeste" → sureste (Humedales de Bluefields); concordancias ("1 empresas mineras chinas"); "Bosawas" sin tilde.
 
 **De diseño**
 - Imagen de portada propia de la Parte II (hoy usa la de la Parte I).
 - Bandera / leyenda de Reino Unido en los SVG de Humedales de Bluefields (03) y Quiabuc (17).
-- Mapas de las 17 áreas restantes.
+- Mapas de las 17 áreas restantes (Bosawás y Yolaina ya tienen).
 
 **De publicación**
 - Los archivos de la Parte II no están en git todavía.

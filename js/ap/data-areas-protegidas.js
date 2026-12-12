@@ -200,6 +200,7 @@ const AREAS_PROTEGIDAS = [
     seccion: 'bosawas',
     ubicacion: 'Región Autónoma de la Costa Caribe Norte',
     pueblos: ['Mayangna'],
+    assets: assetsDe('ap-07-cola-blanca', 'ap-07-Cola-Blanca'),
     stats: { hectareas_area: '10,540', concesiones: 1, hectareas_concesiones: '5,485.14', porcentaje: '52.04' },
     ficha: { creacion: '1991', instrumento: 'Límites actualizados por Ley 407 (2001)', biosfera: 'Bosawás · zona núcleo (desde 1997)', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de bajura'],
@@ -207,6 +208,10 @@ const AREAS_PROTEGIDAS = [
     descripcion: 'La Reserva Natural Cerro Cola Blanca se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte, fue creada en el año 1991, pero en el año 2001 se actualizaron los límites mediante la ley 407. El área protegida desde 1997 forma parte de la zona núcleo de la Reserva de Biosfera de Bosawas y dentro de ella viven comunidades indígenas Mayangnas de dos territorios titulados.',
     concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren el 52,04 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de bajura, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
     paises: ['china'],
+    concesiones: [
+      // Nombre tomado de la leyenda del mapa de QGIS. ⚠️ FDR: empresa.
+      { nombre: 'Kukalaya', svg_id: 'kukalaya', empresa: '—', pais: 'china', hectareas: '5,485.14 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 

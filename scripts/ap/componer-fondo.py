@@ -43,6 +43,20 @@ def main():
 
     # luminosidad del sombreado → factor por canal (0–255)
     gris = rel.convert('L')
+    # Ecualizar al relieve de Yolaina (aprobado): cada sombreado de QGIS sale con otra luz y,
+    # sin esto, las laderas iluminadas quedan en papel blanco y el borde se ve despegado.
+    ref = cur.get('cuantiles_referencia')
+    if ref:
+        alfa0 = rel.getchannel('A')
+        hist = [h for h in gris.histogram(mask=alfa0.point(lambda v: 255 if v > 128 else 0))]
+        total = sum(hist) or 1
+        acum, lut = 0, []
+        for v in range(256):
+            acum += hist[v]
+            p = 100 * (acum - hist[v] / 2) / total
+            i = min(int(p), 99)
+            lut.append(round(ref[i] + (ref[i + 1] - ref[i]) * (p - i)))
+        gris = gris.point(lut)
     def tabla(c):
         out = []
         for v in range(256):

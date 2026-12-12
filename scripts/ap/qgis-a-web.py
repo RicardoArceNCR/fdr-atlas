@@ -21,7 +21,8 @@ Uso:
 Opciones:
   --pais NOMBRE=pais     país de una concesión (china, canada, colombia, nicaragua,
                          reino-unido). Por defecto se deduce de la bandera de la leyenda.
-  --titulo-chico         título a 25 px y barra corta (fondos con logo de Heinrich Böll).
+  --titulo-chico         barra más corta (fondos con logo de Heinrich Böll).
+  El título se achica solo si no entra; el «de la Reserva Natural» sale de la categoría.
 Solo usa Python 3 y Pillow.
 """
 import argparse
@@ -105,6 +106,33 @@ def hectareas(id_area):
     return float(m.group(1).replace(',', '')) if m else None
 
 
+PREFIJOS = {
+    'Reserva Natural': 'de la Reserva Natural',
+    'Reserva Biológica': 'de la Reserva Biológica',
+    'Refugio de Vida Silvestre': 'del Refugio de Vida Silvestre',
+    'Reserva de Recursos Genéticos': 'de la Reserva de Recursos Genéticos',
+    'Humedal': 'del',            # el nombre ya dice «Sistema de Humedales de…»
+}
+
+
+def prefijo_de(id_area):
+    s = DATOS.read_text(encoding='utf-8')
+    m = re.search(r"id: '" + re.escape(id_area) + r"'.*?categoria: '([^']+)'", s, re.S)
+    return PREFIJOS.get(m.group(1), 'de la ' + m.group(1)) if m else 'de la Reserva Natural'
+
+
+def medir(texto, tam=32):
+    """Ancho del texto en Poppins Bold; si la fuente no está, una estimación."""
+    try:
+        from PIL import ImageFont
+        for f in (Path.home() / 'Library/Fonts/Poppins-Bold.ttf', Path('/Library/Fonts/Poppins-Bold.ttf')):
+            if f.exists():
+                return ImageFont.truetype(str(f), tam).getlength(texto)
+    except Exception:
+        pass
+    return 0.62 * tam * len(texto)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('qgis')
@@ -113,6 +141,8 @@ def main():
     ap.add_argument('--titulo', required=True)
     ap.add_argument('--pais', action='append', default=[])
     ap.add_argument('--titulo-chico', action='store_true')
+    ap.add_argument('--omitir', action='append', default=[], help='lote de la leyenda que no va (p. ej. no está en el documento)')
+    ap.add_argument('--prefijo', help='p. ej. «de la Reserva Natural» (por defecto, según la categoría en data)')
     ap.add_argument('--ha', type=float, help='hectáreas del área (por defecto, las de data)')
     ap.add_argument('--salida', help='carpeta raíz de salida (por defecto, el repo; para pruebas)')
     a = ap.parse_args()
@@ -148,6 +178,9 @@ def main():
         outline, _ = q.split_conc(paths)
         e = next((x for x in ent if x['color'] == color), {})
         nombre = e.get('nombre') or f'Concesión {len(concesiones) + 1}'
+        if nombre in a.omitir:
+            print(f'omitida la concesión «{nombre}»')
+            continue
         pais = paises_cli.get(nombre)
         if not pais:
             pais = next((BANDERAS[b['png_sha1']] for b in e.get('bandera', []) if b['png_sha1'] in BANDERAS), None)
@@ -237,15 +270,27 @@ def main():
     t = re.sub(r'<g class="ap-desplazado" data-capa="poblados"[^>]*><g id="poblados">.*?</g></g>\n',
                pob_xml, t, count=1, flags=re.S)
 
-    # título
-    t = t.replace('>Bosawás</tspan></text>', f'>{a.titulo}</tspan></text>', 1)
-    if a.titulo_chico:
-        t = t.replace('<path class="st39" d="M0,0h779.9l-35.6,70.2c-9,17.7-27.3,28.9-47.4,28.9H0V0Z"/>',
-                      '<path class="st39" d="M0,0h620l-30,59.6c-7.6,15-23.2,24.4-40.2,24.4H0V0Z"/>', 1)
-        t = t.replace('<text class="st19" transform="translate(42.2 42)">', '<text class="st19" transform="translate(42.2 40)">', 1)
-        t = t.replace('.st19 {\n        font-size: 32px;', '.st19 {\n        font-size: 25px;', 1)
-        t = t.replace(f'x="0" y="38.4">de la Reserva Natural </tspan><tspan class="st37" x="358.6" y="38.4">',
-                      f'x="0" y="30">de la Reserva Natural </tspan><tspan class="st37" x="280.2" y="30">', 1)
+    # título: «Mapa de concesión minera dentro / {de la Reserva Natural} {Nombre}», con el
+    # artículo y la categoría del área (de data) y el tamaño ajustado para que no pise el logo.
+    prefijo = a.prefijo or prefijo_de(a.id)
+    linea2 = f'{prefijo} '
+    ancho_max = 540 if a.titulo_chico else 690     # con logo de Böll la barra es más corta
+    w1, w_pre, w2 = medir('Mapa de concesión minera dentro'), medir(linea2), medir(linea2 + a.titulo)
+    tam = min(32.0, 32.0 * ancho_max / max(w1, w2))
+    k = tam / 32.0
+    viejo = ('<text class="st19" transform="translate(42.2 42)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan>'
+             '<tspan class="st36" x="0" y="38.4">de la Reserva Natural </tspan><tspan class="st37" x="358.6" y="38.4">Bosawás</tspan></text>')
+    assert viejo in t
+    t = t.replace(viejo,
+                  f'<text class="st19" transform="translate(42.2 {42 * k:.1f})"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan>'
+                  f'<tspan class="st36" x="0" y="{38.4 * k:.1f}">{linea2}</tspan><tspan class="st37" x="{(w_pre * 358.6 / 361 + 3) * k:.1f}" y="{38.4 * k:.1f}">{a.titulo}</tspan></text>', 1)
+    t = t.replace('.st19 {\n        font-size: 32px;', f'.st19 {{\n        font-size: {tam:.1f}px;', 1)
+    # barra: largo según el texto, alto según el tamaño de letra (la forma es la de Bosawás)
+    largo = min(779.9, 42.2 + max(w1, w2) * k + 75)
+    alto = 99.1 * max(k, 0.85)
+    e = alto / 99.1
+    t = t.replace('<path class="st39" d="M0,0h779.9l-35.6,70.2c-9,17.7-27.3,28.9-47.4,28.9H0V0Z"/>',
+                  f'<path class="st39" d="M0,0h{largo:.1f}l{-35.6 * e:.1f},{70.2 * e:.1f}c{-9 * e:.1f},{17.7 * e:.1f}-{27.3 * e:.1f},{28.9 * e:.1f}-{47.4 * e:.1f},{28.9 * e:.1f}H0V0Z"/>', 1)
 
     # minimapa: círculo, silueta y flecha
     if ubic:

@@ -293,6 +293,13 @@ Yolaina sintético difiere del real ~9/255 dentro del relieve. `--boll` usa la p
 logo de Heinrich Böll. ⚠️ Las placas (`scripts/ap/fondo/placa-*.png`) son recomposiciones con
 papel sintético al centro: cuando haya una placa limpia exportada del PSD, reemplazarlas.
 
+**Título:** el «de la Reserva Natural / Biológica…» sale de `categoria` en data (o `--prefijo`), y
+la letra se achica sola si el nombre no entra antes del logo. `--omitir "LOTE"` deja afuera un lote
+de la leyenda de QGIS que no está en el documento (Quiabuc: `--omitir "ACHUAPA (INECOSA)"`).
+
+**Mapas generados así (dic 2026):** 01–04, 06–08, 10–17. A mano: 05 Bosawás y 18 Yolaina. Falta 09
+Saslaya (rehacer su layout en QGIS).
+
 **Probado en los 17 SVG de `svgnov22`:** todos generan. Avisos: 07 Saslaya tiene un segundo
 mapa de zoom encimado (la concesión casi no se ve: rehacer ese layout en QGIS); 20 Yolaina trae
 una capa de relleno #b7484b que se ignora. Si el diseño del fondo se quiere a mano, se puede

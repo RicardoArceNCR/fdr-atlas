@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arma mapas-svg/ap-19-yolaina/desktop-ap-19-Yolaina.svg usando el SVG de Bosawás
+"""Arma mapas-svg/ap-18-yolaina/desktop-ap-18-Yolaina.svg usando el SVG de Bosawás
 como plantilla (estilos, leyenda de países, título, minimapa) y las capas sueltas
 que exportó Illustrator en mapas-svg/ap-20/:
 
@@ -26,14 +26,14 @@ from svgelements import SVG, Path, Matrix
 RAIZ = P(__file__).resolve().parents[2]
 CAPAS = RAIZ / 'mapas-svg/ap-20'
 PLANTILLA = RAIZ / 'mapas-svg/ap-05-bosawas/desktop-ap-05-Bosawas.svg'
-SALIDA = RAIZ / 'mapas-svg/ap-19-yolaina/desktop-ap-19-Yolaina.svg'
+SALIDA = RAIZ / 'mapas-svg/ap-18-yolaina/desktop-ap-18-Yolaina.svg'
 
 # Calce (ver docstring). Coordenadas del artboard del límite (04) → lienzo 927 × 980.
 ESCALA, TX, TY = [float(v) for v in sys.argv[1:4]] if len(sys.argv) >= 4 else (1.40786, 132.43, 204.81)
 OFF_LOTE = (283.8, 61.0)   # artboard 02 dentro del 04
 OFF_RIOS = (12.0, 9.0)     # artboard 03 dentro del 04
 
-SVG_ID = 'lote-yolaina'
+SVG_ID = 'el-pijibaye'
 NOMBRE_TITULO = 'Serranías de Yolaina'
 
 # Minimapa de Nicaragua: posición aproximada de Yolaina (sureste).

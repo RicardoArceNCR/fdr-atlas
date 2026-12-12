@@ -217,7 +217,7 @@
       }
 
       .st19 {
-        font-size: 32px;
+        font-size: 32.0px;
       }
 
       .st9 {
@@ -793,12 +793,12 @@
     </g>
   </g>
   <g id="referencia">
-    <path class="st39" d="M0,0h779.9l-35.6,70.2c-9,17.7-27.3,28.9-47.4,28.9H0V0Z"/>
+    <path class="st39" d="M0,0h777.2l-35.6,70.2c-9.0,17.7-27.3,28.9-47.4,28.9H0V0Z"/>
     <g class="st14">
       <g class="st14">
         <g class="st14">
           <g class="st14">
-            <text class="st19" transform="translate(42.2 42)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="38.4">de la Reserva Natural </tspan><tspan class="st37" x="358.6" y="38.4">Cerro Cola Blanca</tspan></text>
+            <text class="st19" transform="translate(42.2 42.0)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="38.4">de la Reserva Natural </tspan><tspan class="st37" x="361.6" y="38.4">Cerro Cola Blanca</tspan></text>
           </g>
         </g>
       </g>

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link
-  href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
   rel="stylesheet">
 <link rel="stylesheet" href="../design-system/tokens/build/tokens.css">
 
@@ -574,6 +574,22 @@
   }
   .portada__inicio:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 
+  .portada__barra { position: relative; }
+
+  /* Logo FDR bajo la fecha, sobre la foto: disco blanco con sombra.
+     Absoluto para no empujar el titular hacia abajo. */
+  .portada__logo-fdr {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: var(--m);
+    width: clamp(72px, 6vw, 88px);
+    height: auto;
+    border-radius: 50%;
+    background: #fff;
+    padding: 3px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+  }
+
   .portada__fecha {
     text-transform: uppercase;
     letter-spacing: .14em;
@@ -596,10 +612,10 @@
     display: flex;
     align-items: center;
     gap: .75rem;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: clamp(.72rem, .68rem + .2vw, .84rem);
-    font-weight: 700;
-    letter-spacing: .18em;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(.72rem, .68rem + .2vw, .8rem);
+    font-weight: 600;
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--acento);
     margin-bottom: clamp(.75rem, 2vh, 1.25rem);
@@ -612,13 +628,13 @@
   }
 
   .portada__titulo {
-    font-family: 'Source Serif 4', serif;
-    font-optical-sizing: auto;
-    font-weight: 600;
-    font-size: clamp(2.15rem, min(1.2rem + 3.9vw, 8.6vh), 4.75rem);
-    line-height: 1.04;
-    letter-spacing: -0.015em;
-    max-width: 19ch;
+    /* Poppins Bold: la misma sans de los títulos de los mapas de la Parte II */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.875rem, min(1.2rem + 3.4vw, 7.4vh), 3.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 15.5em;
     text-wrap: balance;
     hyphens: manual;
     text-shadow: 0 2px 24px rgba(10, 24, 18, .35);
@@ -654,7 +670,7 @@
   .cifra:first-child { border-left: 0; padding-left: 0; }
 
   .cifra dd {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Poppins', sans-serif;
     font-weight: 700;
     font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
     line-height: 1;
@@ -710,8 +726,7 @@
     gap: clamp(.9rem, 2vw, 1.5rem);
   }
   .portada__logos img { display: block; height: auto; }
-  .portada__logo-fdr { width: 52px; }
-  .portada__logo-hbs { width: clamp(150px, 14vw, 196px); }
+  .portada__logo-hbs { width: clamp(170px, 15vw, 210px); }
   .portada__sep {
     width: 1px;
     align-self: stretch;
@@ -796,7 +811,8 @@
         rgba(14, 30, 24, .86) 100%);
     }
     .portada__cuerpo { justify-content: flex-start; gap: 2rem; padding-top: 1.25rem; }
-    .portada__titulo { font-size: clamp(2.15rem, 1.2rem + 3.9vw, 3.4rem); }
+    .portada__titulo { font-size: clamp(1.875rem, 1.2rem + 3.4vw, 3rem); letter-spacing: -0.015em; }
+    .portada__logo-fdr { width: 52px; }
     .portada__kicker { color: #a8dcb9; } /* contraste ≥ 5.5:1 sobre el velo móvil */
     .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
     .cifra--principal { grid-column: 1 / -1; }
@@ -809,8 +825,7 @@
   }
 
   @media (max-width: 420px) {
-    .portada__logo-fdr { width: 44px; }
-    .portada__logo-hbs { width: 140px; }
+    .portada__logo-hbs { width: 160px; }
     .btn-portada { flex: 1 1 100%; justify-content: center; }
   }
 
@@ -843,6 +858,7 @@
         <header class="portada__barra">
           <a class="portada__inicio" href="../index.html">← Inicio del atlas</a>
           <span class="portada__fecha">Noviembre, 2026</span>
+          <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-104.webp" alt="Fundación del Río" width="104" height="104">
         </header>
 
         <div class="portada__cuerpo">
@@ -884,8 +900,6 @@
 
         <footer class="portada__creditos rv" style="--t:1400ms; --dy:0px">
           <div class="portada__logos">
-            <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-104.webp" alt="Fundación del Río" width="104" height="104">
-            <span class="portada__sep" aria-hidden="true"></span>
             <img class="portada__logo-hbs" src="../img/logos/hbs-centroamerica.webp" alt="Heinrich Böll Stiftung Centroamérica" width="1175" height="177">
           </div>
           <p class="portada__edicion"><strong>Fundación del Río</strong> · Edición 2026 · Pág. 01</p>

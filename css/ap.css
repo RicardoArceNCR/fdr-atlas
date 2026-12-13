@@ -422,3 +422,67 @@
   outline: 2px solid #205736;
   outline-offset: 2px;
 }
+
+/* ─── Barra de navegación fija abajo del panel (desde 768 px) ──────────────
+ *
+ * En móvil (≤767 px) diptico.css ya la fija abajo de la pantalla. Desde
+ * 768 px vivía al final del panel derecho y solo se veía al llegar al final.
+ * Ahora es sticky abajo y siempre visible.
+ *  · El díptico mide min-height: 100vh y crece con el contenido, así que lo
+ *    que scrollea es la página, no el panel. El panel deja de ser contenedor
+ *    de scroll (overflow-y visible) para que el sticky se pegue a la ventana;
+ *    overflow-x: clip sigue recortando el banner, que sangra con márgenes
+ *    negativos, sin crear un contenedor de scroll.
+ *  · Sin padding inferior: la barra ocupa ese lugar. El último bloque deja
+ *    16 px de aire antes de la barra.
+ *  · scroll-padding-bottom de 80 px en la página: el foco por teclado y las
+ *    anclas no quedan tapados por la barra (WCAG 2.4.11).
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  html { scroll-padding-bottom: 80px; }
+
+  .diptico__info {
+    --info-pad-x: 2rem;
+    padding-bottom: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .diptico__info .diptico__fuente { margin-bottom: 16px; }
+
+  .diptico .atlas-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin: auto calc(-1 * var(--info-pad-x)) 0;
+    padding: 12px var(--info-pad-x) 14px;
+    background: var(--background-page);
+    border-top: 0.5px solid var(--border-subtle);
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 977px) {
+  .diptico__info { --info-pad-x: 1.5rem; }
+}
+
+/* Panel angosto (tablet): la barra no entra entera. Se quedan los íconos de
+   Inicio y Anterior, el contador en una línea y el nombre del siguiente. */
+.atlas-nav__contador { white-space: nowrap; }
+
+@container info (max-width: 520px) {
+  .diptico .atlas-nav { gap: 8px; }
+  .diptico .atlas-nav__btn--inicio .atlas-nav__label,
+  .diptico .atlas-nav__btn--prev .atlas-nav__label { display: none; }
+  .diptico .atlas-nav__placeholder { display: none; }
+  .diptico .atlas-nav__btn--next .atlas-nav__label { max-width: 14ch; }
+}
+
+@media print {
+  .diptico .atlas-nav {
+    position: static;
+    margin: 16px 0 0;
+    box-shadow: none;
+  }
+}

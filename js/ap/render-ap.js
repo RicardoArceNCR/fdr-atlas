@@ -443,9 +443,10 @@ function aplicarBrilloRios(contenedor) {
  *
  * Se clona el contorno cerrado border-{id} de cada concesión en #concesiones-halo,
  * debajo de #concesiones, con relleno rojo, trazo de 6 (se derrama fuera del
- * borde) y feGaussianBlur 6. css/ap.css lo mezcla con mix-blend-mode: color:
- * tiñe de rojo y conserva el relieve (overlay daba ocre sobre el verde claro;
- * multiply, pardo). Para que la mezcla vea el raster <img> de abajo, el
+ * borde) y feGaussianBlur 6. css/ap.css lo mezcla con mix-blend-mode:
+ * hard-light al 0.35: tinte rojizo suave que conserva el relieve (overlay
+ * daba ocre sobre el verde claro; color a baja opacidad, pardo). Para que
+ * la mezcla vea el raster <img> de abajo, el
  * contenedor del SVG no puede crear stacking context (z-index: auto en ap.css).
  * Un MutationObserver copia activa/atenuada del hover a la forma del halo.
  * Estático: el filtro se rasteriza una vez; no afecta el brillo de los ríos.

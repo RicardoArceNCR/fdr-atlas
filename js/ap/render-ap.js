@@ -233,11 +233,12 @@ async function renderMapa(t) {
  * en el PDF vectorial y se ve igual en todos los navegadores.
  * ─────────────────────────────────────────────────────────────────────────── */
 const SOMBRA_RIOS = {
-  color: '#0b3a5c',   // azul profundo (el río es #1f78b4)
-  dx: 0.9,            // desplazamiento a la derecha, en unidades del SVG (927 de ancho)
-  dy: 1.1,            // desplazamiento hacia abajo
-  opacidad: 0.4,
-  ancho_extra: 0,     // grosor extra de la sombra respecto al río
+  // 12 dic: más contraste (antes #0b3a5c, 0.9 / 1.1, 0.4, 0)
+  color: '#06283f',   // azul profundo (el río es #1f78b4)
+  dx: 1.1,            // desplazamiento a la derecha, en unidades del SVG (927 de ancho)
+  dy: 1.4,            // desplazamiento hacia abajo
+  opacidad: 0.55,
+  ancho_extra: 0.3,   // grosor extra de la sombra respecto al río
 };
 
 function aplicarSombraRios(contenedor) {
@@ -327,7 +328,7 @@ function poblados_a_triangulos(contenedor) {
 const BRILLO_RIOS = {
   tolerancia: 1.5,    // distancia máxima entre puntas para unir tramos
   largo_minimo: 25,   // cadenas más cortas no llevan brillo
-  paso: 1.5,          // separación de los puntos del trazado nuevo
+  paso: 2.5,          // separación de los puntos del trazado nuevo (menos puntos = menos repintado)
 };
 
 function cadenasDeRios(trazados) {
@@ -566,7 +567,8 @@ function renderFicha(t) {
   const rel = document.getElementById("ficha-relacionados");
   if (rel) {
     const bloque = rel.closest(".ficha__bloque");
-    const items = t.territorios_relacionados || [];
+    // mostrar_relacionados: false en COMUNES lo oculta sin borrar los datos
+    const items = t.mostrar_relacionados === false ? [] : (t.territorios_relacionados || []);
     if (!items.length) {
       if (bloque) bloque.hidden = true;
       ficha.hidden = true;          // sin enlaces, la ficha queda vacía

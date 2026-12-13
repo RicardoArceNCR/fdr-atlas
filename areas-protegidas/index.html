@@ -810,6 +810,16 @@
     text-transform: uppercase;
     max-width: 22ch;
   }
+  .cifra__pais { white-space: nowrap; }
+  .cifra__punto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    vertical-align: .05em;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .4);
+  }
   .cifra__nota {
     display: block;
     margin-top: .2rem;
@@ -1162,9 +1172,11 @@
       el.nextElementSibling?.setAttribute('aria-hidden', 'true');
       dd.appendChild(sr);
     }
-    const nombres = [...new Set(AREAS_PROTEGIDAS.flatMap(a => a.paises || []))].map(getLabelPais);
-    document.getElementById('portada-paises').textContent =
-      nombres.length > 1 ? nombres.slice(0, -1).join(', ') + ' y ' + nombres.at(-1) : nombres.join('');
+    // Países con el punto de color que usa el atlas en mapas e índice
+    const paises = [...new Set(AREAS_PROTEGIDAS.flatMap(a => a.paises || []))];
+    const conPunto = paises.map(p => `<span class="cifra__pais"><span class="cifra__punto dot-${p}" aria-hidden="true"></span>${getLabelPais(p)}</span>`);
+    document.getElementById('portada-paises').innerHTML =
+      conPunto.length > 1 ? conPunto.slice(0, -1).join(', ') + ' y ' + conPunto.at(-1) : conPunto.join('');
 
     if (!sinMov) {
       // Con las fuentes ya cargadas se mide el ancho final y se reserva,

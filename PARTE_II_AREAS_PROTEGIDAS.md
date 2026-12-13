@@ -66,7 +66,7 @@ Prefijo `ap-` en todos los ids y carpetas para no chocar con los números de la 
 | Subtítulo del banner: solo la ubicación (departamento / región); los pueblos ya no se repiten ahí | `ubicacion`, `renderHeader()` |
 | Banner propio de la Parte II | `COMUNES.banner` → `img/banners/banner-ap.webp` |
 | Brillo de los ríos en bucle: 3 vetas con ritmo y respiración propios | `aplicarBrilloRios()` en render-ap.js, `#rios-brillo` en `css/ap.css` |
-| Enlaces "Ver también en la Parte I" | `territorios_relacionados` |
+| Enlaces "Ver también en la Parte I" (ocultos desde el 12 dic: `mostrar_relacionados: false` en COMUNES) | `territorios_relacionados` |
 | País nuevo **Reino Unido** (color, patrón, badge) | `paises`, `css/ap.css`, `ESCALAS_PAIS` en render-ap.js |
 | Índice agrupado por región y totales de portada calculados | `seccion`, `getTotales()` |
 | Numeración propia (05 / 18) aunque solo haya un mapa listo | `numero` |
@@ -97,10 +97,10 @@ todos los mapas de la Parte II que tengan una capa `rios`. Se ajusta en
 
 | Valor | Actual | Efecto |
 |---|---|---|
-| `color` | `#0b3a5c` | color de la sombra (el río es `#1f78b4`) |
-| `dx`, `dy` | `0.9`, `1.1` | desplazamiento a la derecha y hacia abajo |
-| `opacidad` | `0.4` | más alto = sombra más marcada |
-| `ancho_extra` | `0` | grosor extra respecto al río |
+| `color` | `#06283f` | color de la sombra (el río es `#1f78b4`) |
+| `dx`, `dy` | `1.1`, `1.4` | desplazamiento a la derecha y hacia abajo |
+| `opacidad` | `0.55` | más alto = sombra más marcada |
+| `ancho_extra` | `0.3` | grosor extra respecto al río |
 
 Se usa una copia y no `filter: drop-shadow` para que también salga en el PDF
 vectorial y se vea igual en todos los navegadores.
@@ -118,13 +118,13 @@ libre (~0.2 s, una sola vez) para no retrasar el mapa.
 
 | Qué ajustar | Dónde | Actual |
 |---|---|---|
-| Color, grosor, opacidad del destello | `#rios-brillo` en `css/ap.css` | `#e6f8ff`, 1.8 px, 0.9 |
-| Largo del destello y del hueco | `stroke-dasharray` | `18 182` |
-| Velocidad | `animation` (más segundos = más lento) | `5s` |
-| Unir tramos / largo mínimo | `BRILLO_RIOS` en `render-ap.js` | `1.5`, `25` |
+| Color y grosor del destello | `#rios-brillo` en `css/ap.css` | `#8af0ff`, 1.8 px (río a 1.4 px) |
+| Destellos y huecos (3 por vuelta, por veta) | `stroke-dasharray` de `.rios-brillo__veta--a/b/c` | `20 40 14 56 18 52` · `14 46 22 62 12 64` · `26 50 16 70 20 78` |
+| Velocidad | `animation` (más segundos = más lento) | `9s` · `11s` · `13s` |
+| Unir tramos / largo mínimo / paso | `BRILLO_RIOS` en `render-ap.js` | `1.5`, `25`, `2.5` |
 
-Si se cambia el `stroke-dasharray`, el `stroke-dashoffset` final de
-`@keyframes ap-brillo-rio` debe ser la suma negativa (hoy `-200`) o el loop salta.
+Si se cambia el `stroke-dasharray`, el `stroke-dashoffset` final de cada
+`@keyframes ap-brillo-flujo-*` debe ser la suma negativa (hoy `-200`, `-220`, `-260`) o el loop salta.
 
 Rendimiento: se anima una sola propiedad (`stroke-dashoffset`) en un solo grupo, sin
 filtros; se pausa fuera de pantalla; no corre con "reducir movimiento" ni al

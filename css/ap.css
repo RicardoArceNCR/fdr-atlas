@@ -264,24 +264,31 @@
 /* ─── Brillo que recorre los ríos ────────────────────────────────────────────
  * Ver aplicarBrilloRios() en js/ap/render-ap.js. Bucle continuo, sin apagarse.
  *
- * Los ríos se reparten en 3 vetas con ritmo propio, para que el flujo no vaya
- * todo al mismo compás:
- *   veta  destello · hueco   vuelta   duración   velocidad   respira cada
- *   a     22 · 198           220      10 s       22 u/s      7 s
- *   b     14 · 246           260      13 s       20 u/s      9 s
- *   c     30 · 280           310      12 s       26 u/s      11 s
- * (antes: 40 u/s, dos vueltas y se apagaba). Para ir más lento, subir las
- * duraciones; el desplazamiento final de cada @keyframes debe ser igual a
- * -(destello + hueco) para que el bucle no dé saltos.
+ * Los ríos se reparten en 3 vetas con ritmo propio, y cada veta lleva 3
+ * destellos de largo desigual por vuelta (antes 1), así cada río muestra
+ * varios a la vez sin agregar trazados (12 dic, propuesta de cartografía):
+ *   veta  dasharray (destello hueco ×3)   vuelta   duración   respira cada
+ *   a     20 40 14 56 18 52               200      9 s        7 s
+ *   b     14 46 22 62 12 64               220      11 s       9 s
+ *   c     26 50 16 70 20 78               260      13 s       11 s
+ * El dasharray debe tener un número par de valores, y el desplazamiento final
+ * de cada @keyframes debe ser -(suma) para que el bucle no dé saltos.
  * Solo se animan stroke-dashoffset y opacidad, por veta (3 elementos).
  * Tono: aguamarina luminoso sobre el azul #1f78b4 y el relieve verde.
  * ─────────────────────────────────────────────────────────────────────────── */
+
+/* Ríos un poco más gruesos para que se lean sobre el relieve (eran 1.1) */
+.mapa-svg-inline #rios :is(path, line, polyline) {
+  stroke-width: 1.4px;
+}
+
 #rios-brillo {
   fill: none;
-  stroke: #7fe6ff;
-  stroke-width: 1.7px;
+  stroke: #8af0ff;
+  stroke-width: 1.8px;
   stroke-linecap: round;
   stroke-linejoin: round;
+  shape-rendering: optimizeSpeed;
   opacity: 0;
   animation: ap-brillo-entrada 2s ease-out 1 forwards;
 }
@@ -291,18 +298,18 @@
 }
 
 .rios-brillo__veta--a {
-  stroke-dasharray: 22 198;
-  animation: ap-brillo-flujo-a 10s linear infinite, ap-brillo-respira 7s ease-in-out infinite;
+  stroke-dasharray: 20 40 14 56 18 52;
+  animation: ap-brillo-flujo-a 9s linear infinite, ap-brillo-respira 7s ease-in-out infinite;
 }
 
 .rios-brillo__veta--b {
-  stroke-dasharray: 14 246;
-  animation: ap-brillo-flujo-b 13s linear infinite, ap-brillo-respira 9s ease-in-out -3s infinite;
+  stroke-dasharray: 14 46 22 62 12 64;
+  animation: ap-brillo-flujo-b 11s linear infinite, ap-brillo-respira 9s ease-in-out -3s infinite;
 }
 
 .rios-brillo__veta--c {
-  stroke-dasharray: 30 280;
-  animation: ap-brillo-flujo-c 12s linear infinite, ap-brillo-respira 11s ease-in-out -6s infinite;
+  stroke-dasharray: 26 50 16 70 20 78;
+  animation: ap-brillo-flujo-c 13s linear infinite, ap-brillo-respira 11s ease-in-out -6s infinite;
 }
 
 #rios-brillo.rios-brillo--pausa,
@@ -314,13 +321,13 @@
   to { opacity: 1; }
 }
 
-@keyframes ap-brillo-flujo-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -220; } }
-@keyframes ap-brillo-flujo-b { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -260; } }
-@keyframes ap-brillo-flujo-c { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -310; } }
+@keyframes ap-brillo-flujo-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -200; } }
+@keyframes ap-brillo-flujo-b { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -220; } }
+@keyframes ap-brillo-flujo-c { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -260; } }
 
 @keyframes ap-brillo-respira {
   0%, 100% { opacity: 1; }
-  50%      { opacity: 0.45; }
+  50%      { opacity: 0.7; }
 }
 
 @media (prefers-reduced-motion: reduce) {

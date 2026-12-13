@@ -46,6 +46,10 @@ const COMUNES = {
   banner: '../../img/banners/banner-ap-portada.webp',
   banner_movil: '../../img/banners/banner-ap-portada-900.webp',
   banner_posicion: '50% 35%',
+  // «Ver también en la Parte I» (enlaces de territorios_relacionados): oculto
+  // desde el 12 dic hasta decidir si se muestra. Poner true para mostrarlo;
+  // los enlaces siguen en los datos de cada área.
+  mostrar_relacionados: false,
   // Fondo claro de la columna derecha (quitar esta línea vuelve al verde oscuro)
   fondo_info: '../../img/fondos/fondo-info-claro.webp',
   logo: '../../img/Logo-fdr.webp',

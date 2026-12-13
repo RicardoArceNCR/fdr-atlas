@@ -633,3 +633,32 @@
   .diptico .diptico__header.diptico__header--ap { padding-top: 0; }
   .diptico .diptico__header--ap.diptico__header--con-banner { min-height: 150px; }
 }
+
+/* ─── Intro: del minimapa al mapa ───────────────────────────────────────────
+ * Ver js/ap/intro-minimapa.js. Las capas van encima del mapa, que ya está
+ * montado debajo; no llevan z-index ni opacity los ancestros del halo.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.intro-capa { position: absolute; transform-origin: 0 0; pointer-events: none; }
+.intro-capa svg { width: 100%; height: 100%; overflow: visible; }
+.intro-tapa { inset: 0; z-index: 3; background: var(--mapa-tierra-exterior); }
+.intro-silueta { z-index: 4; will-change: transform, opacity; }
+.intro-silueta path { fill: #a9c77c; stroke: #1d1d1b; stroke-width: 2; }
+.intro-minimapa { z-index: 5; will-change: transform; }
+.intro-pulso {
+  z-index: 6;
+  box-sizing: border-box;
+  transform-origin: 50% 50%;
+  border: 3px solid #e50324;
+  border-radius: 50%;
+}
+.intro-rotulo {
+  z-index: 5;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font: 700 clamp(16px, 2vw, 26px)/1.2 Poppins, sans-serif;
+  color: #202020;
+}
+/* No se pasa el mouse por un mapa que todavía no se ve */
+.mapa-stack--intro .mapa-svg-inline { pointer-events: none; }
+@media print { .intro-capa { display: none; } }

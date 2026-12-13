@@ -19,6 +19,7 @@ import {
   getLabelPais,
   banderaSVG,
 } from "./data-areas-protegidas.js";
+import { pedirIntro, mostrarIntro, revelarMapa, cerrarIntro, huboIntro, trasIntro } from "./intro-minimapa.js";
 
 const SVG_CACHE = {};
 
@@ -62,6 +63,7 @@ async function init() {
   }
 
   lastBreakpoint = getBreakpoint();
+  pedirIntro(territorio);
 
   try {
     const res = await fetch("../../templates/diptico-ap.html");
@@ -173,6 +175,8 @@ async function renderMapa(t) {
     stack.style.aspectRatio = `${assets.width} / ${assets.height}`;
   }
 
+  if (assets.svg) mostrarIntro(stack);   // tapa el hueco mientras baja el mapa
+
   const raster = document.getElementById("mapa-raster");
   if (raster && assets.raster) raster.src = assets.raster;
 
@@ -200,11 +204,14 @@ async function renderMapa(t) {
         aplicarSombraRios(svgContainer);
         poblados_a_triangulos(svgContainer);
         // El brillo se prepara cuando el navegador está libre (~0.2 s una vez),
-        // para no retrasar la aparición del mapa.
-        (window.requestIdleCallback || (fn => setTimeout(fn, 300)))(() => aplicarBrilloRios(svgContainer));
+        // para no retrasar la aparición del mapa. Si hay intro, al terminar: en
+        // Bosawás ocupa ~300 ms en móvil lento y trababa el vuelo.
+        trasIntro(() => (window.requestIdleCallback || (fn => setTimeout(fn, 300)))(() => aplicarBrilloRios(svgContainer)));
         if (t.concesiones) initInteractividad(t.concesiones);
         aplicarHaloConcesiones(svgContainer);
+        revelarMapa(svgContainer, raster).catch(cerrarIntro);
       } catch (err) {
+        cerrarIntro();
         console.warn(`No se pudo cargar el SVG del mapa (${assets.svg}):`, err);
         // Mensaje calmo para la persona que ve la página — sin exponer rutas
         // internas ni jerga técnica. El detalle real queda en la consola
@@ -1413,7 +1420,10 @@ function initAnimacionNarrativa(concesiones) {
   const SESSION_KEY = `tour-visto-${document.body.dataset.territorio}`;
   const yaVisto = sessionStorage.getItem(SESSION_KEY);
 
-  if (!yaVisto) {
+  // Si acaba de correr la intro del minimapa, el recorrido queda a pedido (botón)
+  if (huboIntro()) {
+    sessionStorage.setItem(SESSION_KEY, '1');
+  } else if (!yaVisto) {
     setTimeout(() => {
       if (!_tourActivo) {
         lanzarTour(paisesPresentes, porPais, idsTodos, btn);

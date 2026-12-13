@@ -40,7 +40,7 @@ const SECCIONES = {
 const COMUNES = {
   layout: 'B',
   tema: 'verde',
-  banner: '../../img/banners/banner-ap.webp',  // banner propio de la Parte II (fuente: img/temp/banner.jpeg)
+  banner: '../../img/banners/banner-ap.webp',  // banner propio de la Parte II (fuente: «Foto portada Atlas Áreas Protegidas.jpg» de FDR, dic 2026)
   // Fondo claro de la columna derecha (quitar esta línea vuelve al verde oscuro)
   fondo_info: '../../img/fondos/fondo-info-claro.webp',
   logo: '../../img/Logo-fdr.webp',

@@ -13,8 +13,12 @@ relieve) con el sombreado de Yolaina: el fondo sintético de Yolaina difiere del
 tapaban el original. Cuando haya una placa limpia exportada del PSD, reemplazar
 scripts/ap/fondo/placa-*.png por esa.
 
+Los logos (Heinrich Böll Centroamérica y Fundación del Río) se ponen encima desde img/logos/ y
+img/Logo-fdr.webp según scripts/ap/fondo/logos.json: para cambiar o agregar un logo se edita esa
+lista y se vuelve a correr este script en todos los mapas (no hace falta PSD).
+
 Uso:
-  python3 scripts/ap/componer-fondo.py --id ap-07-cola-blanca --archivo ap-07-Cola-Blanca [--boll]
+  python3 scripts/ap/componer-fondo.py --id ap-07-cola-blanca --archivo ap-07-Cola-Blanca
 Escribe mapas-raster/<id>/desktop-<archivo>.png y .webp. Solo usa Pillow.
 """
 import argparse
@@ -31,13 +35,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--id', required=True)
     ap.add_argument('--archivo', required=True)
-    ap.add_argument('--boll', action='store_true', help='placa con logo de Heinrich Böll')
+    ap.add_argument('--placa', help='placa alternativa (por defecto, la placa sin logos + scripts/ap/fondo/logos.json)')
     ap.add_argument('--salida', help='carpeta raíz (por defecto, el repo; para pruebas)')
     a = ap.parse_args()
 
     carpeta = (Path(a.salida) if a.salida else RAIZ) / f'mapas-raster/{a.id}'
     rel = Image.open(carpeta / f'relieve-{a.archivo}.png').convert('RGBA')
-    placa = Image.open(FONDO / ('placa-con-boll.png' if a.boll else 'placa-solo-fdr.png')).convert('RGB')
+    placa = Image.open(a.placa or FONDO / 'placa-sin-logos.png').convert('RGB')
     cur = json.loads((FONDO / 'tinte-verde.json').read_text())
     lo, hi, n = cur['gris_min'], cur['gris_max'], cur['pasos']
 
@@ -68,6 +72,16 @@ def main():
     relieve = ImageChops.multiply(placa, tinte)
     alfa = rel.getchannel('A').filter(ImageFilter.GaussianBlur(0.7))
     fondo = Image.composite(relieve, placa, alfa)
+
+    # logos encima de todo (lista en fondo/logos.json; se cambian sin tocar ningún PSD)
+    if not a.placa:
+        fondo = fondo.convert('RGBA')
+        for lg in json.loads((FONDO / 'logos.json').read_text())['logos']:
+            img = Image.open(RAIZ / lg['archivo']).convert('RGBA')
+            alto = round(img.height * lg['ancho'] / img.width)
+            img = img.resize((lg['ancho'], alto), Image.LANCZOS)
+            fondo.alpha_composite(img, (lg['x'], lg['y']))
+        fondo = fondo.convert('RGB')
 
     png = carpeta / f'desktop-{a.archivo}.png'
     fondo.save(png)

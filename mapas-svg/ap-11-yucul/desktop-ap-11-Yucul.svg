@@ -217,7 +217,7 @@
       }
 
       .st19 {
-        font-size: 31.5px;
+        font-size: 23.7px;
       }
 
       .st9 {
@@ -1082,12 +1082,12 @@
     </g>
   </g>
   <g id="referencia">
-    <path class="st39" d="M0,0h779.9l-35.0,69.1c-8.9,17.4-26.9,28.4-46.7,28.4H0V0Z"/>
+    <path class="st39" d="M0,0h620.0l-30.3,59.7c-7.7,15.0-23.2,24.6-40.3,24.6H0V0Z"/>
     <g class="st14">
       <g class="st14">
         <g class="st14">
           <g class="st14">
-            <text class="st19" transform="translate(42.2 41.3)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="37.8">de la Reserva de Recursos Genéticos </tspan><tspan class="st37" x="595.5" y="37.8">Yucul</tspan></text>
+            <text class="st19" transform="translate(42.2 31.2)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="28.5">de la Reserva de Recursos Genéticos </tspan><tspan class="st37" x="448.8" y="28.5">Yucul</tspan></text>
           </g>
         </g>
       </g>

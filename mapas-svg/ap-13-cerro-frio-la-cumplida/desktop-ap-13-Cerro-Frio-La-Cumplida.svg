@@ -217,7 +217,7 @@
       }
 
       .st19 {
-        font-size: 27.0px;
+        font-size: 20.3px;
       }
 
       .st9 {
@@ -850,12 +850,12 @@
     </g>
   </g>
   <g id="referencia">
-    <path class="st39" d="M0,0h779.9l-30.3,59.7c-7.7,15.0-23.2,24.6-40.3,24.6H0V0Z"/>
+    <path class="st39" d="M0,0h620.0l-30.3,59.7c-7.7,15.0-23.2,24.6-40.3,24.6H0V0Z"/>
     <g class="st14">
       <g class="st14">
         <g class="st14">
           <g class="st14">
-            <text class="st19" transform="translate(42.2 35.4)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="32.4">de la Reserva Natural </tspan><tspan class="st37" x="305.0" y="32.4">Fila Cerro Frío–La Cumplida</tspan></text>
+            <text class="st19" transform="translate(42.2 26.7)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="24.4">de la Reserva Natural </tspan><tspan class="st37" x="229.9" y="24.4">Fila Cerro Frío–La Cumplida</tspan></text>
           </g>
         </g>
       </g>

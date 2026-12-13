@@ -217,7 +217,7 @@
       }
 
       .st19 {
-        font-size: 28.1px;
+        font-size: 21.1px;
       }
 
       .st9 {
@@ -779,12 +779,12 @@
     </g>
   </g>
   <g id="referencia">
-    <path class="st39" d="M0,0h779.9l-31.2,61.5c-7.9,15.5-23.9,25.3-41.6,25.3H0V0Z"/>
+    <path class="st39" d="M0,0h620.0l-30.3,59.7c-7.7,15.0-23.2,24.6-40.3,24.6H0V0Z"/>
     <g class="st14">
       <g class="st14">
         <g class="st14">
           <g class="st14">
-            <text class="st19" transform="translate(42.2 36.8)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="33.7">de la Reserva Natural </tspan><tspan class="st37" x="317.0" y="33.7">Cerro Quiabuc–Las Brisas</tspan></text>
+            <text class="st19" transform="translate(42.2 27.8)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="25.4">de la Reserva Natural </tspan><tspan class="st37" x="238.9" y="25.4">Cerro Quiabuc–Las Brisas</tspan></text>
           </g>
         </g>
       </g>

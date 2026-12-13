@@ -21,7 +21,8 @@ Uso:
 Opciones:
   --pais NOMBRE=pais     país de una concesión (china, canada, colombia, nicaragua,
                          reino-unido). Por defecto se deduce de la bandera de la leyenda.
-  --titulo-chico         barra más corta (fondos con logo de Heinrich Böll).
+  --titulo-grande        título de 32 px y barra larga, como el Bosawás original.
+  Por defecto: 25 px y barra de 620 px como máximo, para dejar libre la franja de los dos logos.
   El título se achica solo si no entra; el «de la Reserva Natural» sale de la categoría.
 Solo usa Python 3 y Pillow.
 """
@@ -140,7 +141,7 @@ def main():
     ap.add_argument('--archivo', required=True)
     ap.add_argument('--titulo', required=True)
     ap.add_argument('--pais', action='append', default=[])
-    ap.add_argument('--titulo-chico', action='store_true')
+    ap.add_argument('--titulo-grande', action='store_true', help='título de 32 px como Bosawás (sin franja de logos)')
     ap.add_argument('--omitir', action='append', default=[], help='lote de la leyenda que no va (p. ej. no está en el documento)')
     ap.add_argument('--prefijo', help='p. ej. «de la Reserva Natural» (por defecto, según la categoría en data)')
     ap.add_argument('--ha', type=float, help='hectáreas del área (por defecto, las de data)')
@@ -274,9 +275,10 @@ def main():
     # artículo y la categoría del área (de data) y el tamaño ajustado para que no pise el logo.
     prefijo = a.prefijo or prefijo_de(a.id)
     linea2 = f'{prefijo} '
-    ancho_max = 540 if a.titulo_chico else 690     # con logo de Böll la barra es más corta
+    ancho_max = 690 if a.titulo_grande else 520    # barra corta: deja libre la franja de logos (x ≥ 640)
+    tope = 779.9 if a.titulo_grande else 620
     w1, w_pre, w2 = medir('Mapa de concesión minera dentro'), medir(linea2), medir(linea2 + a.titulo)
-    tam = min(32.0, 32.0 * ancho_max / max(w1, w2))
+    tam = min(32.0 if a.titulo_grande else 25.0, 32.0 * ancho_max / max(w1, w2))
     k = tam / 32.0
     viejo = ('<text class="st19" transform="translate(42.2 42)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan>'
              '<tspan class="st36" x="0" y="38.4">de la Reserva Natural </tspan><tspan class="st37" x="358.6" y="38.4">Bosawás</tspan></text>')
@@ -286,7 +288,7 @@ def main():
                   f'<tspan class="st36" x="0" y="{38.4 * k:.1f}">{linea2}</tspan><tspan class="st37" x="{(w_pre * 358.6 / 361 + 3) * k:.1f}" y="{38.4 * k:.1f}">{a.titulo}</tspan></text>', 1)
     t = t.replace('.st19 {\n        font-size: 32px;', f'.st19 {{\n        font-size: {tam:.1f}px;', 1)
     # barra: largo según el texto, alto según el tamaño de letra (la forma es la de Bosawás)
-    largo = min(779.9, 42.2 + max(w1, w2) * k + 75)
+    largo = min(tope, 42.2 + max(w1, w2) * k + 75)
     alto = 99.1 * max(k, 0.85)
     e = alto / 99.1
     t = t.replace('<path class="st39" d="M0,0h779.9l-35.6,70.2c-9,17.7-27.3,28.9-47.4,28.9H0V0Z"/>',

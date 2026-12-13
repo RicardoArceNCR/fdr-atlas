@@ -217,7 +217,7 @@
       }
 
       .st19 {
-        font-size: 32.0px;
+        font-size: 24.4px;
       }
 
       .st9 {
@@ -640,12 +640,12 @@
     </g>
   </g>
   <g id="referencia">
-    <path class="st39" d="M0,0h779.9l-35.6,70.2c-9.0,17.7-27.3,28.9-47.4,28.9H0V0Z"/>
+    <path class="st39" d="M0,0h620.0l-30.3,59.7c-7.7,15.0-23.2,24.6-40.3,24.6H0V0Z"/>
     <g class="st14">
       <g class="st14">
         <g class="st14">
           <g class="st14">
-            <text class="st19" transform="translate(42.2 42.0)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="38.4">del Refugio de Vida Silvestre </tspan><tspan class="st37" x="469.9" y="38.4">Río San Juan</tspan></text>
+            <text class="st19" transform="translate(42.2 32.0)"><tspan class="st36"><tspan x="0" y="0">Mapa de concesión minera dentro</tspan></tspan><tspan class="st36" x="0" y="29.2">del Refugio de Vida Silvestre </tspan><tspan class="st37" x="357.7" y="29.2">Río San Juan</tspan></text>
           </g>
         </g>
       </g>

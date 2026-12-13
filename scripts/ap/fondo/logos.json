@@ -1,0 +1,7 @@
+{
+  "nota": "Logos que se ponen sobre la placa en cada fondo (coordenadas del lienzo 927×980). Para cambiar un logo: reemplazar el archivo en img/logos/ o editar esta lista y volver a correr componer-fondo.py en todos los mapas.",
+  "logos": [
+    { "archivo": "img/logos/hbs-centroamerica.png", "x": 640, "y": 22, "ancho": 265 },
+    { "archivo": "img/Logo-fdr.webp", "x": 805, "y": 78, "ancho": 100 }
+  ]
+}

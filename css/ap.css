@@ -544,76 +544,62 @@
   box-shadow: 0 0 0 1px rgb(0 0 0 / .12); vertical-align: -.2em; }
 .concesion-card__badge { display: inline-flex; align-items: center; gap: .4em; }
 
-/* ─── Proporción y encendido de cifras ─────────────────────────────────────
+/* ─── Proporción (mínima) y encendido de cifras ─────────────────────────────
  * Ver renderProporcion() y encenderStats() en js/ap/render-ap.js.
+ * Sin tarjeta: frase de una línea + barra de 4 px sobre el fondo claro del
+ * panel. Al pasar por una concesión/bandera, la nota sustituye a la frase en
+ * el mismo sitio (no agrega alto). Las 4 cifras quedan como venían; en hover
+ * solo se les enciende el borde.
+ * Contraste sobre #f2f4f2: texto #1c2b24 13.4:1, rojo texto #a8301f 6.1:1,
+ * barra #c0392b 4.9:1 (>3:1), pista #bfcfc4 vs rojo 3.4:1; borde #e0574a
+ * sobre la tarjeta #13261c 4.3:1.
  * ─────────────────────────────────────────────────────────────────────────── */
-/* ─── Proporción protegida / concesionada + encendido ─── */
 .diptico .diptico__stats--ap .stat-proporcion {
-  grid-column: 1 / -1; padding: 12px 14px 10px;
+  grid-column: 1 / -1;
+  margin-top: 2px;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background: #13261c; border: 1px solid rgba(255,255,255,.12); border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(10,30,20,.12);
-  transition: border-color 200ms ease;
 }
-/* la barrita del % pasa a la barra grande */
-.diptico__stats--ap.tiene-proporcion .stat__barra { display: none; }
-.stat-proporcion__frase {
-  margin: 0 0 8px; font-size: 15px; line-height: 1.35; color: rgba(255,255,255,.88);
-  text-wrap: balance;
+.stat-proporcion__texto { display: grid; }
+.stat-proporcion__frase,
+.stat-proporcion__nota {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  transition: opacity 150ms ease;
 }
-.stat-proporcion__frase strong { color: #fff; font-weight: 700; }
-.stat-proporcion__frase .rojo { color: #ff8a7d; }
+.stat-proporcion__frase { color: #1c2b24; }
+.stat-proporcion__frase strong { color: #a8301f; font-weight: 700; }
+.stat-proporcion__nota { color: #a8301f; font-weight: 600; opacity: 0; }
 .stat-proporcion__barra {
-  position: relative; display: flex; height: 14px; border-radius: 3px;
-  background: #4f8a63; /* protegida sin concesión */
-  overflow: visible;
+  display: flex;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: #bfcfc4;               /* resto del área protegida */
+  overflow: hidden;
 }
 .stat-proporcion__conc {
-  height: 100%; min-width: 3px;           /* lo pequeño nunca desaparece */
-  border-radius: 3px 0 0 3px;
-  background: repeating-linear-gradient(135deg, #c0392b 0 4px, #a8301f 4px 7px);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.35);
-  transition: filter 200ms ease, box-shadow 200ms ease, transform 200ms ease;
-  transform-origin: left center;
-}
-.stat-proporcion__conc[data-total="1"] { border-radius: 3px; }
-.stat-proporcion__escala {
-  display: flex; justify-content: space-between; gap: 12px; margin-top: 6px;
-  font-size: 11.5px; color: rgba(255,255,255,.72); font-variant-numeric: tabular-nums;
-}
-.stat-proporcion__escala i {
-  display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; vertical-align: -1px;
-}
-.stat-proporcion__escala .k-conc { background: #c0392b; }
-.stat-proporcion__escala .k-prot { background: #4f8a63; }
-.stat-proporcion__nota {
-  min-height: 1.3em; margin: 4px 0 0; font-size: 12px; color: #ffb3aa;
-  opacity: 0; transition: opacity 200ms ease;
+  min-width: 2px;                     /* 0.002 % sigue viéndose */
+  background: #c0392b;
 }
 
-/* Encendido */
-.diptico__stats--ap .stat { transition: background-color 200ms ease, border-color 200ms ease; }
+/* Encendido: solo borde en las 2 cifras de concesión */
+.diptico__stats--ap .stat { transition: border-color 150ms ease, box-shadow 150ms ease; }
 .diptico__stats--ap.is-encendido .stat--ha-conc,
 .diptico__stats--ap.is-encendido .stat--porcentaje {
-  background: #4a1a14; border-color: #c0392b;
+  border-color: #e0574a;
+  box-shadow: inset 0 0 0 1px #e0574a, 0 2px 8px rgba(10, 30, 20, 0.12);
 }
-.diptico__stats--ap.is-encendido .stat--ha-conc .stat__valor,
-.diptico__stats--ap.is-encendido .stat--porcentaje .stat__valor { color: #fff !important; }
-.diptico__stats--ap.is-encendido .stat__barra span { background: #c0392b; }
-.diptico__stats--ap.is-encendido .stat-proporcion__conc {
-  filter: brightness(1.25) saturate(1.2);
-  box-shadow: 0 0 0 2px #fff, 0 0 10px 2px rgba(192,57,43,.7);
-}
+.diptico__stats--ap.is-encendido .stat-proporcion__frase { opacity: 0; }
 .diptico__stats--ap.is-encendido .stat-proporcion__nota { opacity: 1; }
-.diptico .diptico__stats--ap.is-encendido .stat-proporcion { border-color: #c0392b; }
-
-/* el % pasa de verde a rojo claro: mismo color que la barra */
-.diptico .diptico__stats.diptico__stats--ap.tiene-proporcion { --ap-acento-stat: #ff8a7d; }
 
 @media (max-width: 767px) {
-  .stat-proporcion__frase { font-size: 14px; }
-  .stat-proporcion__escala { flex-direction: column; gap: 2px; }
+  .stat-proporcion__texto { min-height: 36px; }   /* frase o nota de 2 líneas sin salto */
+}
+@media print {
+  .stat-proporcion__nota { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .diptico__stats--ap .stat, .stat-proporcion__conc, .stat-proporcion__nota { transition: none; }
+  .diptico__stats--ap .stat, .stat-proporcion__frase, .stat-proporcion__nota { transition: none; }
 }

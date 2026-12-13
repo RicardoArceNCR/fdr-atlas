@@ -982,8 +982,8 @@ function desactivar(svgEl, card, todosLosIds = [], svgIdAPais = {}) {
  * Pedido de Ricardo (12 dic): mostrar cuánto del área está concesionada (en
  * varias pasa del 50 %) y encender las cifras al pasar por la concesión, su
  * fila o la bandera del país. Propuesta de dataviz probada de 0.002 % a 100 %:
- * tarjeta con frase («71 de cada 100 hectáreas…») y barra apilada; la barra
- * tiene mínimo visible y la cifra exacta va en la leyenda. Sólo usa t.stats:
+ * versión mínima (pedido 12 dic): frase de un renglón y barra de 4 px, sin
+ * leyenda (repetía las cifras); las 4 cifras quedan como venían. Sólo usa t.stats:
  * si un lote no tiene hectáreas propias ('—') no se inventa, se dice.
  * ─────────────────────────────────────────────────────────────────────────── */
 /* Proporción ha protegidas vs concesionadas (usa sólo t.stats) */
@@ -999,14 +999,13 @@ function renderProporcion(t) {
   const pct = parseFloat(s.porcentaje);
   if (!Number.isFinite(pct)) return;
   cont.querySelectorAll(".stat")[2]?.classList.add("stat--ha-conc");
-  cont.classList.add("tiene-proporcion");
 
   const nombre = t.nombre || "el área";
   const redondo = Math.round(pct);
   let frase;
-  if (pct >= 100) frase = `<strong class="rojo">Toda</strong> la superficie de ${nombre} está concesionada.`;
-  else if (pct < 1) frase = `<strong class="rojo">Menos de 1</strong> de cada 100 hectáreas de ${nombre} está concesionada.`;
-  else frase = `<strong class="rojo">${redondo} de cada 100</strong> hectáreas de ${nombre} ${redondo === 1 ? "está concesionada" : "están concesionadas"}.`;
+  if (pct >= 100) frase = `<strong>Toda</strong> la superficie de ${nombre} está concesionada.`;
+  else if (pct < 1) frase = `<strong>Menos de 1</strong> de cada 100 hectáreas de ${nombre} está concesionada.`;
+  else frase = `<strong>${redondo} de cada 100</strong> hectáreas de ${nombre} ${redondo === 1 ? "está concesionada" : "están concesionadas"}.`;
 
   let el = document.getElementById("stat-proporcion");
   if (!el) {
@@ -1016,15 +1015,14 @@ function renderProporcion(t) {
     cont.appendChild(el);
   }
   el.innerHTML = `
-    <p class="stat-proporcion__frase">${frase}</p>
+    <div class="stat-proporcion__texto">
+      <p class="stat-proporcion__frase">${frase}</p>
+      <p class="stat-proporcion__nota" id="stat-proporcion-nota" aria-live="polite"></p>
+    </div>
     <div class="stat-proporcion__barra" role="img"
          aria-label="${s.hectareas_concesiones} de ${s.hectareas_area} hectáreas concesionadas (${s.porcentaje} %)">
-      <span class="stat-proporcion__conc" style="width:${Math.min(pct, 100)}%" ${pct >= 100 ? 'data-total="1"' : ""}></span>
-    </div>
-    <div class="stat-proporcion__escala" aria-hidden="true">
-      <span><i class="k-conc"></i>${s.hectareas_concesiones} ha concesionadas</span>
-      <span><i class="k-prot"></i>${s.hectareas_area} ha protegidas en total</span></div>
-    <p class="stat-proporcion__nota" id="stat-proporcion-nota" aria-live="polite"></p>`;
+      <span class="stat-proporcion__conc" style="width:${Math.min(pct, 100)}%"></span>
+    </div>`;
 }
 
 /* Encender: detalle = { concesion } | { pais, n } | null */
@@ -1042,7 +1040,7 @@ function encenderStats(on, t, detalle) {
     if (ha !== null) {
       nota.textContent = `${c.nombre}: ${c.hectareas.replace(/ dentro del área/, "")} ha dentro del área`;
     } else {
-      nota.textContent = `${c.nombre}: 1 de ${total} lotes, que juntos suman ${t.stats.hectareas_concesiones} ha (no hay cifra por lote)`;
+      nota.textContent = `${c.nombre}: 1 de ${total} lotes; juntos suman ${t.stats.hectareas_concesiones} ha`;
     }
   } else if (detalle?.pais) {
     nota.textContent = detalle.n === total

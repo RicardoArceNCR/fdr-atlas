@@ -618,3 +618,8 @@
 @media print {
   .diptico .diptico__stats.diptico__stats--ap { --ap-acento-stat: #a8301f; --ap-verde-stat: #205736; }
 }
+
+/* Una sola barra (pedido 12 dic): la barrita de la tarjeta % repetía la barra
+ * ancha de la proporción. La tarjeta da la cifra; la línea de abajo la explica.
+ * (Por lote no hay más de un tramo con hectáreas, así que segmentar no aporta.) */
+.diptico__stats--ap .stat__barra { display: none; }

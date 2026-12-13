@@ -569,4 +569,14 @@ function getTotales() {
   };
 }
 
-export { AREAS_PROTEGIDAS, SECCIONES, getArea, getBadgeClass, getLabelPais, getTotales };
+/**
+ * Bandera circular del país (sprite img/banderas/banderas.svg; un <symbol> por
+ * valor de `pais`, incluidos reserva y sin-nombre). Decorativa: va siempre junto
+ * al nombre escrito, así que aria-hidden. `base` = ruta a la raíz del sitio.
+ * Sprite y no emoji: Windows no dibuja emojis de bandera (muestra «CN»).
+ */
+function banderaSVG(pais, base = '../../') {
+  return `<svg class="bandera" aria-hidden="true" focusable="false"><use href="${base}img/banderas/banderas.svg#${pais}"/></svg>`;
+}
+
+export { AREAS_PROTEGIDAS, SECCIONES, getArea, getBadgeClass, getLabelPais, getTotales, banderaSVG };

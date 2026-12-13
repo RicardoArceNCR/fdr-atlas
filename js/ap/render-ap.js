@@ -17,6 +17,7 @@ import {
   getArea as getTerritorio,
   getBadgeClass,
   getLabelPais,
+  banderaSVG,
 } from "./data-areas-protegidas.js";
 
 const SVG_CACHE = {};
@@ -535,6 +536,9 @@ function renderLeyenda(t) {
   }
 }
 
+/* Área en pantalla: la usa encenderStats() desde los hovers. */
+let AREA = null;
+
 function renderStats(t) {
   const container = document.querySelector(".diptico__stats");
   if (!t.stats) {
@@ -557,6 +561,8 @@ function renderStats(t) {
     // mínimo visible de 1% para que 0.002% no desaparezca del todo
     barra.style.width = v > 0 ? `${Math.max(v, 1)}%` : "0";
   }
+  AREA = t;
+  renderProporcion(t);
 }
 
 function renderConcesiones(t) {
@@ -587,7 +593,7 @@ function renderConcesiones(t) {
 
       const badge = document.createElement("div");
       badge.className = `concesion-card__badge ${getBadgeClass(c.pais)}`;
-      badge.textContent = getLabelPais(c.pais);
+      badge.innerHTML = banderaSVG(c.pais) + `<span>${getLabelPais(c.pais)}</span>`;
 
       card.appendChild(patron);
       card.appendChild(info);
@@ -924,6 +930,10 @@ function initInteractividad(concesiones) {
     svgEl.addEventListener("mouseleave", () => desactivar(svgGroup, card, todosLosIds, svgIdAPais));
     card.addEventListener("mouseenter", () => activar(svgGroup, card, todosLosIds, svgIdAPais));
     card.addEventListener("mouseleave", () => desactivar(svgGroup, card, todosLosIds, svgIdAPais));
+    // Teclado: la fila se puede enfocar y enciende lo mismo que el cursor
+    card.tabIndex = 0;
+    card.addEventListener("focus", () => activar(svgGroup, card, todosLosIds, svgIdAPais));
+    card.addEventListener("blur", () => desactivar(svgGroup, card, todosLosIds, svgIdAPais));
   });
 }
 
@@ -947,6 +957,8 @@ function activar(svgEl, card, todosLosIds = [], svgIdAPais = {}) {
   const pais = svgIdAPais[svgEl.id];
   const paisEl = getPaisEl(pais);
   paisEl?.classList.add('pais-btn--activo', 'pais--activo');
+
+  if (AREA) encenderStats(true, AREA, { concesion: AREA.concesiones?.find(c => c.svg_id === svgEl.id) });
 }
 
 function desactivar(svgEl, card, todosLosIds = [], svgIdAPais = {}) {
@@ -962,6 +974,81 @@ function desactivar(svgEl, card, todosLosIds = [], svgIdAPais = {}) {
   const pais = svgIdAPais[svgEl.id];
   const paisEl = getPaisEl(pais);
   paisEl?.classList.remove('pais-btn--activo', 'pais--activo');
+
+  if (AREA) encenderStats(false, AREA);
+}
+
+/* ─── Proporción ha protegidas / concesionadas y «encendido» ────────────────
+ * Pedido de Ricardo (12 dic): mostrar cuánto del área está concesionada (en
+ * varias pasa del 50 %) y encender las cifras al pasar por la concesión, su
+ * fila o la bandera del país. Propuesta de dataviz probada de 0.002 % a 100 %:
+ * tarjeta con frase («71 de cada 100 hectáreas…») y barra apilada; la barra
+ * tiene mínimo visible y la cifra exacta va en la leyenda. Sólo usa t.stats:
+ * si un lote no tiene hectáreas propias ('—') no se inventa, se dice.
+ * ─────────────────────────────────────────────────────────────────────────── */
+/* Proporción ha protegidas vs concesionadas (usa sólo t.stats) */
+function numHa(s) {
+  const n = parseFloat(String(s ?? "").replace(/,/g, ""));
+  return Number.isFinite(n) ? n : null;
+}
+
+function renderProporcion(t) {
+  const cont = document.querySelector(".diptico__stats--ap");
+  const s = t.stats;
+  if (!cont || !s) return;
+  const pct = parseFloat(s.porcentaje);
+  if (!Number.isFinite(pct)) return;
+  cont.querySelectorAll(".stat")[2]?.classList.add("stat--ha-conc");
+  cont.classList.add("tiene-proporcion");
+
+  const nombre = t.nombre || "el área";
+  const redondo = Math.round(pct);
+  let frase;
+  if (pct >= 100) frase = `<strong class="rojo">Toda</strong> la superficie de ${nombre} está concesionada.`;
+  else if (pct < 1) frase = `<strong class="rojo">Menos de 1</strong> de cada 100 hectáreas de ${nombre} está concesionada.`;
+  else frase = `<strong class="rojo">${redondo} de cada 100</strong> hectáreas de ${nombre} ${redondo === 1 ? "está concesionada" : "están concesionadas"}.`;
+
+  let el = document.getElementById("stat-proporcion");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "stat-proporcion";
+    el.className = "stat-proporcion";
+    cont.appendChild(el);
+  }
+  el.innerHTML = `
+    <p class="stat-proporcion__frase">${frase}</p>
+    <div class="stat-proporcion__barra" role="img"
+         aria-label="${s.hectareas_concesiones} de ${s.hectareas_area} hectáreas concesionadas (${s.porcentaje} %)">
+      <span class="stat-proporcion__conc" style="width:${Math.min(pct, 100)}%" ${pct >= 100 ? 'data-total="1"' : ""}></span>
+    </div>
+    <div class="stat-proporcion__escala" aria-hidden="true">
+      <span><i class="k-conc"></i>${s.hectareas_concesiones} ha concesionadas</span>
+      <span><i class="k-prot"></i>${s.hectareas_area} ha protegidas en total</span></div>
+    <p class="stat-proporcion__nota" id="stat-proporcion-nota" aria-live="polite"></p>`;
+}
+
+/* Encender: detalle = { concesion } | { pais, n } | null */
+function encenderStats(on, t, detalle) {
+  const cont = document.querySelector(".diptico__stats--ap");
+  const nota = document.getElementById("stat-proporcion-nota");
+  if (!cont) return;
+  cont.classList.toggle("is-encendido", on);
+  if (!nota) return;
+  if (!on) { nota.textContent = ""; return; }
+  const total = t.concesiones?.length || 0;
+  const c = detalle?.concesion;
+  if (c) {
+    const ha = numHa(c.hectareas);
+    if (ha !== null) {
+      nota.textContent = `${c.nombre}: ${c.hectareas.replace(/ dentro del área/, "")} ha dentro del área`;
+    } else {
+      nota.textContent = `${c.nombre}: 1 de ${total} lotes, que juntos suman ${t.stats.hectareas_concesiones} ha (no hay cifra por lote)`;
+    }
+  } else if (detalle?.pais) {
+    nota.textContent = detalle.n === total
+      ? `Todas las concesiones son de ${detalle.label}: ${t.stats.hectareas_concesiones} ha`
+      : `${detalle.n} de ${total} concesiones son de ${detalle.label}`;
+  }
 }
 
 /* ─── Tooltip de poblados ─────────────────────────────────────────────────── */
@@ -1033,11 +1120,13 @@ function initHoverPaises(concesiones) {
       resetSeleccionarTodas();
       activarPais(idsActivos, idsTodos);
       paisEl.classList.add('pais-btn--activo', 'pais--activo');
+      if (AREA) encenderStats(true, AREA, { pais, n: idsActivos.length, label: getLabelPais(pais) });
     });
 
     paisEl.addEventListener('mouseleave', () => {
       desactivarPais(idsTodos);
       paisEl.classList.remove('pais-btn--activo', 'pais--activo');
+      if (AREA) encenderStats(false, AREA);
     });
   });
 }

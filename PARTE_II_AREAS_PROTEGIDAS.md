@@ -335,3 +335,24 @@ partir del `relieve-*.png` en Photoshop en vez de usar `componer-fondo.py`.
 **De publicación**
 - Los archivos de la Parte II no están en git todavía.
 - Si el enlace público (y el QR) apuntan a `atlas/`, la portada de entrada no se ve hasta apuntar a la raíz.
+
+---
+
+## Intro del mapa (minimapa → territorio)
+
+La primera ficha que se abre en la sesión muestra el minimapa en grande; después se encoge a su
+esquina mientras la silueta del área crece hasta ser el territorio. Código y tiempos en
+`js/ap/intro-minimapa.js`; estilos al final de `css/ap.css`.
+
+- El mapa se pinta debajo de una tapa y solo se animan la tapa y las copias livianas. **No animar
+  las capas del SVG**: medido, atrasa ~1,7 s la carga principal en móvil lento y la opacidad sobre
+  `#mapa-svg-inline` rompe la mezcla del halo.
+- Se salta con clic, toque, rueda o tecla. No corre con movimiento reducido. En la ficha donde
+  corrió, «Recorrer por país» no arranca solo: queda en su botón.
+- **Al agregar un mapa o mover el círculo del minimapa**, regenerar las copias livianas:
+
+```bash
+python3 scripts/ap/generar-minimapas.py
+```
+
+- Para volver a verla: cerrar la pestaña y abrir otra, o borrar `ap-intro-vista` de sessionStorage.

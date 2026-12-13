@@ -47,11 +47,11 @@
     gap: clamp(1.5rem, 4vw, 3rem);
   }
 
+  /* Logo a la izquierda y el bloque de texto a continuación (12 dic) */
   .lobby__header {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
   }
 
   .lobby__kicker {
@@ -79,7 +79,11 @@
     max-width: 36ch;
   }
 
-  .lobby__logo { width: clamp(90px, 12vw, 140px); height: auto; }
+  .lobby__logo { flex: none; width: clamp(96px, 13vw, 175px); height: auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35)); }
+  @media (max-width: 640px) {
+    .lobby__header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .lobby__logo { width: 76px; }
+  }
 
   .partes {
     display: grid;
@@ -230,12 +234,14 @@
 <body>
   <main class="lobby">
     <header class="lobby__header">
+      <img class="lobby__logo" src="img/portada-ap/logo-fdr-blanco-200.webp"
+           srcset="img/portada-ap/logo-fdr-blanco-200.webp 200w, img/portada-ap/logo-fdr-blanco-360.webp 360w"
+           sizes="(max-width: 640px) 76px, 175px" width="200" height="201" alt="Fundación del Río">
       <div>
         <div class="lobby__kicker">Fundación del Río · Edición 2026</div>
         <h1 class="lobby__titulo">Atlas de Concesiones Mineras</h1>
         <p class="lobby__subtitulo">Nicaragua, en dos partes: territorios de los pueblos y áreas protegidas.</p>
       </div>
-      <img class="lobby__logo" src="img/Logo-fdr.webp" alt="Fundación del Río">
     </header>
 
     <section class="partes" aria-label="Partes del atlas">

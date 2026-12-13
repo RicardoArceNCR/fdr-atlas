@@ -623,3 +623,13 @@
  * ancha de la proporción. La tarjeta da la cifra; la línea de abajo la explica.
  * (Por lote no hay más de un tramo con hectáreas, así que segmentar no aporta.) */
 .diptico__stats--ap .stat__barra { display: none; }
+
+/* ─── Banner de los mapas 30 px menos alto (pedido 12 dic) ─────────────────
+ * Escritorio: el alto sale del padding superior (8.5rem en diptico.css, de la
+ * Parte I, que no se toca); móvil: del min-height de 180 px.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.diptico .diptico__header.diptico__header--ap { padding-top: calc(8.5rem - 30px); }
+@media (max-width: 767px) {
+  .diptico .diptico__header.diptico__header--ap { padding-top: 0; }
+  .diptico .diptico__header--ap.diptico__header--con-banner { min-height: 150px; }
+}

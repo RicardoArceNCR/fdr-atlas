@@ -643,7 +643,7 @@
     position: absolute;
     top: calc(100% + 10px);
     right: var(--m);
-    width: clamp(84px, 7vw, 104px);
+    width: clamp(112px, 9.5vw, 148px); /* más grande (12 dic; era 84–104) */
     height: auto;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45));
   }
@@ -908,7 +908,9 @@
     }
     .portada__cuerpo { justify-content: flex-start; gap: 2rem; padding-top: 1.25rem; }
     .portada__titulo { font-size: clamp(1.875rem, 1.2rem + 3.4vw, 3rem); letter-spacing: -0.015em; }
-    .portada__logo-fdr { width: 64px; }
+    .portada__logo-fdr { width: 84px; }
+    /* el título no pasa por debajo del logo (posición absoluta, arriba a la derecha) */
+    .portada__kicker, .portada__titulo { padding-right: calc(84px + 1rem); }
     .portada__fila { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
     .portada__cta { justify-content: space-between; width: 100%; max-width: 26rem; min-height: 60px; }
     .portada__kicker { color: #a8dcb9; } /* contraste ≥ 5.5:1 sobre el velo móvil */
@@ -954,7 +956,7 @@
         <header class="portada__barra">
           <a class="portada__inicio" href="../index.html">← Inicio del atlas</a>
           <span class="portada__fecha">Noviembre, 2026</span>
-          <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-blanco-200.webp" alt="Fundación del Río" width="200" height="201">
+          <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-blanco-200.webp" srcset="../img/portada-ap/logo-fdr-blanco-200.webp 200w, ../img/portada-ap/logo-fdr-blanco-320.webp 320w" sizes="148px" alt="Fundación del Río" width="200" height="201">
         </header>
 
         <div class="portada__cuerpo">

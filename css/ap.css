@@ -603,3 +603,18 @@
 @media (prefers-reduced-motion: reduce) {
   .diptico__stats--ap .stat, .stat-proporcion__frase, .stat-proporcion__nota { transition: none; }
 }
+
+/* ─── Color por significado en las cifras (pedido 12 dic) ──────────────────
+ * Verde = protegido («Ha protegidas»), rojo = concesionado («% concesionado»
+ * y su barrita). Sobre la tarjeta #13261c: #8fd0a6 8.9:1 · #ee7467 5.6:1
+ * (#c0392b, el rojo del halo y la barra, da 2.9:1 y no pasa AA). Sin ícono:
+ * el color y la etiqueta ya lo explican.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.diptico .diptico__stats.diptico__stats--ap {
+  --ap-acento-stat: #ee7467;            /* % y su barrita */
+  --ap-verde-stat: #8fd0a6;
+}
+.diptico .diptico__stats--ap .stat:first-child .stat__valor { color: var(--ap-verde-stat); }
+@media print {
+  .diptico .diptico__stats.diptico__stats--ap { --ap-acento-stat: #a8301f; --ap-verde-stat: #205736; }
+}

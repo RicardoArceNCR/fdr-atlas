@@ -14,7 +14,7 @@
   imagesrcset="../img/portada-ap/portada-ap-1024.webp 1024w, ../img/portada-ap/portada-ap-1600.webp 1600w"
   imagesizes="100vw" type="image/webp">
 <title>Atlas FDR — Parte II · Áreas protegidas</title>
-<link rel="icon" href="../img/Logo-fdr.webp" type="image/webp">
+<link rel="icon" href="../img/portada-ap/logo-fdr-104.webp" type="image/webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -391,7 +391,7 @@
      Se desarma el modo libro por completo: sin recorte, sin drag,
      scroll normal del documento con las 2 pantallas apiladas. */
 
-  @media (max-width: 899px) {
+  @media (max-width: 899px), (max-height: 719px) {
     html, body { height: auto; }
 
     .visor { height: auto; overflow: visible; }
@@ -781,7 +781,7 @@
   }
 
   /* ── Móvil / tablet vertical ── */
-  @media (max-width: 899px) {
+  @media (max-width: 899px), (max-height: 719px) {
     .pantalla.portada {
       display: grid;
       min-height: 100vh;
@@ -797,6 +797,7 @@
     }
     .portada__cuerpo { justify-content: flex-start; gap: 2rem; padding-top: 1.25rem; }
     .portada__titulo { font-size: clamp(2.15rem, 1.2rem + 3.9vw, 3.4rem); }
+    .portada__kicker { color: #a8dcb9; } /* contraste ≥ 5.5:1 sobre el velo móvil */
     .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
     .cifra--principal { grid-column: 1 / -1; }
     .cifra { padding: 1rem 0 0 1rem; }
@@ -883,7 +884,7 @@
 
         <footer class="portada__creditos rv" style="--t:1400ms; --dy:0px">
           <div class="portada__logos">
-            <img class="portada__logo-fdr" src="../img/Logo-fdr.webp" alt="Fundación del Río" width="220" height="219">
+            <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-104.webp" alt="Fundación del Río" width="104" height="104">
             <span class="portada__sep" aria-hidden="true"></span>
             <img class="portada__logo-hbs" src="../img/logos/hbs-centroamerica.webp" alt="Heinrich Böll Stiftung Centroamérica" width="1175" height="177">
           </div>
@@ -988,7 +989,9 @@
     var libro = document.getElementById('libro');
     var p1 = document.getElementById('pantalla-1');
     var p2 = document.getElementById('pantalla-2');
-    var escritorio = matchMedia('(min-width: 900px)');
+    // Modo libro solo si hay ancho Y alto suficientes; si no, scroll vertical
+    // (en 1366×657 o 1366×768 con Windows al 125 % la franja tapaba las cifras).
+    var escritorio = matchMedia('(min-width: 900px) and (min-height: 720px)');
     var sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
 
     /* Libro (escritorio): la pantalla que no se ve queda inert, así el
@@ -1044,16 +1047,21 @@
     const tot = getTotales();
 
     // Portada: valores finales desde los datos y conteo corto (1.2 s).
-    // El lector de pantalla recibe solo el valor final (aria-label en el dd).
+    // El lector de pantalla recibe solo el valor final: texto sr-only dentro
+    // del dd (no aria-label, que algunos lectores ignoran en un dd).
     const fmtCifra = (k, v) => k === 'hectareas' ? fmt(v) : String(Math.round(v));
     const sinMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cifras = [...document.querySelectorAll('.js-cifra')];
     for (const el of cifras) {
       const k = el.dataset.cifra;
       el.textContent = fmtCifra(k, tot[k]);
-      el.closest('dd').setAttribute('aria-label', el.closest('dd').textContent.trim().replace(/ha$/, ' hectáreas'));
+      const dd = el.closest('dd');
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = el.textContent + (k === 'hectareas' ? ' hectáreas' : '');
       el.setAttribute('aria-hidden', 'true');
       el.nextElementSibling?.setAttribute('aria-hidden', 'true');
+      dd.appendChild(sr);
     }
     const nombres = [...new Set(AREAS_PROTEGIDAS.flatMap(a => a.paises || []))].map(getLabelPais);
     document.getElementById('portada-paises').textContent =
@@ -1064,7 +1072,7 @@
       // así «ha» no se mueve mientras cuentan.
       const fuentes = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]);
       fuentes.then(() => {
-        const DUR = 1200, t0 = performance.now() + 500;
+        const DUR = 1200, t0 = performance.now();
         cifras.forEach(el => {
           el.style.minWidth = el.getBoundingClientRect().width + 'px';
           el.textContent = fmtCifra(el.dataset.cifra, 0);

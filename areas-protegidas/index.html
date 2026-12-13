@@ -811,15 +811,11 @@
     max-width: 22ch;
   }
   .cifra__pais { white-space: nowrap; }
-  .cifra__punto {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 6px;
-    border-radius: 50%;
-    vertical-align: .05em;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, .4);
-  }
+  .cifra__pais .bandera { margin-right: .35em; }
+  .bandera { width: 1.15em; height: 1.15em; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .12); vertical-align: -.2em; }
+  .cifra__pais .bandera { box-shadow: 0 0 0 1.5px rgb(255 255 255 / .55); }
+  .idx-paises .bandera { width: 16px; height: 16px; }
+  .indice__leyenda .bandera { width: 14px; height: 14px; margin-right: 2px; }
   .cifra__nota {
     display: block;
     margin-top: .2rem;
@@ -1033,9 +1029,9 @@
 
           <div class="indice__pie">
             <div class="indice__leyenda">
-              <span><span class="idx-dot dot-china"></span> China</span>
-              <span><span class="idx-dot dot-colombia"></span> Colombia</span>
-              <span><span class="idx-dot dot-canada"></span> Canadá</span>
+              <span><svg class="bandera" aria-hidden="true" focusable="false"><use href="../img/banderas/banderas.svg#china"/></svg> China</span>
+              <span><svg class="bandera" aria-hidden="true" focusable="false"><use href="../img/banderas/banderas.svg#colombia"/></svg> Colombia</span>
+              <span><svg class="bandera" aria-hidden="true" focusable="false"><use href="../img/banderas/banderas.svg#canada"/></svg> Canadá</span>
             </div>
             <div>Fundación del Río · 2026</div>
           </div>
@@ -1150,7 +1146,7 @@
   </script>
 
   <script type="module">
-    import { AREAS_PROTEGIDAS, SECCIONES, getTotales, getLabelPais } from '../js/ap/data-areas-protegidas.js';
+    import { AREAS_PROTEGIDAS, SECCIONES, getTotales, getLabelPais, banderaSVG } from '../js/ap/data-areas-protegidas.js';
 
     const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const tot = getTotales();
@@ -1174,7 +1170,7 @@
     }
     // Países con el punto de color que usa el atlas en mapas e índice
     const paises = [...new Set(AREAS_PROTEGIDAS.flatMap(a => a.paises || []))];
-    const conPunto = paises.map(p => `<span class="cifra__pais"><span class="cifra__punto dot-${p}" aria-hidden="true"></span>${getLabelPais(p)}</span>`);
+    const conPunto = paises.map(p => `<span class="cifra__pais">${banderaSVG(p, '../')}${getLabelPais(p)}</span>`);
     document.getElementById('portada-paises').innerHTML =
       conPunto.length > 1 ? conPunto.slice(0, -1).join(', ') + ' y ' + conPunto.at(-1) : conPunto.join('');
 
@@ -1229,7 +1225,7 @@
           <span class="idx-cat">${a.categoria}</span>
           <span>${a.stats.hectareas_area} ha</span>
           <span class="idx-tag${alta ? ' idx-tag--alta' : ''}">${a.stats.porcentaje}% concesionado</span>
-          <span class="idx-paises">${(a.paises || []).map(p => `<span class="idx-dot dot-${p}"></span>`).join('')}</span>
+          <span class="idx-paises" role="img" aria-label="Capital: ${(a.paises || []).map(getLabelPais).join(', ')}">${(a.paises || []).map(p => banderaSVG(p, '../')).join('')}</span>
         </div>`;
       lista.appendChild(fila);
     }

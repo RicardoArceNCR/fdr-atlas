@@ -535,3 +535,91 @@
 @media print {
   #concesiones-halo { mix-blend-mode: multiply; opacity: 0.35; }
 }
+
+/* ─── Banderas (sprite img/banderas/banderas.svg) ──────────────────────────
+ * banderaSVG() en data-areas-protegidas.js. Chip de «Detalle de concesiones»:
+ * bandera + nombre (el nombre no se quita: lectores de pantalla y Windows).
+ * ─────────────────────────────────────────────────────────────────────────── */
+.bandera { width: 1.15em; height: 1.15em; flex: none; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .12); vertical-align: -.2em; }
+.concesion-card__badge { display: inline-flex; align-items: center; gap: .4em; }
+
+/* ─── Proporción (mínima) y encendido de cifras ─────────────────────────────
+ * Ver renderProporcion() y encenderStats() en js/ap/render-ap.js.
+ * Sin tarjeta: frase de una línea + barra de 4 px sobre el fondo claro del
+ * panel. Al pasar por una concesión/bandera, la nota sustituye a la frase en
+ * el mismo sitio (no agrega alto). Las 4 cifras quedan como venían; en hover
+ * solo se les enciende el borde.
+ * Contraste sobre #f2f4f2: texto #1c2b24 13.4:1, rojo texto #a8301f 6.1:1,
+ * barra #c0392b 4.9:1 (>3:1), pista #bfcfc4 vs rojo 3.4:1; borde #e0574a
+ * sobre la tarjeta #13261c 4.3:1.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.diptico .diptico__stats--ap .stat-proporcion {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+.stat-proporcion__texto { display: grid; }
+.stat-proporcion__frase,
+.stat-proporcion__nota {
+  grid-area: 1 / 1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  transition: opacity 150ms ease;
+}
+.stat-proporcion__frase { color: #1c2b24; }
+.stat-proporcion__frase strong { color: #a8301f; font-weight: 700; }
+.stat-proporcion__nota { color: #a8301f; font-weight: 600; opacity: 0; }
+.stat-proporcion__barra {
+  display: flex;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: #bfcfc4;               /* resto del área protegida */
+  overflow: hidden;
+}
+.stat-proporcion__conc {
+  min-width: 2px;                     /* 0.002 % sigue viéndose */
+  background: #c0392b;
+}
+
+/* Encendido: solo borde en las 2 cifras de concesión */
+.diptico__stats--ap .stat { transition: border-color 150ms ease, box-shadow 150ms ease; }
+.diptico__stats--ap.is-encendido .stat--ha-conc,
+.diptico__stats--ap.is-encendido .stat--porcentaje {
+  border-color: #e0574a;
+  box-shadow: inset 0 0 0 1px #e0574a, 0 2px 8px rgba(10, 30, 20, 0.12);
+}
+.diptico__stats--ap.is-encendido .stat-proporcion__frase { opacity: 0; }
+.diptico__stats--ap.is-encendido .stat-proporcion__nota { opacity: 1; }
+
+@media (max-width: 767px) {
+  .stat-proporcion__texto { min-height: 36px; }   /* frase o nota de 2 líneas sin salto */
+}
+@media print {
+  .stat-proporcion__nota { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .diptico__stats--ap .stat, .stat-proporcion__frase, .stat-proporcion__nota { transition: none; }
+}
+
+/* ─── Color por significado en las cifras (pedido 12 dic) ──────────────────
+ * Verde = protegido («Ha protegidas»), rojo = concesionado («% concesionado»
+ * y su barrita). Sobre la tarjeta #13261c: #8fd0a6 8.9:1 · #ee7467 5.6:1
+ * (#c0392b, el rojo del halo y la barra, da 2.9:1 y no pasa AA). Sin ícono:
+ * el color y la etiqueta ya lo explican.
+ * ─────────────────────────────────────────────────────────────────────────── */
+.diptico .diptico__stats.diptico__stats--ap {
+  --ap-acento-stat: #ee7467;            /* % y su barrita */
+  --ap-verde-stat: #8fd0a6;
+}
+.diptico .diptico__stats--ap .stat:first-child .stat__valor { color: var(--ap-verde-stat); }
+@media print {
+  .diptico .diptico__stats.diptico__stats--ap { --ap-acento-stat: #a8301f; --ap-verde-stat: #205736; }
+}
+
+/* Una sola barra (pedido 12 dic): la barrita de la tarjeta % repetía la barra
+ * ancha de la proporción. La tarjeta da la cifra; la línea de abajo la explica.
+ * (Por lote no hay más de un tramo con hectáreas, así que segmentar no aporta.) */
+.diptico__stats--ap .stat__barra { display: none; }

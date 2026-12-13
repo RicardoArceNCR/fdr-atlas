@@ -595,6 +595,43 @@
   .libro[data-pagina="2"] .portada__foto img,
   .portada.is-fuera .portada__foto img { animation-play-state: paused; }
 
+  /* Neblina en movimiento (12 dic): dos capas de una textura de 6.8 KB
+     (img/portada-ap/neblina.webp, 768×256, se repite sin costura) que se
+     deslizan despacio por la franja donde la foto ya tiene niebla, a
+     distinta velocidad y escala para dar profundidad. Solo se anima
+     transform (GPU, sin repintar). Se dibuja en <canvas> cuando la portada
+     ya está lista: como imagen de fondo (o máscara) Chrome la contaba como
+     «elemento más grande» y el LCP en móvil pasaba de 0.6 a 1.2 s; un canvas
+     no cuenta. Pausa fuera de vista y en la pantalla 2; con movimiento
+     reducido no se muestra. */
+  .portada__neblina {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 18%, #000 40%, #000 66%, transparent 86%);
+            mask-image: linear-gradient(180deg, transparent 18%, #000 40%, #000 66%, transparent 86%);
+  }
+  .portada__neblina canvas {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    opacity: 0;
+    transition: opacity 3s ease;
+    will-change: transform;
+  }
+  .neblina--lejos { top: 30%; height: 42%; animation: neblina-deriva 140s linear infinite; }
+  .neblina--cerca { top: 42%; height: 30%; animation: neblina-deriva 95s linear infinite reverse; }
+  .neblina--lejos.is-lista { opacity: .38; }
+  .neblina--cerca.is-lista { opacity: .22; }
+  @keyframes neblina-deriva {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+  .libro[data-pagina="2"] .portada__neblina canvas,
+  .portada.is-fuera .portada__neblina canvas { animation-play-state: paused; }
+
   /* Velo: oscurece el cielo detrás del título y el pie detrás de las
      cifras; deja respirar la línea de niebla del centro. */
   .portada__velo {
@@ -928,6 +965,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .portada__foto img { animation: none; transform: none; }
+    .portada__neblina { display: none; }
     .js .rv, .js.listo .rv { opacity: 1; transform: none; transition: none; }
     .portada__cta, .portada__cta-flecha { transition: none; }
     .portada__cta:hover .portada__cta-flecha { transform: none; }
@@ -951,6 +989,10 @@
           <source media="(min-width: 900px)" srcset="../img/portada-ap/portada-ap-1024.webp 1024w, ../img/portada-ap/portada-ap-1600.webp 1600w" sizes="100vw" type="image/webp">
           <img src="../img/portada-ap/portada-ap-1600.webp" alt="" width="1600" height="1066" fetchpriority="high" decoding="async">
         </picture>
+        <div class="portada__neblina" aria-hidden="true">
+          <canvas class="neblina--lejos" data-baldosas="2"></canvas>
+          <canvas class="neblina--cerca" data-baldosas="4"></canvas>
+        </div>
         <div class="portada__velo" aria-hidden="true"></div>
 
         <header class="portada__barra">
@@ -1131,6 +1173,30 @@
     function arrancar() {
       if (listo) return; listo = true;
       requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.classList.add('listo'); }); });
+      pintarNeblina();
+    }
+    /* Neblina: dibuja la textura repetida en cada canvas (N baldosas en el
+       200 % de ancho, así el -50 % del bucle cae justo en una costura). */
+    function pintarNeblina() {
+      if (sinMovimiento.matches) return;
+      var tex = new Image();
+      tex.decoding = 'async';
+      tex.onload = function () {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        function pintar() {
+          document.querySelectorAll('.portada__neblina canvas').forEach(function (cv) {
+            var n = +cv.dataset.baldosas, w = cv.clientWidth, h = cv.clientHeight;
+            if (!w || !h) return;
+            cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+            var ctx = cv.getContext('2d'), bw = cv.width / n;
+            for (var i = 0; i < n; i++) ctx.drawImage(tex, Math.round(i * bw), 0, Math.ceil(bw), cv.height);
+            cv.classList.add('is-lista');
+          });
+        }
+        pintar();
+        var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(pintar, 200); });
+      };
+      tex.src = '../img/portada-ap/neblina.webp';
     }
     if (sinMovimiento.matches) { raiz.classList.add('listo'); }
     else {

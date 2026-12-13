@@ -498,3 +498,35 @@
     box-shadow: none;
   }
 }
+
+/* ─── Halo «área afectada» en las concesiones ───────────────────────────────
+ * Ver aplicarHaloConcesiones() en js/ap/render-ap.js.
+ * Ajustes: color y trazo en .halo-forma, intensidad en opacity, desenfoque en
+ * stdDeviation (render-ap.js).
+ * ─────────────────────────────────────────────────────────────────────────── */
+/* mix-blend-mode necesita ver el raster <img> hermano: con z-index el
+   contenedor crea stacking context (grupo aislado) y no mezcla. */
+.mapa-svg-inline { z-index: auto; }
+
+#concesiones-halo {
+  pointer-events: none;
+  mix-blend-mode: color;          /* tiñe de rojo y conserva el relieve */
+  opacity: 0.7;
+  transition: opacity 220ms ease;
+}
+#concesiones-halo .halo-forma {
+  fill: #c0392b;
+  stroke: #c0392b;
+  stroke-width: 6px;              /* se derrama ~3 u. + blur fuera del borde */
+  stroke-linejoin: round;
+  transition: opacity 160ms ease;
+}
+#concesiones-halo .halo-forma--atenuada { opacity: 0.25; }
+#mapa-svg-inline.concesiones--ocultas #concesiones-halo { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #concesiones-halo, #concesiones-halo .halo-forma { transition: none; }
+}
+@media print {
+  #concesiones-halo { mix-blend-mode: multiply; opacity: 0.35; }
+}

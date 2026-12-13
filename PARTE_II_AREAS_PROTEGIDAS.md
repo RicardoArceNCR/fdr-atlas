@@ -66,6 +66,7 @@ Prefijo `ap-` en todos los ids y carpetas para no chocar con los números de la 
 | Subtítulo del banner: solo la ubicación (departamento / región); los pueblos ya no se repiten ahí | `ubicacion`, `renderHeader()` |
 | Banner propio de la Parte II | `COMUNES.banner` → `img/banners/banner-ap.webp` |
 | Brillo de los ríos en bucle: 3 vetas con ritmo y respiración propios | `aplicarBrilloRios()` en render-ap.js, `#rios-brillo` en `css/ap.css` |
+| Halo rojizo difuminado en cada concesión («área afectada»): clon del contorno, rojo #c0392b, desenfoque 6, `mix-blend-mode: color` | `aplicarHaloConcesiones()` en render-ap.js, `#concesiones-halo` en `css/ap.css` |
 | Enlaces "Ver también en la Parte I" (ocultos desde el 12 dic: `mostrar_relacionados: false` en COMUNES) | `territorios_relacionados` |
 | País nuevo **Reino Unido** (color, patrón, badge) | `paises`, `css/ap.css`, `ESCALAS_PAIS` en render-ap.js |
 | Índice agrupado por región y totales de portada calculados | `seccion`, `getTotales()` |

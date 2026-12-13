@@ -202,6 +202,7 @@ async function renderMapa(t) {
         // para no retrasar la aparición del mapa.
         (window.requestIdleCallback || (fn => setTimeout(fn, 300)))(() => aplicarBrilloRios(svgContainer));
         if (t.concesiones) initInteractividad(t.concesiones);
+        aplicarHaloConcesiones(svgContainer);
       } catch (err) {
         console.warn(`No se pudo cargar el SVG del mapa (${assets.svg}):`, err);
         // Mensaje calmo para la persona que ve la página — sin exponer rutas
@@ -432,6 +433,62 @@ function aplicarBrilloRios(contenedor) {
       brillo.classList.toggle('rios-brillo--pausa', !e.isIntersecting);
     }).observe(svg);
   }
+}
+
+/* ─── Halo «área afectada» en las concesiones (Parte II) ──────────────────────
+ *
+ * Pedido de Ricardo (12 dic): lo que hacía en Photoshop —duplicar la forma de
+ * la concesión, rellenarla de rojo, modo de fusión y desenfoque gaussiano—
+ * para que «se sienta el área afectada».
+ *
+ * Se clona el contorno cerrado border-{id} de cada concesión en #concesiones-halo,
+ * debajo de #concesiones, con relleno rojo, trazo de 6 (se derrama fuera del
+ * borde) y feGaussianBlur 6. css/ap.css lo mezcla con mix-blend-mode: color:
+ * tiñe de rojo y conserva el relieve (overlay daba ocre sobre el verde claro;
+ * multiply, pardo). Para que la mezcla vea el raster <img> de abajo, el
+ * contenedor del SVG no puede crear stacking context (z-index: auto en ap.css).
+ * Un MutationObserver copia activa/atenuada del hover a la forma del halo.
+ * Estático: el filtro se rasteriza una vez; no afecta el brillo de los ríos.
+ * ─────────────────────────────────────────────────────────────────────────── */
+function aplicarHaloConcesiones(contenedor) {
+  const svg = contenedor?.querySelector('svg');
+  const con = svg?.querySelector('#concesiones');
+  if (!con || svg.querySelector('#concesiones-halo')) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs = {}) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  };
+
+  const defs = svg.querySelector('defs') || svg.insertBefore(mk('defs'), svg.firstChild);
+  const filtro = mk('filter', {
+    id: 'halo-concesion-blur', filterUnits: 'userSpaceOnUse',
+    x: 0, y: 0, width: 927, height: 980, 'color-interpolation-filters': 'sRGB',
+  });
+  filtro.appendChild(mk('feGaussianBlur', { stdDeviation: 6 })); // unidades del viewBox
+  defs.appendChild(filtro);
+
+  const halo = mk('g', { id: 'concesiones-halo', 'aria-hidden': 'true', filter: 'url(#halo-concesion-blur)' });
+  const formas = new Map();
+  con.querySelectorAll('[id^="border-"]').forEach(borde => {
+    const grupo = borde.parentElement;               // <g id="{svg_id}">
+    const forma = borde.cloneNode(false);
+    ['id', 'class', 'style', 'data-name'].forEach(a => forma.removeAttribute(a));
+    forma.setAttribute('class', 'halo-forma');
+    halo.appendChild(forma);
+    formas.set(grupo, forma);
+  });
+  con.parentNode.insertBefore(halo, con);
+
+  // Espejar activa/atenuada del grupo de la concesión en su halo.
+  const sync = g => {
+    const f = formas.get(g); if (!f) return;
+    f.classList.toggle('halo-forma--activa', g.classList.contains('concesion--activa'));
+    f.classList.toggle('halo-forma--atenuada', g.classList.contains('concesion--atenuada'));
+  };
+  new MutationObserver(ms => ms.forEach(m => sync(m.target)))
+    .observe(con, { subtree: true, attributes: true, attributeFilter: ['class'] });
 }
 
 function renderLeyenda(t) {

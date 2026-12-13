@@ -477,7 +477,15 @@ function aplicarHaloConcesiones(contenedor) {
     const forma = borde.cloneNode(false);
     ['id', 'class', 'style', 'data-name'].forEach(a => forma.removeAttribute(a));
     forma.setAttribute('class', 'halo-forma');
-    halo.appendChild(forma);
+    // Respetar los recortes del original (p. ej. clip-reserva): en Cerro Frío
+    // la concesión sale de la reserva y solo el rayado estaba recortado.
+    const clips = [];
+    for (let e = grupo; e && e !== con; e = e.parentElement) {
+      const c = e.getAttribute('clip-path'); if (c) clips.unshift(c);
+    }
+    let destino = halo;
+    clips.forEach(c => { const g = mk('g', { 'clip-path': c }); destino.appendChild(g); destino = g; });
+    destino.appendChild(forma);
     formas.set(grupo, forma);
   });
   con.parentNode.insertBefore(halo, con);

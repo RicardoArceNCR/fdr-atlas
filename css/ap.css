@@ -511,12 +511,12 @@
 #concesiones-halo {
   pointer-events: none;
   /* Intensidad baja (pedido de Ricardo, 12 dic). Comparadas en Guabule e
-     Indio Maíz: color a baja opacidad vira a pardo/oliva; hard-light al 0.35
+     Indio Maíz: color a baja opacidad vira a pardo/oliva; hard-light al 0.15
      deja un tinte rojizo suave con el relieve y un leve resplandor en el
      borde (lo más parecido a «Superponer» de Photoshop). Más fuerte: subir
-     --halo-intensidad (0.5–0.6). */
+     --halo-intensidad (0.25–0.35). */
   mix-blend-mode: hard-light;
-  opacity: var(--halo-intensidad, 0.35);
+  opacity: var(--halo-intensidad, 0.15);
   transition: opacity 220ms ease;
 }
 #concesiones-halo .halo-forma {

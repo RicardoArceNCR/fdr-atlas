@@ -444,7 +444,7 @@ function aplicarBrilloRios(contenedor) {
  * Se clona el contorno cerrado border-{id} de cada concesión en #concesiones-halo,
  * debajo de #concesiones, con relleno rojo, trazo de 6 (se derrama fuera del
  * borde) y feGaussianBlur 6. css/ap.css lo mezcla con mix-blend-mode:
- * hard-light al 0.35: tinte rojizo suave que conserva el relieve (overlay
+ * hard-light al 0.15: tinte rojizo suave que conserva el relieve (overlay
  * daba ocre sobre el verde claro; color a baja opacidad, pardo). Para que
  * la mezcla vea el raster <img> de abajo, el
  * contenedor del SVG no puede crear stacking context (z-index: auto en ap.css).

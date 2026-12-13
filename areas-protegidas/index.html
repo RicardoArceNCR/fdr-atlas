@@ -3,13 +3,23 @@
 
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- Foto de portada (LCP): se pide antes que las fuentes. Los dos preloads
+     tienen media complementarios, así que nunca se baja más de una. -->
+<link rel="preload" as="image" fetchpriority="high" media="(max-width: 899px)"
+  href="../img/portada-ap/portada-ap-movil-640.webp" type="image/webp">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width: 900px)"
+  imagesrcset="../img/portada-ap/portada-ap-1024.webp 1024w, ../img/portada-ap/portada-ap-1600.webp 1600w"
+  imagesizes="100vw" type="image/webp">
 <title>Atlas FDR — Parte II · Áreas protegidas</title>
+<link rel="icon" href="../img/portada-ap/logo-fdr-104.webp" type="image/webp">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link
-  href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
   rel="stylesheet">
 <link rel="stylesheet" href="../design-system/tokens/build/tokens.css">
 
@@ -116,223 +126,7 @@
     position: relative;
   }
 
-  /* ═══════════════════ PANTALLA 1 — PORTADA ════════════════════════════ */
-
-  .portada-visual {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  /* ── Banda amarilla — título ATLAS + logo ──────────────────────────── */
-
-  .portada-visual__header {
-    background: var(--amarillo-portada);
-    color: var(--amarillo-portada-texto);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 24px;
-    padding: 14px var(--gutter-visual);
-    flex-shrink: 0;
-  }
-
-  .portada-visual__titulo {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(2.25rem, 5vw, 4.5625rem); /* ~36px → 73px */
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-
-  .portada-visual__subtitulo {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 500 !important;
-    font-size: clamp(1rem, 1.6vw, 1.5625rem); /* ~16px → 25px */
-    line-height: 1.35;
-    max-width: 30ch;
-  }
-
-  .portada-visual__logo {
-    width: clamp(90px, 10vw, 180px);
-    height: clamp(90px, 10vw, 180px);
-    object-fit: contain;
-    flex-shrink: 0;
-    border-radius: 50%;
-  }
-
-  /* ── Mapa — ocupa el resto de la columna ───────────────────────────── */
-
-  .portada-visual__imagen {
-    flex: 1;
-    min-height: 160px; /* piso — evita que el header (título/logo grandes)
-                           se coma todo el alto y colapse esta zona a 0,
-                           que es lo que se llevaba la fecha con ella */
-    position: relative;
-    overflow: hidden;
-    background: var(--verde-oscuro);
-  }
-
-  .portada-visual__imagen img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Scrim fijo — garantiza contraste para la fecha sin importar qué zona
-     del mapa (clara u oscura) quede detrás según el recorte object-fit. */
-  .portada-visual__imagen::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 40%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
-    pointer-events: none;
-  }
-
-  .portada-visual__fecha {
-    position: absolute;
-    left: 50%;
-    bottom: 26px;
-    transform: translateX(-50%);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--amarillo-portada);
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
-    white-space: nowrap;
-    z-index: 1; /* por encima del scrim */
-  }
-
-  /* ── Columna derecha — descripción + stats ─────────────────────────── */
-
-  .portada-info {
-    background: var(--crema);
-    padding: 0;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  /* Todo lo de arriba del pie va en un solo grupo flexible con scroll
-     interno como red de seguridad. El gutter horizontal vive ACÁ (no en
-     .portada-info) para que .portada-info__marca pueda ser full-bleed
-     cancelándolo con un margen negativo que sí coincide siempre. */
-  .portada-info__contenido {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 0 var(--gutter-info) 64px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Banda amarilla — full-bleed, misma altura que .portada-visual__header
-     (padding vertical 14px) para que el corte quede alineado entre columnas. */
-  .portada-info__marca {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--amarillo-portada);
-    color: var(--amarillo-portada-texto);
-    margin: 0 calc(-1 * var(--gutter-info)) 28px;
-    padding: 14px var(--gutter-info);
-  }
-
-  .portada-info__marca img {
-    width: clamp(28px, 3vw, 40px);
-    height: clamp(28px, 3vw, 40px);
-    object-fit: contain;
-  }
-
-  .portada-info__marca-titulo {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--amarillo-portada-texto);
-  }
-
-  .portada-info__marca-subtitulo {
-    font-size: 11.5px;
-    color: var(--amarillo-portada-texto);
-    opacity: 0.7;
-    font-weight: 800;
-    margin-top: 2px;
-  }
-
-  .portada-info__descripcion {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--texto-700);
-    text-align: justify;
-    margin-bottom: 30px;
-  }
-
-  .portada-info__stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .stat-item {
-    background: var(--blanco);
-    border: 0.5px solid var(--linea);
-    border-radius: 8px;
-    padding: 16px 10px 14px;
-    text-align: center;
-  }
-
-  .stat-valor {
-    font-family: 'Source Serif 4', serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--verde-800);
-    line-height: 1;
-  }
-
-  .stat-label {
-    font-size: 13px;
-    color: var(--texto-500);
-    margin-top: 7px;
-    line-height: 1.3;
-  }
-
-  .portada-info__qr {
-    margin: 26px 0 auto;
-    display: flex;
-    justify-content: center;
-  }
-
-  .portada-info__qr img {
-    width: clamp(96px, 15vw, 448px);
-    height: clamp(96px, 15vw, 448px);
-    display: none;
-    border: 0.5px solid var(--linea);
-    border-radius: 8px;
-    padding: 8px;
-    background: var(--blanco);
-  }
-
-  .portada-info__pie {
-    position: absolute;
-    left: var(--gutter-info);
-    right: var(--gutter-info);
-    bottom: 20px;
-    background: var(--crema); /* opaco: tapa el contenido que scrollea debajo */
-    padding-top: 16px;
-    border-top: 0.5px solid var(--linea-suave);
-    font-size: 11px;
-    color: var(--texto-500);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+  /* PANTALLA 1 — PORTADA: estilos en el bloque "PORTADA EDITORIAL" al final. */
 
   /* ── Botón "siguiente" — reemplaza la esquina, solo desktop ─────────── */
   /* Usa tokens de botón (tokens.css): bg/hover/text/radius. */
@@ -597,7 +391,7 @@
      Se desarma el modo libro por completo: sin recorte, sin drag,
      scroll normal del documento con las 2 pantallas apiladas. */
 
-  @media (max-width: 899px) {
+  @media (max-width: 899px), (max-height: 719px) {
     html, body { height: auto; }
 
     .visor { height: auto; overflow: visible; }
@@ -616,10 +410,6 @@
       display: block;
     }
 
-    .portada-info {
-      padding: 0 0 32px;
-    }
-
     .indice {
       padding: 32px 24px;
     }
@@ -633,21 +423,14 @@
       overflow-y: visible;
     }
 
-    .portada-info__contenido {
-      padding: 0 24px;
-      overflow-y: visible;
-    }
-
-    .portada-info__marca { margin: 0 -24px 24px; padding: 14px 24px; }
-
-    .portada-visual__header { padding: 32px 24px 26px; }
-    .portada-visual__titulo { font-size: 53px; }
-    .portada-visual__logo { width: 100px; height: 100px; }
-    .portada-visual__imagen { height: 450px; flex: none; }
-
     .indice__lista { overflow-y: visible; padding-bottom: 0; }
 
-    .portada-info__pie,
+    /* Filas del índice: en móvil los datos bajan a una segunda línea
+       (antes desbordaban y daban scroll horizontal a 375 px). */
+    .idx-fila { grid-template-columns: 26px minmax(0, 1fr); row-gap: 4px; }
+    .idx-meta { grid-column: 2; flex-wrap: wrap; row-gap: 4px; white-space: normal; }
+    .idx-nombre { white-space: normal; }
+
     .indice__pie,
     .presentacion__pie {
       position: static;
@@ -677,16 +460,6 @@
   /* ── Parte II: añadidos ─────────────────────────────────────────────── */
   :root { --dot-reino-unido: #2aa39a; }
   .dot-reino-unido { background: var(--dot-reino-unido); }
-  .portada-visual__parte {
-    display: inline-block;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--amarillo-portada);
-    margin-bottom: 6px;
-  }
   .idx-seccion {
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 10px;
@@ -709,15 +482,457 @@
     opacity: 0.8;
   }
   .idx-cat { opacity: 0.7; }
-  .volver-lobby {
-    position: absolute; top: 16px; left: 16px; z-index: 5;
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 600;
-    color: #fff; text-decoration: none; opacity: 0.8;
-  }
-  .volver-lobby:hover { opacity: 1; }
   .borrador {
     font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
     color: #d7620e; margin-bottom: 8px;
+  }
+
+  /* ── Pantalla 2: miniaturas para empezar ── */
+  .empezar { margin-top: 28px; padding-top: 22px; border-top: 0.5px solid var(--linea); }
+  .empezar__titulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--verde-800);
+    margin-bottom: 14px;
+  }
+  .empezar__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .mini {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--texto-900);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: transform 160ms ease;
+  }
+  .mini--grande { grid-row: span 2; }
+  .mini__img {
+    position: relative;
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--linea-suave);
+    background: #eef0ec;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .mini__img img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 761; object-fit: cover; }
+  .mini:not(.mini--grande) .mini__img img { aspect-ratio: 4 / 3; object-position: 50% 45%; }
+  .mini__etiqueta {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--verde-oscuro);
+    color: var(--amarillo-portada);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  }
+  .mini__texto { display: flex; flex-direction: column; gap: 2px; }
+  .mini__num { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; color: var(--verde-800); }
+  .mini__nombre { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .mini--grande .mini__nombre { font-size: 16px; }
+  .mini__meta { font-size: 12px; color: var(--texto-500); }
+  .mini:hover { transform: translateY(-3px); }
+  .mini:hover .mini__img { border-color: var(--verde-800); box-shadow: 0 8px 20px rgba(26, 48, 40, .14); }
+  .mini:focus-visible { outline: 3px solid var(--verde-800); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .mini, .mini:hover { transition: none; transform: none; } }
+
+  /* ═══════════════════ PORTADA EDITORIAL (Parte II) ═══════════════════
+     Foto de FDR a sangre completa (selva con niebla) con un velo verde
+     oscuro; el título vive en el cielo y las cifras cuelgan de una regla
+     fina a la altura de las colinas. Franja crema al pie con los logos.
+     Movimiento: Ken Burns lento en la foto y entrada escalonada del texto;
+     todo se apaga con prefers-reduced-motion. Sin librerías. */
+
+  .portada {
+    --m: clamp(1.25rem, 5vw, 6rem);              /* margen lateral */
+    --acento: var(--amarillo-portada);           /* #8fd0a6 */
+    --ease: cubic-bezier(.22, .61, .36, 1);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    background: #24343a;
+  }
+
+  .portada__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    /* UklGRn4AAABXRUJQVlA4IHIAAACQBACdASogABYAPzmIuVOvKSWisAgB4CcJQBe6BDiEv8HWnQ5nEC0bg5h7CQAA/fMU8TkE8yKHWyk1JeJo6g+exbyV9e/Ku65ecYMLt5gO7iAgSzwbMCQHHJNNqCDWBIkHLMwuk/MxNAPHbTXvzRl3QAA= de 134 bytes: algo con forma mientras llega la foto */
+    background: #6f7f8c url("data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACQBACdASogABYAPzmIuVOvKSWisAgB4CcJQBe6BDiEv8HWnQ5nEC0bg5h7CQAA/fMU8TkE8yKHWyk1JeJo6g+exbyV9e/Ku65ecYMLt5gO7iAgSzwbMCQHHJNNqCDWBIkHLMwuk/MxNAPHbTXvzRl3QAA=") center / cover;
+  }
+
+  .portada__foto img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 58%;
+    transform-origin: 62% 58%;
+    animation: portada-kb 48s ease-in-out infinite alternate;
+  }
+
+  @keyframes portada-kb {
+    from { transform: scale(1.02); }
+    to   { transform: scale(1.1) translate3d(-1.2%, -0.8%, 0); }
+  }
+
+  /* Pausa: fuera de vista (pantalla 2 o scroll en móvil) */
+  .libro[data-pagina="2"] .portada__foto img,
+  .portada.is-fuera .portada__foto img { animation-play-state: paused; }
+
+  /* Velo: oscurece el cielo detrás del título y el pie detrás de las
+     cifras; deja respirar la línea de niebla del centro. */
+  .portada__velo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(14, 30, 24, .62) 0%, rgba(14, 30, 24, .28) 45%, rgba(14, 30, 24, 0) 75%),
+      linear-gradient(180deg,
+        rgba(14, 30, 24, .72) 0%,
+        rgba(14, 30, 24, .50) 40%,
+        rgba(14, 30, 24, .34) 56%,
+        rgba(14, 30, 24, .62) 76%,
+        rgba(14, 30, 24, .88) 100%);
+  }
+
+  /* ── Barra superior ── */
+  .portada__barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: max(.5rem, env(safe-area-inset-top)) var(--m) 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .8125rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+
+  .portada__inicio {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+    text-decoration: none;
+    opacity: .88;
+  }
+  .portada__inicio:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+
+  .portada__barra { position: relative; }
+
+  /* Logo FDR (versión con texto blanco y fondo transparente) bajo la fecha.
+     Absoluto para no empujar el titular hacia abajo. */
+  .portada__logo-fdr {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: var(--m);
+    width: clamp(84px, 7vw, 104px);
+    height: auto;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45));
+  }
+
+  .portada__fecha {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .75rem;
+  }
+
+  /* ── Cuerpo: titular + cifras ── */
+  .portada__cuerpo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(1.25rem, 4vh, 3rem);
+    padding: clamp(.75rem, 4vh, 3.5rem) var(--m) clamp(1.25rem, 4vh, 2.75rem);
+    min-height: 0;
+  }
+
+  /* Titular a la izquierda, acción principal a la derecha, centrada en
+     el alto del bloque título + bajada. */
+  .portada__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 56rem) auto;
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .portada__titular { min-width: 0; }
+
+  .portada__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 72px;
+    padding: 10px 10px 10px 30px;
+    border-radius: 999px;
+    background: var(--acento);
+    color: var(--verde-oscuro);
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.125rem, .9rem + .45vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 6px rgba(143, 208, 166, .18);
+    transition: background 180ms ease-out;
+  }
+  .portada__cta-flecha {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--verde-oscuro);
+    color: var(--acento);
+    flex-shrink: 0;
+    transition: transform 180ms ease-out;
+  }
+  .portada__cta:hover { background: #fff; }
+  .portada__cta:hover .portada__cta-flecha { transform: translateX(4px); }
+  .portada .portada__cta:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); border-radius: 999px; }
+
+  /* Halo que late 3 veces al llegar y se detiene */
+  @media (prefers-reduced-motion: no-preference) {
+    .js.listo .portada__cta { animation: portada-halo 2.4s ease-out 2s 3; }
+  }
+  @keyframes portada-halo {
+    0%   { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 0 rgba(143, 208, 166, .55); }
+    70%  { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 16px rgba(143, 208, 166, 0); }
+    100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 6px rgba(143, 208, 166, .18); }
+  }
+
+  .portada__kicker {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(.72rem, .68rem + .2vw, .8rem);
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--acento);
+    margin-bottom: clamp(.75rem, 2vh, 1.25rem);
+  }
+  .portada__kicker::before {
+    content: '';
+    width: 2.25rem;
+    height: 1px;
+    background: currentColor;
+  }
+
+  .portada__titulo {
+    /* Poppins Bold: la misma sans de los títulos de los mapas de la Parte II */
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.875rem, min(1.2rem + 3.4vw, 7.4vh), 3.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 15.5em;
+    text-wrap: balance;
+    hyphens: manual;
+    text-shadow: 0 2px 24px rgba(10, 24, 18, .35);
+  }
+
+  .portada__bajada {
+    margin-top: clamp(.9rem, 2.6vh, 1.6rem);
+    max-width: 38rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(.95rem, .88rem + .3vw, 1.125rem);
+    line-height: 1.6;
+    color: #fff;
+    text-wrap: pretty;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  }
+
+  /* Cifras: línea de datos, no tarjetas */
+  .cifras {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--acento);
+    max-width: 76rem;
+  }
+
+  .cifra {
+    display: flex;
+    flex-direction: column-reverse; /* número arriba; en el DOM va dt → dd */
+    justify-content: flex-end;
+    gap: .45rem;
+    padding: clamp(.8rem, 2vh, 1.25rem) clamp(.9rem, 2vw, 1.75rem) 0;
+    border-left: 1px solid rgba(255, 255, 255, .26);
+  }
+  .cifra:first-child { border-left: 0; padding-left: 0; }
+
+  .cifra dd {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.9rem, 1.2rem + 2.2vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
+  }
+
+  .cifra--principal dd {
+    font-size: clamp(2.2rem, 1rem + 2.9vw, 3.75rem);
+    color: var(--acento);
+  }
+  .js-cifra { display: inline-block; }
+  .cifra__unidad {
+    font-size: .42em;
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-left: .2em;
+  }
+
+  .cifra dt {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(.72rem, .68rem + .18vw, .84rem);
+    font-weight: 600;
+    letter-spacing: .08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    max-width: 22ch;
+  }
+  .cifra__pais { white-space: nowrap; }
+  .cifra__punto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    vertical-align: .05em;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .4);
+  }
+  .cifra__nota {
+    display: block;
+    margin-top: .2rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-transform: none;
+    opacity: .85;
+  }
+
+  /* ── Franja de créditos ── */
+  .portada__creditos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+    padding: .8rem var(--m) max(.8rem, env(safe-area-inset-bottom));
+    background: var(--crema);
+    color: var(--verde-oscuro);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .portada__logos {
+    display: flex;
+    align-items: center;
+    gap: clamp(.9rem, 2vw, 1.5rem);
+  }
+  .portada__logos img { display: block; height: auto; }
+  .portada__logo-hbs { width: clamp(170px, 15vw, 210px); }
+  .portada__sep {
+    width: 1px;
+    align-self: stretch;
+    background: rgba(26, 48, 40, .22);
+  }
+
+  .portada__edicion {
+    font-size: .8125rem;
+    line-height: 1.4;
+    color: #3d4842;
+    text-align: right;
+  }
+  .portada__edicion strong { color: var(--verde-oscuro); font-weight: 700; }
+
+  .portada a:focus-visible,
+  .portada button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--verde-oscuro);
+    border-radius: 6px;
+  }
+
+  .sr-only {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ── Entrada escalonada (solo con JS; sin JS todo se ve) ── */
+  .js .rv {
+    opacity: 0;
+    transform: translateY(var(--dy, 16px));
+  }
+  /* El titular no arranca invisible: así cuenta para el LCP desde el
+     primer pintado; solo sube unos píxeles. */
+  .js .rv--solo-mov { opacity: 1; }
+  .js.listo .rv {
+    opacity: 1;
+    transform: none;
+    transition: opacity 800ms var(--ease), transform 900ms var(--ease);
+    transition-delay: var(--t, 0ms);
+  }
+
+  /* ── Móvil / tablet vertical ── */
+  @media (max-width: 899px), (max-height: 719px) {
+    .pantalla.portada {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+    .portada__foto img { object-position: 50% 50%; }
+    .portada__velo {
+      background: linear-gradient(180deg,
+        rgba(14, 30, 24, .74) 0%,
+        rgba(14, 30, 24, .58) 45%,
+        rgba(14, 30, 24, .62) 65%,
+        rgba(14, 30, 24, .86) 100%);
+    }
+    .portada__cuerpo { justify-content: flex-start; gap: 2rem; padding-top: 1.25rem; }
+    .portada__titulo { font-size: clamp(1.875rem, 1.2rem + 3.4vw, 3rem); letter-spacing: -0.015em; }
+    .portada__logo-fdr { width: 64px; }
+    .portada__fila { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+    .portada__cta { justify-content: space-between; width: 100%; max-width: 26rem; min-height: 60px; }
+    .portada__kicker { color: #a8dcb9; } /* contraste ≥ 5.5:1 sobre el velo móvil */
+    .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
+    .cifra--principal { grid-column: 1 / -1; }
+    .cifra { padding: 1rem 0 0 1rem; }
+    .cifra:nth-child(2) { border-left: 0; padding-left: 0; }
+    .cifra:nth-child(4) { grid-column: 1 / -1; border-left: 0; padding-left: 0; padding-top: 0; }
+    .portada__edicion { font-size: .75rem; }
+  }
+
+  @media (max-width: 420px) {
+    .portada__logo-hbs { width: 140px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portada__foto img { animation: none; transform: none; }
+    .js .rv, .js.listo .rv { opacity: 1; transform: none; transition: none; }
+    .portada__cta, .portada__cta-flecha { transition: none; }
+    .portada__cta:hover .portada__cta-flecha { transform: none; }
   }
 
 </style>
@@ -729,69 +944,75 @@
     <div class="libro" id="libro" data-pagina="1">
 
       <!-- ═══════════════ PANTALLA 1 — PORTADA ═══════════════ -->
-      <section class="pantalla pantalla--uno" id="pantalla-1" aria-label="Portada">
+      <section class="pantalla pantalla--uno portada" id="pantalla-1" aria-labelledby="portada-titulo">
 
-        <div class="portada-visual">
-          <a class="volver-lobby" href="../index.html">← Inicio del atlas</a>
-          <div class="portada-visual__header">
-            <div>
-              <span class="portada-visual__parte">Parte II</span>
-              <h1 class="portada-visual__titulo">Atlas</h1>
-              <p class="portada-visual__subtitulo">
-                Concesiones mineras en áreas protegidas de Nicaragua
-              </p>
-            </div>
-            <img class="portada-visual__logo" src="../img/Logo-fdr.webp" alt="Fundación del Río">
-          </div>
+        <!-- Foto: «selva con niebla», enviada por FDR para esta portada.
+             Fuente 1600×1066 → img/portada-ap/ (1600, 1024 y recorte móvil 640×832). -->
+        <picture class="portada__foto">
+          <source media="(max-width: 899px)" srcset="../img/portada-ap/portada-ap-movil-640.webp" width="640" height="832" type="image/webp">
+          <source media="(min-width: 900px)" srcset="../img/portada-ap/portada-ap-1024.webp 1024w, ../img/portada-ap/portada-ap-1600.webp 1600w" sizes="100vw" type="image/webp">
+          <img src="../img/portada-ap/portada-ap-1600.webp" alt="" width="1600" height="1066" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="portada__velo" aria-hidden="true"></div>
 
-          <div class="portada-visual__imagen">
-            <!-- ⚠️ Imagen provisional (la de la Parte I) hasta tener el mapa de áreas protegidas -->
-            <img src="../img/mapa-portada.jpg" alt="Mapa de Nicaragua con concesiones mineras">
-            <div class="portada-visual__fecha">Noviembre, 2026</div>
-          </div>
-        </div>
+        <header class="portada__barra">
+          <a class="portada__inicio" href="../index.html">← Inicio del atlas</a>
+          <span class="portada__fecha">Noviembre, 2026</span>
+          <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-blanco-200.webp" alt="Fundación del Río" width="200" height="201">
+        </header>
 
-        <div class="portada-info">
-          <div class="portada-info__contenido">
-            <div class="portada-info__marca">
-              <img src="../img/Logo-fdr.webp" alt="">
-              <div>
-                <div class="portada-info__marca-titulo">Atlas de Concesiones Mineras · Parte II</div>
-                <div class="portada-info__marca-subtitulo">Áreas Protegidas · Nicaragua</div>
-              </div>
-            </div>
-
-            <p class="portada-info__descripcion">
+        <div class="portada__cuerpo">
+          <div class="portada__fila">
+          <div class="portada__titular">
+            <p class="portada__kicker rv rv--solo-mov" style="--t:150ms">Atlas · Parte II</p>
+            <h1 class="portada__titulo rv rv--solo-mov" id="portada-titulo" style="--t:300ms; --dy:24px">
+              Concesiones mineras en áreas protegidas de&nbsp;Nicaragua
+            </h1>
+            <p class="portada__bajada rv rv--solo-mov" style="--t:650ms">
               Esta segunda parte documenta las concesiones mineras otorgadas dentro de
               áreas protegidas de Nicaragua: reservas naturales, reservas biológicas,
               refugios de vida silvestre y humedales de importancia internacional,
               con la superficie concesionada, el origen del capital y los ecosistemas
               en riesgo en cada una.
             </p>
-
-            <div class="portada-info__stats" id="portada-stats">
-              <div class="stat-item"><div class="stat-valor" id="tot-areas">—</div><div class="stat-label">Áreas protegidas</div></div>
-              <div class="stat-item"><div class="stat-valor" id="tot-lotes">—</div><div class="stat-label">Lotes concesionados</div></div>
-              <div class="stat-item"><div class="stat-valor" id="tot-paises">—</div><div class="stat-label">Capitales de origen</div></div>
-            </div>
-
-            <div class="portada-info__qr">
-              <img src="../img/qrcode-url.png" alt="Código QR — enlace al atlas digital">
-            </div>
           </div>
 
-          <div class="portada-info__pie">
-            <span>Fundación del Río. Edición 2026</span>
-            <span>Pág. 01</span>
+          <a class="portada__cta rv" id="btn-siguiente" href="#pantalla-2" style="--t:800ms">
+            Índice y presentación
+            <span class="portada__cta-flecha" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
           </div>
+
+          <!-- Valores iniciales = getTotales() al 12 dic 2026 (158,963.49 ha); el módulo de abajo
+               los reescribe desde los datos, así que no hay salto si cambian. -->
+          <dl class="cifras" id="portada-stats">
+            <div class="cifra cifra--principal rv" style="--t:900ms">
+              <dt>Hectáreas concesionadas dentro de áreas protegidas</dt>
+              <dd><span class="js-cifra" data-cifra="hectareas">158,963.49</span><span class="cifra__unidad">ha</span></dd>
+            </div>
+            <div class="cifra rv" style="--t:1020ms">
+              <dt>Áreas protegidas</dt>
+              <dd><span class="js-cifra" data-cifra="areas">18</span></dd>
+            </div>
+            <div class="cifra rv" style="--t:1140ms">
+              <dt>Lotes concesionados</dt>
+              <dd><span class="js-cifra" data-cifra="lotes">20</span></dd>
+            </div>
+            <div class="cifra rv" style="--t:1260ms">
+              <dt>Capitales de origen <span class="cifra__nota" id="portada-paises">China, Colombia y Canadá</span></dt>
+              <dd><span class="js-cifra" data-cifra="paises">3</span></dd>
+            </div>
+          </dl>
         </div>
 
-        <button class="btn-nav" id="btn-siguiente" type="button">
-          Siguiente
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
+        <footer class="portada__creditos rv" style="--t:1400ms; --dy:0px">
+          <div class="portada__logos">
+            <img class="portada__logo-hbs" src="../img/logos/hbs-centroamerica.webp" alt="Heinrich Böll Stiftung Centroamérica" width="1175" height="177">
+          </div>
+          <p class="portada__edicion"><strong>Fundación del Río</strong> · Edición 2026 · Pág. 01</p>
+        </footer>
       </section>
 
       <!-- ═══════════════ PANTALLA 2 — ÍNDICE ═══════════════ -->
@@ -801,16 +1022,9 @@
           ← Portada
         </button>
 
-        <a class="btn-nav" id="btn-primer-mapa" href="#">
-          Ver el primer mapa
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-
         <div class="indice">
           <div class="indice__header">
-            <div class="indice__titulo">Índice de áreas protegidas</div>
+            <h2 class="indice__titulo" id="indice-titulo">Índice de áreas protegidas</h2>
             <div class="indice__titulo-nota" id="indice-nota"></div>
           </div>
 
@@ -843,7 +1057,7 @@
             <p>
               Esta segunda parte del Atlas identifica <strong><span class="js-areas">18</span> áreas protegidas</strong>
               con concesiones mineras otorgadas dentro de sus límites, con una superficie
-              concesionada de <strong><span class="js-ha">154,634.42</span> hectáreas</strong>.
+              concesionada de <strong><span class="js-ha">158,963.49</span> hectáreas</strong>.
             </p>
 
             <p>
@@ -859,14 +1073,13 @@
               afrodescendientes documentados en la Parte I. Por eso algunas concesiones
               aparecen en ambas partes y sus totales no deben sumarse.
             </p>
-          </div>
 
-          <a class="btn-nav btn-nav--mobile-mapa" id="btn-primer-mapa-mobile" href="#">
-            Ver el primer mapa
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
+            <!-- Miniaturas: se arman desde los datos (las 3 primeras áreas con mapa) -->
+            <section class="empezar" aria-labelledby="empezar-titulo">
+              <h3 class="empezar__titulo" id="empezar-titulo">Empezar por aquí</h3>
+              <div class="empezar__grid" id="empezar-grid"></div>
+            </section>
+          </div>
 
           <div class="presentacion__pie">
             <span>Fundación del Río. Edición 2026</span>
@@ -881,20 +1094,110 @@
   <script>
   (function () {
     'use strict';
+    var raiz = document.documentElement;
     var libro = document.getElementById('libro');
-    document.getElementById('btn-siguiente').addEventListener('click', function () { libro.dataset.pagina = '2'; });
-    document.getElementById('volver-portada').addEventListener('click', function () { libro.dataset.pagina = '1'; });
+    var p1 = document.getElementById('pantalla-1');
+    var p2 = document.getElementById('pantalla-2');
+    // Modo libro solo si hay ancho Y alto suficientes; si no, scroll vertical
+    // (en 1366×657 o 1366×768 con Windows al 125 % la franja tapaba las cifras).
+    var escritorio = matchMedia('(min-width: 900px) and (min-height: 720px)');
+    var sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* Libro (escritorio): la pantalla que no se ve queda inert, así el
+       teclado y los lectores de pantalla no entran en ella. En móvil todo
+       es un solo scroll y nada es inert. */
+    function sincronizar() {
+      var pag = libro.dataset.pagina;
+      p1.inert = escritorio.matches && pag === '2';
+      p2.inert = escritorio.matches && pag !== '2';
+    }
+    function irA(pag) {
+      libro.dataset.pagina = pag;
+      sincronizar();
+      var destino = pag === '2' ? document.getElementById('indice-titulo') : document.getElementById('portada-titulo');
+      destino.setAttribute('tabindex', '-1');
+      destino.focus({ preventScroll: true });
+    }
+    document.getElementById('btn-siguiente').addEventListener('click', function (e) {
+      if (!escritorio.matches) return; // móvil: el ancla baja al índice
+      e.preventDefault();
+      irA('2');
+    });
+    document.getElementById('volver-portada').addEventListener('click', function () { irA('1'); });
+    escritorio.addEventListener('change', sincronizar);
+    sincronizar();
+
+    /* Entrada escalonada: la foto ya está pintada; solo entra el texto.
+       Espera a las fuentes (máx. 700 ms) para que no salte el titular. */
+    var listo = false;
+    function arrancar() {
+      if (listo) return; listo = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { raiz.classList.add('listo'); }); });
+    }
+    if (sinMovimiento.matches) { raiz.classList.add('listo'); }
+    else {
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(arrancar);
+      setTimeout(arrancar, 700);
+    }
+
+    /* Ken Burns: en pausa cuando la portada no se ve (scroll en móvil). */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        p1.classList.toggle('is-fuera', !es[0].isIntersecting);
+      }).observe(p1);
+    }
   })();
   </script>
 
   <script type="module">
-    import { AREAS_PROTEGIDAS, SECCIONES, getTotales } from '../js/ap/data-areas-protegidas.js';
+    import { AREAS_PROTEGIDAS, SECCIONES, getTotales, getLabelPais } from '../js/ap/data-areas-protegidas.js';
 
     const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const tot = getTotales();
-    document.getElementById('tot-areas').textContent = tot.areas;
-    document.getElementById('tot-lotes').textContent = tot.lotes;
-    document.getElementById('tot-paises').textContent = tot.paises;
+
+    // Portada: valores finales desde los datos y conteo corto (1.2 s).
+    // El lector de pantalla recibe solo el valor final: texto sr-only dentro
+    // del dd (no aria-label, que algunos lectores ignoran en un dd).
+    const fmtCifra = (k, v) => k === 'hectareas' ? fmt(v) : String(Math.round(v));
+    const sinMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cifras = [...document.querySelectorAll('.js-cifra')];
+    for (const el of cifras) {
+      const k = el.dataset.cifra;
+      el.textContent = fmtCifra(k, tot[k]);
+      const dd = el.closest('dd');
+      const sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = el.textContent + (k === 'hectareas' ? ' hectáreas' : '');
+      el.setAttribute('aria-hidden', 'true');
+      el.nextElementSibling?.setAttribute('aria-hidden', 'true');
+      dd.appendChild(sr);
+    }
+    // Países con el punto de color que usa el atlas en mapas e índice
+    const paises = [...new Set(AREAS_PROTEGIDAS.flatMap(a => a.paises || []))];
+    const conPunto = paises.map(p => `<span class="cifra__pais"><span class="cifra__punto dot-${p}" aria-hidden="true"></span>${getLabelPais(p)}</span>`);
+    document.getElementById('portada-paises').innerHTML =
+      conPunto.length > 1 ? conPunto.slice(0, -1).join(', ') + ' y ' + conPunto.at(-1) : conPunto.join('');
+
+    if (!sinMov) {
+      // Con las fuentes ya cargadas se mide el ancho final y se reserva,
+      // así «ha» no se mueve mientras cuentan.
+      const fuentes = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 700))]);
+      fuentes.then(() => {
+        const DUR = 1200, t0 = performance.now();
+        cifras.forEach(el => {
+          el.style.minWidth = el.getBoundingClientRect().width + 'px';
+          el.textContent = fmtCifra(el.dataset.cifra, 0);
+        });
+        const paso = now => {
+          const t = Math.min(1, Math.max(0, (now - t0) / DUR));
+          const e = 1 - Math.pow(1 - t, 3);
+          for (const el of cifras) el.textContent = fmtCifra(el.dataset.cifra, tot[el.dataset.cifra] * e);
+          if (t < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      });
+    }
+
     document.querySelectorAll('.js-areas').forEach(e => e.textContent = tot.areas);
     document.querySelectorAll('.js-ha').forEach(e => e.textContent = fmt(tot.hectareas));
 
@@ -931,11 +1234,29 @@
       lista.appendChild(fila);
     }
 
-    const primero = AREAS_PROTEGIDAS.find(conMapa);
-    for (const id of ['btn-primer-mapa', 'btn-primer-mapa-mobile']) {
-      const b = document.getElementById(id);
-      if (primero) b.href = `${primero.id}/index.html`; else b.style.display = 'none';
-    }
+    // Miniaturas de las tres primeras áreas con mapa (capturas del mapa
+    // dibujado en img/portada-ap/mini-<id>-400|720.webp). La primera, grande.
+    const MINIS = ['ap-01-indio-maiz', 'ap-02-cerro-silva', 'ap-03-humedales-bluefields'];
+    const grid = document.getElementById('empezar-grid');
+    AREAS_PROTEGIDAS.filter(a => conMapa(a) && MINIS.includes(a.id)).slice(0, 3).forEach((a, i) => {
+      const grande = i === 0;
+      const el = document.createElement('a');
+      el.className = 'mini' + (grande ? ' mini--grande' : '');
+      el.href = `${a.id}/index.html`;
+      const src = `../img/portada-ap/mini-${a.id}-${grande ? 720 : 400}.webp`;
+      el.innerHTML = `
+        <span class="mini__img">
+          <img src="${src}" alt="" width="720" height="761" loading="lazy" decoding="async">
+          ${grande ? '<span class="mini__etiqueta">Empezar aquí</span>' : ''}
+        </span>
+        <span class="mini__texto">
+          <span class="mini__num">${a.numero}</span>
+          <span class="mini__nombre">${a.nombre}</span>
+          <span class="mini__meta">${a.categoria} · ${a.stats.porcentaje}% concesionado</span>
+        </span>`;
+      el.setAttribute('aria-label', `${a.numero} ${a.nombre}: ${a.categoria}, ${a.stats.porcentaje}% concesionado. Ver el mapa`);
+      grid.appendChild(el);
+    });
   </script>
 
 </body>

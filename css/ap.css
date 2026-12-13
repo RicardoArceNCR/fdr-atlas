@@ -54,10 +54,15 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to top,
-      rgba(0, 0, 0, 0.82) 0%,
-      rgba(0, 0, 0, 0.45) 38%,
-      rgba(0, 0, 0, 0) 75%);
+  /* Velo para la foto de portada (selva con niebla, más clara que el banner
+     anterior): oscurece abajo y a la izquierda, donde va el texto. */
+  background:
+    linear-gradient(to top,
+      rgba(6, 22, 14, 0.82) 0%,
+      rgba(6, 22, 14, 0.5) 40%,
+      rgba(6, 22, 14, 0.08) 72%,
+      rgba(6, 22, 14, 0) 100%),
+    linear-gradient(to right, rgba(6, 22, 14, 0.35) 0%, rgba(6, 22, 14, 0) 60%);
 }
 
 .diptico__header--ap .diptico__titulo {
@@ -259,24 +264,31 @@
 /* ─── Brillo que recorre los ríos ────────────────────────────────────────────
  * Ver aplicarBrilloRios() en js/ap/render-ap.js. Bucle continuo, sin apagarse.
  *
- * Los ríos se reparten en 3 vetas con ritmo propio, para que el flujo no vaya
- * todo al mismo compás:
- *   veta  destello · hueco   vuelta   duración   velocidad   respira cada
- *   a     22 · 198           220      10 s       22 u/s      7 s
- *   b     14 · 246           260      13 s       20 u/s      9 s
- *   c     30 · 280           310      12 s       26 u/s      11 s
- * (antes: 40 u/s, dos vueltas y se apagaba). Para ir más lento, subir las
- * duraciones; el desplazamiento final de cada @keyframes debe ser igual a
- * -(destello + hueco) para que el bucle no dé saltos.
+ * Los ríos se reparten en 3 vetas con ritmo propio, y cada veta lleva 3
+ * destellos de largo desigual por vuelta (antes 1), así cada río muestra
+ * varios a la vez sin agregar trazados (12 dic, propuesta de cartografía):
+ *   veta  dasharray (destello hueco ×3)   vuelta   duración   respira cada
+ *   a     20 40 14 56 18 52               200      9 s        7 s
+ *   b     14 46 22 62 12 64               220      11 s       9 s
+ *   c     26 50 16 70 20 78               260      13 s       11 s
+ * El dasharray debe tener un número par de valores, y el desplazamiento final
+ * de cada @keyframes debe ser -(suma) para que el bucle no dé saltos.
  * Solo se animan stroke-dashoffset y opacidad, por veta (3 elementos).
  * Tono: aguamarina luminoso sobre el azul #1f78b4 y el relieve verde.
  * ─────────────────────────────────────────────────────────────────────────── */
+
+/* Ríos un poco más gruesos para que se lean sobre el relieve (eran 1.1) */
+.mapa-svg-inline #rios :is(path, line, polyline) {
+  stroke-width: 1.4px;
+}
+
 #rios-brillo {
   fill: none;
-  stroke: #7fe6ff;
-  stroke-width: 1.7px;
+  stroke: #8af0ff;
+  stroke-width: 1.8px;
   stroke-linecap: round;
   stroke-linejoin: round;
+  shape-rendering: optimizeSpeed;
   opacity: 0;
   animation: ap-brillo-entrada 2s ease-out 1 forwards;
 }
@@ -286,18 +298,18 @@
 }
 
 .rios-brillo__veta--a {
-  stroke-dasharray: 22 198;
-  animation: ap-brillo-flujo-a 10s linear infinite, ap-brillo-respira 7s ease-in-out infinite;
+  stroke-dasharray: 20 40 14 56 18 52;
+  animation: ap-brillo-flujo-a 9s linear infinite, ap-brillo-respira 7s ease-in-out infinite;
 }
 
 .rios-brillo__veta--b {
-  stroke-dasharray: 14 246;
-  animation: ap-brillo-flujo-b 13s linear infinite, ap-brillo-respira 9s ease-in-out -3s infinite;
+  stroke-dasharray: 14 46 22 62 12 64;
+  animation: ap-brillo-flujo-b 11s linear infinite, ap-brillo-respira 9s ease-in-out -3s infinite;
 }
 
 .rios-brillo__veta--c {
-  stroke-dasharray: 30 280;
-  animation: ap-brillo-flujo-c 12s linear infinite, ap-brillo-respira 11s ease-in-out -6s infinite;
+  stroke-dasharray: 26 50 16 70 20 78;
+  animation: ap-brillo-flujo-c 13s linear infinite, ap-brillo-respira 11s ease-in-out -6s infinite;
 }
 
 #rios-brillo.rios-brillo--pausa,
@@ -309,13 +321,13 @@
   to { opacity: 1; }
 }
 
-@keyframes ap-brillo-flujo-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -220; } }
-@keyframes ap-brillo-flujo-b { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -260; } }
-@keyframes ap-brillo-flujo-c { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -310; } }
+@keyframes ap-brillo-flujo-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -200; } }
+@keyframes ap-brillo-flujo-b { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -220; } }
+@keyframes ap-brillo-flujo-c { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -260; } }
 
 @keyframes ap-brillo-respira {
   0%, 100% { opacity: 1; }
-  50%      { opacity: 0.45; }
+  50%      { opacity: 0.7; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -421,4 +433,105 @@
 .diptico--info-claro .atlas-nav select:focus-visible {
   outline: 2px solid #205736;
   outline-offset: 2px;
+}
+
+/* ─── Barra de navegación fija abajo del panel (desde 768 px) ──────────────
+ *
+ * En móvil (≤767 px) diptico.css ya la fija abajo de la pantalla. Desde
+ * 768 px vivía al final del panel derecho y solo se veía al llegar al final.
+ * Ahora es sticky abajo y siempre visible.
+ *  · El díptico mide min-height: 100vh y crece con el contenido, así que lo
+ *    que scrollea es la página, no el panel. El panel deja de ser contenedor
+ *    de scroll (overflow-y visible) para que el sticky se pegue a la ventana;
+ *    overflow-x: clip sigue recortando el banner, que sangra con márgenes
+ *    negativos, sin crear un contenedor de scroll.
+ *  · Sin padding inferior: la barra ocupa ese lugar. El último bloque deja
+ *    16 px de aire antes de la barra.
+ *  · scroll-padding-bottom de 80 px en la página: el foco por teclado y las
+ *    anclas no quedan tapados por la barra (WCAG 2.4.11).
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+@media (min-width: 768px) {
+  html { scroll-padding-bottom: 80px; }
+
+  .diptico__info {
+    --info-pad-x: 2rem;
+    padding-bottom: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .diptico__info .diptico__fuente { margin-bottom: 16px; }
+
+  .diptico .atlas-nav {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin: auto calc(-1 * var(--info-pad-x)) 0;
+    padding: 12px var(--info-pad-x) 14px;
+    background: var(--background-page);
+    border-top: 0.5px solid var(--border-subtle);
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.08);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 977px) {
+  .diptico__info { --info-pad-x: 1.5rem; }
+}
+
+/* Panel angosto (tablet): la barra no entra entera. Se quedan los íconos de
+   Inicio y Anterior, el contador en una línea y el nombre del siguiente. */
+.atlas-nav__contador { white-space: nowrap; }
+
+@container info (max-width: 520px) {
+  .diptico .atlas-nav { gap: 8px; }
+  .diptico .atlas-nav__btn--inicio .atlas-nav__label,
+  .diptico .atlas-nav__btn--prev .atlas-nav__label { display: none; }
+  .diptico .atlas-nav__placeholder { display: none; }
+  .diptico .atlas-nav__btn--next .atlas-nav__label { max-width: 14ch; }
+}
+
+@media print {
+  .diptico .atlas-nav {
+    position: static;
+    margin: 16px 0 0;
+    box-shadow: none;
+  }
+}
+
+/* ─── Halo «área afectada» en las concesiones ───────────────────────────────
+ * Ver aplicarHaloConcesiones() en js/ap/render-ap.js.
+ * Ajustes: color y trazo en .halo-forma, intensidad en opacity, desenfoque en
+ * stdDeviation (render-ap.js).
+ * ─────────────────────────────────────────────────────────────────────────── */
+/* mix-blend-mode necesita ver el raster <img> hermano: con z-index el
+   contenedor crea stacking context (grupo aislado) y no mezcla. */
+.mapa-svg-inline { z-index: auto; }
+
+#concesiones-halo {
+  pointer-events: none;
+  /* Intensidad baja (pedido de Ricardo, 12 dic). Comparadas en Guabule e
+     Indio Maíz: color a baja opacidad vira a pardo/oliva; hard-light al 0.15
+     deja un tinte rojizo suave con el relieve y un leve resplandor en el
+     borde (lo más parecido a «Superponer» de Photoshop). Más fuerte: subir
+     --halo-intensidad (0.25–0.35). */
+  mix-blend-mode: hard-light;
+  opacity: var(--halo-intensidad, 0.15);
+  transition: opacity 220ms ease;
+}
+#concesiones-halo .halo-forma {
+  fill: #c0392b;
+  stroke: #c0392b;
+  stroke-width: 6px;              /* se derrama ~3 u. + blur fuera del borde */
+  stroke-linejoin: round;
+  transition: opacity 160ms ease;
+}
+#concesiones-halo .halo-forma--atenuada { opacity: 0.25; }
+#mapa-svg-inline.concesiones--ocultas #concesiones-halo { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  #concesiones-halo, #concesiones-halo .halo-forma { transition: none; }
+}
+@media print {
+  #concesiones-halo { mix-blend-mode: multiply; opacity: 0.35; }
 }

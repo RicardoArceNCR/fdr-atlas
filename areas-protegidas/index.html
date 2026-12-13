@@ -487,6 +487,67 @@
     color: #d7620e; margin-bottom: 8px;
   }
 
+  /* ── Pantalla 2: miniaturas para empezar ── */
+  .empezar { margin-top: 28px; padding-top: 22px; border-top: 0.5px solid var(--linea); }
+  .empezar__titulo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--verde-800);
+    margin-bottom: 14px;
+  }
+  .empezar__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .mini {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--texto-900);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: transform 160ms ease;
+  }
+  .mini--grande { grid-row: span 2; }
+  .mini__img {
+    position: relative;
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--linea-suave);
+    background: #eef0ec;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .mini__img img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 761; object-fit: cover; }
+  .mini:not(.mini--grande) .mini__img img { aspect-ratio: 4 / 3; object-position: 50% 45%; }
+  .mini__etiqueta {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--verde-oscuro);
+    color: var(--amarillo-portada);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+  }
+  .mini__texto { display: flex; flex-direction: column; gap: 2px; }
+  .mini__num { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 600; color: var(--verde-800); }
+  .mini__nombre { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .mini--grande .mini__nombre { font-size: 16px; }
+  .mini__meta { font-size: 12px; color: var(--texto-500); }
+  .mini:hover { transform: translateY(-3px); }
+  .mini:hover .mini__img { border-color: var(--verde-800); box-shadow: 0 8px 20px rgba(26, 48, 40, .14); }
+  .mini:focus-visible { outline: 3px solid var(--verde-800); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .mini, .mini:hover { transition: none; transform: none; } }
+
   /* ═══════════════════ PORTADA EDITORIAL (Parte II) ═══════════════════
      Foto de FDR a sangre completa (selva con niebla) con un velo verde
      oscuro; el título vive en el cielo y las cifras cuelgan de una regla
@@ -576,18 +637,15 @@
 
   .portada__barra { position: relative; }
 
-  /* Logo FDR bajo la fecha, sobre la foto: disco blanco con sombra.
+  /* Logo FDR (versión con texto blanco y fondo transparente) bajo la fecha.
      Absoluto para no empujar el titular hacia abajo. */
   .portada__logo-fdr {
     position: absolute;
     top: calc(100% + 10px);
     right: var(--m);
-    width: clamp(72px, 6vw, 88px);
+    width: clamp(84px, 7vw, 104px);
     height: auto;
-    border-radius: 50%;
-    background: #fff;
-    padding: 3px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45));
   }
 
   .portada__fecha {
@@ -606,7 +664,59 @@
     min-height: 0;
   }
 
-  .portada__titular { max-width: 56rem; }
+  /* Titular a la izquierda, acción principal a la derecha, centrada en
+     el alto del bloque título + bajada. */
+  .portada__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 56rem) auto;
+    column-gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .portada__titular { min-width: 0; }
+
+  .portada__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 72px;
+    padding: 10px 10px 10px 30px;
+    border-radius: 999px;
+    background: var(--acento);
+    color: var(--verde-oscuro);
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.125rem, .9rem + .45vw, 1.375rem);
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 6px rgba(143, 208, 166, .18);
+    transition: background 180ms ease-out;
+  }
+  .portada__cta-flecha {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--verde-oscuro);
+    color: var(--acento);
+    flex-shrink: 0;
+    transition: transform 180ms ease-out;
+  }
+  .portada__cta:hover { background: #fff; }
+  .portada__cta:hover .portada__cta-flecha { transform: translateX(4px); }
+  .portada .portada__cta:focus-visible { outline: 3px solid #fff; outline-offset: 4px; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); border-radius: 999px; }
+
+  /* Halo que late 3 veces al llegar y se detiene */
+  @media (prefers-reduced-motion: no-preference) {
+    .js.listo .portada__cta { animation: portada-halo 2.4s ease-out 2s 3; }
+  }
+  @keyframes portada-halo {
+    0%   { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 0 rgba(143, 208, 166, .55); }
+    70%  { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 16px rgba(143, 208, 166, 0); }
+    100% { box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 6px rgba(143, 208, 166, .18); }
+  }
 
   .portada__kicker {
     display: flex;
@@ -713,6 +823,7 @@
   .portada__creditos {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: clamp(1rem, 2.5vw, 2.25rem);
     padding: .8rem var(--m) max(.8rem, env(safe-area-inset-bottom));
     background: var(--crema);
@@ -737,29 +848,9 @@
     font-size: .8125rem;
     line-height: 1.4;
     color: #3d4842;
-    margin-right: auto;
+    text-align: right;
   }
   .portada__edicion strong { color: var(--verde-oscuro); font-weight: 700; }
-
-  .btn-portada {
-    display: inline-flex;
-    align-items: center;
-    gap: .6rem;
-    min-height: 44px;
-    padding: 0 1.25rem 0 1.4rem;
-    border-radius: 999px;
-    background: var(--verde-800);
-    color: #fff;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: .875rem;
-    font-weight: 700;
-    letter-spacing: .01em;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background 150ms ease, transform 150ms ease;
-  }
-  .btn-portada:hover { background: var(--verde-oscuro); transform: translateX(2px); }
-  .btn-portada svg { flex-shrink: 0; }
 
   .portada a:focus-visible,
   .portada button:focus-visible {
@@ -768,7 +859,6 @@
     box-shadow: 0 0 0 6px var(--verde-oscuro);
     border-radius: 6px;
   }
-  .portada__creditos a:focus-visible { outline-color: var(--verde-oscuro); box-shadow: 0 0 0 6px #fff; border-radius: 999px; }
 
   .sr-only {
     position: absolute !important;
@@ -812,27 +902,27 @@
     }
     .portada__cuerpo { justify-content: flex-start; gap: 2rem; padding-top: 1.25rem; }
     .portada__titulo { font-size: clamp(1.875rem, 1.2rem + 3.4vw, 3rem); letter-spacing: -0.015em; }
-    .portada__logo-fdr { width: 52px; }
+    .portada__logo-fdr { width: 64px; }
+    .portada__fila { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
+    .portada__cta { justify-content: space-between; width: 100%; max-width: 26rem; min-height: 60px; }
     .portada__kicker { color: #a8dcb9; } /* contraste ≥ 5.5:1 sobre el velo móvil */
     .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.25rem; }
     .cifra--principal { grid-column: 1 / -1; }
     .cifra { padding: 1rem 0 0 1rem; }
     .cifra:nth-child(2) { border-left: 0; padding-left: 0; }
     .cifra:nth-child(4) { grid-column: 1 / -1; border-left: 0; padding-left: 0; padding-top: 0; }
-    .portada__creditos { flex-wrap: wrap; row-gap: .9rem; }
-    .portada__edicion { flex: 1 1 100%; order: 3; }
-    .btn-portada { order: 2; margin-left: auto; }
+    .portada__edicion { font-size: .75rem; }
   }
 
   @media (max-width: 420px) {
-    .portada__logo-hbs { width: 160px; }
-    .btn-portada { flex: 1 1 100%; justify-content: center; }
+    .portada__logo-hbs { width: 140px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .portada__foto img { animation: none; transform: none; }
     .js .rv, .js.listo .rv { opacity: 1; transform: none; transition: none; }
-    .btn-portada { transition: none; }
+    .portada__cta, .portada__cta-flecha { transition: none; }
+    .portada__cta:hover .portada__cta-flecha { transform: none; }
   }
 
 </style>
@@ -858,10 +948,11 @@
         <header class="portada__barra">
           <a class="portada__inicio" href="../index.html">← Inicio del atlas</a>
           <span class="portada__fecha">Noviembre, 2026</span>
-          <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-104.webp" alt="Fundación del Río" width="104" height="104">
+          <img class="portada__logo-fdr" src="../img/portada-ap/logo-fdr-blanco-200.webp" alt="Fundación del Río" width="200" height="201">
         </header>
 
         <div class="portada__cuerpo">
+          <div class="portada__fila">
           <div class="portada__titular">
             <p class="portada__kicker rv rv--solo-mov" style="--t:150ms">Atlas · Parte II</p>
             <h1 class="portada__titulo rv rv--solo-mov" id="portada-titulo" style="--t:300ms; --dy:24px">
@@ -874,6 +965,14 @@
               con la superficie concesionada, el origen del capital y los ecosistemas
               en riesgo en cada una.
             </p>
+          </div>
+
+          <a class="portada__cta rv" id="btn-siguiente" href="#pantalla-2" style="--t:800ms">
+            Índice y presentación
+            <span class="portada__cta-flecha" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
           </div>
 
           <!-- Valores iniciales = getTotales() al 12 dic 2026 (158,963.49 ha); el módulo de abajo
@@ -903,12 +1002,6 @@
             <img class="portada__logo-hbs" src="../img/logos/hbs-centroamerica.webp" alt="Heinrich Böll Stiftung Centroamérica" width="1175" height="177">
           </div>
           <p class="portada__edicion"><strong>Fundación del Río</strong> · Edición 2026 · Pág. 01</p>
-          <a class="btn-portada" id="btn-siguiente" href="#pantalla-2">
-            Índice y presentación
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
         </footer>
       </section>
 
@@ -918,13 +1011,6 @@
         <button class="volver-portada" id="volver-portada" type="button">
           ← Portada
         </button>
-
-        <a class="btn-nav" id="btn-primer-mapa" href="#">
-          Ver el primer mapa
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
 
         <div class="indice">
           <div class="indice__header">
@@ -977,14 +1063,13 @@
               afrodescendientes documentados en la Parte I. Por eso algunas concesiones
               aparecen en ambas partes y sus totales no deben sumarse.
             </p>
-          </div>
 
-          <a class="btn-nav btn-nav--mobile-mapa" id="btn-primer-mapa-mobile" href="#">
-            Ver el primer mapa
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
+            <!-- Miniaturas: se arman desde los datos (las 3 primeras áreas con mapa) -->
+            <section class="empezar" aria-labelledby="empezar-titulo">
+              <h3 class="empezar__titulo" id="empezar-titulo">Empezar por aquí</h3>
+              <div class="empezar__grid" id="empezar-grid"></div>
+            </section>
+          </div>
 
           <div class="presentacion__pie">
             <span>Fundación del Río. Edición 2026</span>
@@ -1137,11 +1222,29 @@
       lista.appendChild(fila);
     }
 
-    const primero = AREAS_PROTEGIDAS.find(conMapa);
-    for (const id of ['btn-primer-mapa', 'btn-primer-mapa-mobile']) {
-      const b = document.getElementById(id);
-      if (primero) b.href = `${primero.id}/index.html`; else b.style.display = 'none';
-    }
+    // Miniaturas de las tres primeras áreas con mapa (capturas del mapa
+    // dibujado en img/portada-ap/mini-<id>-400|720.webp). La primera, grande.
+    const MINIS = ['ap-01-indio-maiz', 'ap-02-cerro-silva', 'ap-03-humedales-bluefields'];
+    const grid = document.getElementById('empezar-grid');
+    AREAS_PROTEGIDAS.filter(a => conMapa(a) && MINIS.includes(a.id)).slice(0, 3).forEach((a, i) => {
+      const grande = i === 0;
+      const el = document.createElement('a');
+      el.className = 'mini' + (grande ? ' mini--grande' : '');
+      el.href = `${a.id}/index.html`;
+      const src = `../img/portada-ap/mini-${a.id}-${grande ? 720 : 400}.webp`;
+      el.innerHTML = `
+        <span class="mini__img">
+          <img src="${src}" alt="" width="720" height="761" loading="lazy" decoding="async">
+          ${grande ? '<span class="mini__etiqueta">Empezar aquí</span>' : ''}
+        </span>
+        <span class="mini__texto">
+          <span class="mini__num">${a.numero}</span>
+          <span class="mini__nombre">${a.nombre}</span>
+          <span class="mini__meta">${a.categoria} · ${a.stats.porcentaje}% concesionado</span>
+        </span>`;
+      el.setAttribute('aria-label', `${a.numero} ${a.nombre}: ${a.categoria}, ${a.stats.porcentaje}% concesionado. Ver el mapa`);
+      grid.appendChild(el);
+    });
   </script>
 
 </body>

@@ -54,10 +54,15 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to top,
-      rgba(0, 0, 0, 0.82) 0%,
-      rgba(0, 0, 0, 0.45) 38%,
-      rgba(0, 0, 0, 0) 75%);
+  /* Velo para la foto de portada (selva con niebla, más clara que el banner
+     anterior): oscurece abajo y a la izquierda, donde va el texto. */
+  background:
+    linear-gradient(to top,
+      rgba(6, 22, 14, 0.82) 0%,
+      rgba(6, 22, 14, 0.5) 40%,
+      rgba(6, 22, 14, 0.08) 72%,
+      rgba(6, 22, 14, 0) 100%),
+    linear-gradient(to right, rgba(6, 22, 14, 0.35) 0%, rgba(6, 22, 14, 0) 60%);
 }
 
 .diptico__header--ap .diptico__titulo {

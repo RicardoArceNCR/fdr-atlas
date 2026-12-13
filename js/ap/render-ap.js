@@ -132,9 +132,10 @@ function renderHeader(t) {
   }
 
   if (headerEl && t.banner) {
-    headerEl.style.backgroundImage = `url('${t.banner}')`;
+    const movil = t.banner_movil && window.matchMedia("(max-width: 600px)").matches;
+    headerEl.style.backgroundImage = `url('${movil ? t.banner_movil : t.banner}')`;
     headerEl.style.backgroundSize = "cover";
-    headerEl.style.backgroundPosition = "center";
+    headerEl.style.backgroundPosition = t.banner_posicion || "center";
     headerEl.classList.add("diptico__header--con-banner");
   }
 

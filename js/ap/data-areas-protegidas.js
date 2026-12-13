@@ -40,7 +40,12 @@ const SECCIONES = {
 const COMUNES = {
   layout: 'B',
   tema: 'verde',
-  banner: '../../img/banners/banner-ap.webp',  // banner propio de la Parte II (fuente: img/temp/banner.jpeg)
+  // Banner de las fichas: la foto de la portada de la Parte II (selva con niebla,
+  // enviada por FDR), recortada sin el cielo: 1600×660 y 900×371 para móvil.
+  // El banner anterior sigue en img/banners/banner-ap.webp.
+  banner: '../../img/banners/banner-ap-portada.webp',
+  banner_movil: '../../img/banners/banner-ap-portada-900.webp',
+  banner_posicion: '50% 35%',
   // Fondo claro de la columna derecha (quitar esta línea vuelve al verde oscuro)
   fondo_info: '../../img/fondos/fondo-info-claro.webp',
   logo: '../../img/Logo-fdr.webp',

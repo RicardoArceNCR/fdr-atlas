@@ -19,7 +19,7 @@
  * Países válidos: 'china' | 'colombia' | 'reino-unido' | 'canada' | 'nacional' | 'reserva' | 'sin-nombre'
  *
  * ⚠️ Pendientes de FDR: nombre y empresa de cada concesión (solo Bosawás
- * tiene nombre de lote, tomado del SVG), texto de Cerro Cumaica, y qué
+ * tiene nombre de lote, tomado del SVG), y qué
  * territorios titulados de la Parte I corresponden a cada área.
  */
 
@@ -34,7 +34,7 @@ const SECCIONES = {
   bosawas: 'Región de Bosawás',
   norte: 'Caribe Norte',
   macizos: 'Macizos del norte: Matagalpa y Estelí',
-  centro: 'Centro',
+  caribe_sur: 'Caribe Sur',
 };
 
 const COMUNES = {
@@ -78,9 +78,14 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1990', instrumento: 'Límites actualizados por Decreto 66-99 (1999)', biosfera: 'Río San Juan · zona núcleo', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de bajura', 'Humedales continentales'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Biológica Indio Maíz se ubica en el sureste de Nicaragua, entre el departamento de Río San Juan y la Región Autónoma de la Costa Caribe Sur, fue creada en el año 1990, pero en el año 1999 se actualizaron los límites mediante el decreto 66-99, posee la categoría de manejo de mayor restricción a la actividad humana y solamente se permite la presencia de las comunidades indígenas y afrodescendientes Rama y Kriol, dicha área protegida forma parte de la zona núcleo de la Reserva de Biosfera Río San Juan.',
-    concesion_minera: 'Dentro del área protegida se han otorgado 2 lotes de concesiones mineras a una empresas mineras chinas que cubren el 21,18 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosque tropical húmedo de bajura y humedales continentales, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Biológica Indio Maíz se ubica en el sureste de Nicaragua, entre el departamento de Río San Juan y la Región Autónoma de la Costa Caribe Sur. Fue declarada área protegida en 1990, pero en 1999 se actualizaron los límites mediante el Decreto Ejecutivo 66-99, sobre la Actualización y Precisión de Categorías y Límites de las Áreas Protegidas en el Territorio del Sureste de Nicaragua. Posee la categoría de manejo de mayor restricción a la actividad humana y solamente se permite la presencia de las comunidades indígenas y afrodescendientes Rama y Kriol. La Reserva Biológica Indio Maíz forma parte de la zona núcleo de la Reserva de la Biosfera de Río San Juan.',
+    concesion_minera: 'Dentro de esta área protegida se otorgaron <strong>2 lotes de concesión minera</strong> a una empresa china, que en conjunto abarcan el 21.18% de su superficie. La actividad minera pone en riesgo los principales ecosistemas de bosque tropical húmedo de bajura y los humedales continentales. <strong>Sus principales impactos incluyen la deforestación y transformación del uso del suelo,</strong> la contaminación de los suelos y las fuentes hídricas, y la destrucción de hábitats naturales, que amenaza la fauna y la biodiversidad.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'El Castillo', svg_id: 'el-castillo', empresa: '—', pais: 'china', hectareas: '—' },
+      { nombre: 'La Guinea', svg_id: 'la-guinea', empresa: '—', pais: 'china', hectareas: '—' },
+    ],
     territorios_relacionados: [REL_RAMA_KRIOL],
   },
 
@@ -98,9 +103,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1992', instrumento: 'Límites actualizados por Decreto 66-99 (1999)', biosfera: 'Río San Juan · zona núcleo', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de altura', 'Humedales', 'Sistemas costeros'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Natural Cerro Silva se ubica en el sureste de Nicaragua, en la Región Autónoma de la Costa Caribe Sur, fue creada en el año 1992, pero en el año 1999 se actualizaron los límites mediante el decreto 66-99. El área protegida forma parte de la zona núcleo de la Reserva de Biosfera Río San Juan y dentro de ella viven comunidades indígenas y afrodescendientes Rama y Kriol.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren el 9,98% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosque tropical húmedo de altura, humedales y sistemas costeros, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Natural Cerro Silva se ubica en el sureste de Nicaragua, en la Región Autónoma de la Costa Caribe Sur. Se reconoció como área protegida en 1992, pero en 1999 se actualizaron los límites mediante el Decreto Ejecutivo 66-99, sobre la Actualización y Precisión de Categorías y Límites de las Áreas Protegidas en el Territorio del Sureste de Nicaragua. La Reserva Natural Cerro Silva forma parte de la zona núcleo de la Reserva de la Biosfera de Río San Juan y dentro de ella viven las comunidades indígenas y afrodescendientes Rama y Kriol.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa minera de origen chino, que cubre el 9.98% de su superficie. La actividad minera en esta área protegida pone en riesgo ecosistemas como los bosques tropicales húmedos de altura, los humedales y los sistemas costeros. <strong>Se espera que los impactos incluyan cambios de uso del suelo, deforestación</strong>, contaminación de los suelos y las fuentes hídricas, así como la pérdida de hábitats para la fauna y de biodiversidad.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Victoria', svg_id: 'victoria', empresa: '—', pais: 'china', hectareas: '33,863.37 dentro del área' },
+    ],
     territorios_relacionados: [REL_RAMA_KRIOL],
   },
 
@@ -118,10 +127,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: null, instrumento: null, biosfera: null, ramsar: 'Sitio RAMSAR desde 2001' },
     ecosistemas: ['Bosques pantanosos', 'Sistemas marino-costeros (manglares)'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local'],
-    // ⚠️ FDR: el texto dice "suroeste"; la bahía de Bluefields está en el sureste.
-    descripcion: 'El Sistema de Humedales de la Bahía de Bluefields se ubica en el suroeste de Nicaragua en la Región Autónoma de la Costa Caribe Sur, además comprende parcialmente parte de la Reserva Natural Cerro Silva; el humedal fue declarado como sitio RAMSAR de importancia internacional en el año 2001. En esta área habitan comunidades indígenas y afrodescendientes Rama, Kriol y Creoles.',
-    concesion_minera: 'Dentro del área protegida se han otorgado 1 lote de concesión minera a 1 empresa británica que cubren el 9,92% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques pantanosos y sistemas marino-costeros (manglares), sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad y afectaciones al turismo local.',
-    paises: ['reino-unido'],
+    descripcion: 'El Sistema de Humedales de la Bahía de Bluefields se ubica en el suroeste de Nicaragua en la Región Autónoma de la Costa Caribe Sur, además comprende parcialmente parte de la Reserva Natural Cerro Silva. El área protegida fue declarada como sitio RAMSAR en 2001. En esta área habitan comunidades indígenas y afrodescendientes Rama, Kriol y Creoles.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa británica que cubre el 9.92% de su superficie. La actividad minera en el Sistema de Humedales de la Bahía de Bluefields pone en riesgo sus principales ecosistemas: los bosques pantanosos y los sistemas marino-costeros (manglares). <strong>Entre las posibles consecuencias de la actividad minera están el cambio de uso del suelo y la deforestación</strong>, la contaminación de los suelos y las fuentes hídricas, la pérdida de hábitats para la fauna y de la biodiversidad, así como las afectaciones al turismo local.',
+    paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Victoria', svg_id: 'victoria', empresa: '—', pais: 'china', hectareas: '8,582.71 dentro del área' },
+    ],
     territorios_relacionados: [REL_RAMA_KRIOL, REL_CREOLE],
   },
 
@@ -139,9 +151,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1990', instrumento: 'Límites actualizados por Decreto 66-99 (1999)', biosfera: 'Río San Juan · zona de amortiguamiento', ramsar: 'Sitio RAMSAR desde 2001' },
     ecosistemas: ['Bosques de galería', 'Sistemas marino-costeros (manglares y yolillales)'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local e internacional'],
-    descripcion: 'El Refugio de Vida Silvestre Rio San Juan se ubica en el sureste de Nicaragua, en el departamento de Río San Juan, fue creada en el año 1990, pero en el año 1999 se actualizaron los límites mediante el decreto 66-99. El área protegida forma parte de la zona de amortiguamiento de la Reserva de Biosfera Río San Juan, dentro de ella viven comunidades indígenas y afrodescendientes Rama y Kriol, y en 2001 fue declarado como sitio RAMSAR reconocido como un humedal de importancia internacional.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren el 11,08 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques de galería y sistemas marino-costeros (manglares y yolillales), sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y afectaciones al turismo local e internacional.',
+    descripcion: 'El Refugio de Vida Silvestre Río San Juan fue declarado área protegida en 1990. Se ubica en el sureste de Nicaragua, en el departamento de Río San Juan. En 1999 se actualizaron los límites mediante el Decreto Ejecutivo 66-99, sobre sobre la Actualización y Precisión de Categorías y Límites de las Áreas Protegidas en el Territorio del Sureste de Nicaragua. El área protegida forma parte de la zona de amortiguamiento de la Reserva de la Biosfera de Río San Juan. Dentro de ella habitan comunidades indígenas y afrodescendientes Rama y Kriol. En 2001 fue declarado como sitio RAMSAR y reconocido como un humedal de importancia internacional.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa minera china, que cubre el 11.08% de su superficie. La actividad minera en esta área protegida pone en riesgo sus principales ecosistemas de bosques de galería y sistemas marino-costeros (manglares y yolillales). <strong>Sus principales impactos son el cambio de uso de suelo y deforestación</strong>, pérdida del hábitat de la fauna y la biodiversidad, afectaciones al turismo local e internacional y la contaminación del suelo y las fuentes hídricas.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'La Guinea', svg_id: 'la-guinea', empresa: '—', pais: 'china', hectareas: '4,820.59 dentro del área' },
+    ],
     territorios_relacionados: [REL_RAMA_KRIOL],
   },
 
@@ -160,8 +176,8 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Límites actualizados por Ley 407 (2001)', biosfera: 'Bosawás · zona núcleo (desde 1997)', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de altura y bajura', 'Bosques de nebliselva'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Natural Bosawas se ubica en el noroeste de Nicaragua, entre los departamentos de Jinotega y la Región Autónoma de la Costa Caribe Norte, fue creada en el año 1991, pero en el año 2001 se actualizaron los límites mediante la ley 407. El área protegida desde 1997 forma parte de la zona núcleo de la Reserva de Biosfera de Bosawas y dentro de ella viven pueblos indígenas Mayangnas y Miskitu de seis territorios titulados.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren el 0,78 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de altura y bajura y bosques de nebliselva, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Natural Bosawas se ubica en el noroeste de Nicaragua, entre los departamentos de Jinotega y la Región Autónoma de la Costa Caribe Norte. Fue declarada área protegida en 1991, pero en 2001 se actualizaron los límites mediante la Ley 407, Ley que Declara y Define la Reserva de Bosawas. Desde 1997, esta área protegida forma parte de la zona núcleo de la Reserva de la Biosfera de Bosawas. Dentro de ella viven pueblos indígenas Mayangnas y Miskitu de seis territorios titulados.',
+    concesion_minera: 'Dentro de esta área protegida se otorgó <strong>1 concesión minera a 1 empresa china</strong>, que cubre el 0.78% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosque tropical húmedo de altura y bajura y bosques de nebliselva. <strong>Los riesgos de impactos incluyen el cambio de uso de suelo y deforestación</strong>, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
     paises: ['china'],
     concesiones: [
       // Nombre tomado del SVG. ⚠️ FDR: empresa y hectáreas del lote completo.
@@ -184,9 +200,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Límites actualizados por Ley 407 (2001)', biosfera: 'Bosawás · zona núcleo (desde 1997)', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de bajura y altura'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Natural Cerro Bana Cruz se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte, fue creada en el año 1991, pero en el año 2001 se actualizaron los límites mediante la ley 407. El área protegida desde 1997 forma parte de la zona núcleo de la Reserva de Biosfera de Bosawas y dentro de ella viven comunidades indígenas Mayangnas de dos territorios titulados.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren el 58,26% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de bajura y altura, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Natural Cerro Bana Cruz se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte. Se declaró área protegida en 1991. Sin embargo, en el 2001 se actualizaron los límites mediante la Ley 407, Ley que Declara y Define la Reserva de Bosawas. Esta área protegida desde 1997 forma parte de la zona núcleo de la Reserva de la Biosfera de Bosawas y dentro de ella viven comunidades indígenas Mayangnas de dos territorios titulados.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a una empresa china. Este abarca el 58.26% de la superficie de la Reserva Natural Cerro Bana Cruz. La actividad minera en esta área pone en riesgo los ecosistemas de bosque tropical húmedo de bajura y de altura. <strong>Entre sus posibles impactos están el cambio de uso del suelo, la deforestación</strong>, la contaminación de los suelos y las fuentes hídricas, así como la pérdida de hábitats para la fauna y de la biodiversidad.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'El Salto', svg_id: 'el-salto', empresa: '—', pais: 'china', hectareas: '15,758.56 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -200,13 +220,18 @@ const AREAS_PROTEGIDAS = [
     seccion: 'bosawas',
     ubicacion: 'Región Autónoma de la Costa Caribe Norte',
     pueblos: ['Mayangna'],
+    assets: assetsDe('ap-07-cola-blanca', 'ap-07-Cola-Blanca'),
     stats: { hectareas_area: '10,540', concesiones: 1, hectareas_concesiones: '5,485.14', porcentaje: '52.04' },
     ficha: { creacion: '1991', instrumento: 'Límites actualizados por Ley 407 (2001)', biosfera: 'Bosawás · zona núcleo (desde 1997)', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de bajura'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Natural Cerro Cola Blanca se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte, fue creada en el año 1991, pero en el año 2001 se actualizaron los límites mediante la ley 407. El área protegida desde 1997 forma parte de la zona núcleo de la Reserva de Biosfera de Bosawas y dentro de ella viven comunidades indígenas Mayangnas de dos territorios titulados.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren el 52,04 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de bajura, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Natural Cerro Cola Blanca se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte. Esta fue declarada área protegida en 1991, pero en el año 2001 se actualizaron los límites mediante la Ley 407, Ley que Declara y Define la Reserva de Bosawas. El área protegida desde 1997 forma parte de la zona núcleo de la Reserva de la Biosfera de Bosawas. Dentro de ella viven comunidades indígenas Mayangnas de dos territorios titulados.',
+    concesion_minera: 'Dentro de la Reserva Natural Cerro Cola Blanca se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa minera china y cubre el 52.04% de su superficie. La actividad minera en la Reserva Natural Cerro Cola Blanca pone en riesgo su principal ecosistema de bosque tropical húmedo de bajura. <strong>Entre los riesgos ambientales están el cambio de uso del suelo y la deforestación</strong>, la contaminación de los suelos y las fuentes hídricas, así como la pérdida de hábitats para la fauna y de la biodiversidad.',
     paises: ['china'],
+    concesiones: [
+      // Nombre tomado de la leyenda del mapa de QGIS. ⚠️ FDR: empresa.
+      { nombre: 'Kukalaya', svg_id: 'kukalaya', empresa: '—', pais: 'china', hectareas: '5,485.14 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -224,9 +249,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: 'Dentro de Bosawás, no reconocida en la Ley 407', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de altura y bajura'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Natural Pis Pis se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte, fue creada en el año 1991 mediante el decreto 42-91, pese a que el área se ubica dentro de los límites de la Reserva de Biosfera de Bosawas no se reconoció como parte de ella en la ley 407 de 2001. Dentro de ella viven indígenas Mayangnas de un territorio titulado.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresa minera colombiana que cubren el 11,94 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de altura y bajura, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Natural Pis Pis se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte. En 1991 fue declarada área protegida mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Pese a que el área se ubica dentro de los límites de la Reserva de la Biosfera de Bosawas no se reconoció como parte de ella en la Ley 407, Ley que Declara y Define la Reserva de Bosawas de 2001. Dentro de ella viven indígenas Mayangnas de un territorio titulado.',
+    concesion_minera: 'Dentro de la Reserva Natural Pis Pis se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa minera colombiana que cubre el 11.94% de su superficie. La actividad minera en esta área protegida pone en riesgo sus principales ecosistemas de bosque tropical húmedo de altura y bajura. <strong>Entre los riesgos ambientales asociados a la actividad minera están el cambio de uso del suelo y la deforestación</strong>, la contaminación de los suelos y las fuentes hídricas, así como la pérdida de hábitats para la fauna y de la biodiversidad.',
     paises: ['colombia'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'BONANZA H-I', svg_id: 'bonanza-h-i', empresa: '—', pais: 'colombia', hectareas: '523.46 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -244,9 +273,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Límites actualizados por Ley 407 (2001)', biosfera: 'Bosawás · zona núcleo (desde 1997)', ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de altura', 'Bosques nubosos'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Natural Cerro Saslaya se ubica en el noroeste de Nicaragua, entre el departamento de Jinotega y la Región Autónoma de la Costa Caribe Norte, fue creada en el año 1991, pero en el año 2001 se actualizaron los límites mediante la ley 407. El área protegida desde 1997 forma parte de la zona núcleo de la Reserva de Biosfera de Bosawas y dentro de ella se encuentra un territorio Mayangna titulado.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren 0.002% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de altura y bosques nubosos, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Natural Cerro Saslaya se ubica en el noroeste de Nicaragua, entre el departamento de Jinotega y la Región Autónoma de la Costa Caribe Norte. En 1991 fue declarada área protegida, pero en el año 2001 se actualizaron los límites mediante la Ley 407. Desde 1997, esta área protegida forma parte de la zona núcleo de la Reserva de Biosfera de Bosawas. Dentro de ella se encuentra un territorio Mayangna titulado.',
+    concesion_minera: 'Dentro del área protegida se ha otorgado <strong>1 lote de concesiones mineras</strong> a 1 empresa minera de capital chino. Esta cubre el 0.002% de su superficie. La actividad minera en la Reserva Natural Cerro Saslaya pone en riesgos <strong>sus principales ecosistemas de bosques tropicales húmedos de altura y bosques nubosos.</strong> Se espera que los impactos incluyan el cambio de uso del suelo y la deforestación, la contaminación de los suelos y las fuentes hídricas, y la pérdida de hábitats para la fauna y de la biodiversidad.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'El Hormiguero', svg_id: 'el-hormiguero', empresa: '—', pais: 'china', hectareas: '0.98 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -264,9 +297,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosques de pinos'],
     impactos: IMPACTOS_BASE,
-    descripcion: 'La Reserva Natural Yulu se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte, fue creada en el año 1991 mediante el decreto 42-91, dentro de esta área se encuentran indígenas Miskitu de un territorio titulado.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresa minera china que cubren el 66,64% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques de pinos, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad.',
+    descripcion: 'La Reserva Natural Yulu se ubica en el noroeste de Nicaragua, en la Región Autónoma de la Costa Caribe Norte. Fue declarada área protegida en el año 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. En esta área habitan indígenas Miskitu de un territorio titulado.',
+    concesion_minera: 'Dentro de la Reserva Natural Yulu se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa de origen chino y abarca el 66.64% de su superficie. La actividad minera en esta área protegida pone en riesgo sus principales ecosistemas de bosque de pinos. <strong>La actividad minera puede provocar cambios en el uso del suelo y deforestación</strong>, contaminar los suelos y las fuentes hídricas, y ocasionar la pérdida de hábitats para la fauna y de la biodiversidad.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Yulu Awaskira', svg_id: 'yulu-awaskira', empresa: '—', pais: 'china', hectareas: '2,940.76 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -284,9 +321,14 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1990', instrumento: 'Decreto 526', biosfera: null, ramsar: null },
     ecosistemas: ['Bosques de pinos y robles', 'Bosques de nebliselva'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local e internacional'],
-    descripcion: 'La Reserva de Recursos Genéticos Cerro Yucul se ubica en el norte de Nicaragua, en el departamento de Matagalpa, fue creada en el año 1990 mediante el decreto 526. Es la única reserva genética del país, importante por la conservación de dos especies de pino <em>Pinus oocarpa</em> y <em>Pinus tecunumanii</em>. Dicha reserva forma parte de las zonas montañosas de matagalpa con alta producción de café, turismo rural y recursos hídricos.',
-    concesion_minera: 'Dentro del área protegida se han otorgado 2 lotes de concesiones mineras a 1 empresa minera chinas que cubren el 100% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques de pinos y robles y bosques de nebliselva, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local e internacional.',
+    descripcion: 'La Reserva de Recursos Genéticos Cerro Yucul se ubica en el norte de Nicaragua, en el departamento de Matagalpa. Se declaró área protegida en el 1990 mediante el Decreto Ejecutivo 526, sobre la Creación de Reserva Genética Forestal. La reserva forma parte de las zonas montañosas de la ciudad de Matagalpa, donde destacan la producción de café, el turismo rural y los recursos hídricos. Es la única reserva genética del país y tiene especial importancia para la conservación de dos especies de pino: <em>Pinus oocarpa</em> y <em>Pinus tecunumanii</em>.',
+    concesion_minera: 'Dentro del área protegida se otorgaron <strong>2 lotes de concesión minera</strong> a una empresa china, que en conjunto abarcan el <strong>100% de su superficie</strong>. La actividad minera en la Reserva de Recursos Genéticos Cerro Yucul pone en riesgo a sus principales ecosistemas de bosque de pinos y robles y bosques de nebliselva. <strong>Entre los principales impactos están el cambio de uso del suelo y la deforestación</strong>, la pérdida de hábitats para la fauna y de la biodiversidad, la contaminación de los suelos y las fuentes hídricas, así como la disminución del turismo local e internacional.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'La Perla', svg_id: 'la-perla', empresa: '—', pais: 'china', hectareas: '—' },
+      { nombre: 'Santa Emilia', svg_id: 'santa-emilia', empresa: '—', pais: 'china', hectareas: '—' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -304,9 +346,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosques de pinos', 'Bosques de nebliselva'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local e internacional'],
-    descripcion: 'La Reserva Natural Cerro Guabule se ubica en el norte de Nicaragua, en el departamento de Matagalpa, fue creada en el año 1991 mediante el decreto 42-91. Dicha reserva forma parte de las zonas montañosas de Matagalpa con alta producción de café, turismo rural y recursos hídricos.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresa minera china que cubren el 71,14% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques de pinos y bosques de nebliselva, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local e internacional.',
+    descripcion: 'La Reserva Natural Cerro Guabule se ubica en el norte de Nicaragua, en el departamento de Matagalpa y fue declarada área protegida en el año 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos. Dicha reserva forma parte de las zonas montañosas de Matagalpa, caracterizadas por la producción de café, el turismo rural y la disponibilidad de recursos hídricos.',
+    concesion_minera: 'Dentro del área protegida se ha otorgado <strong>1 lote de concesión minera</strong> a una empresa china, que abarca el 71.14% de su superficie. La actividad minera pone en riesgo ecosistemas como los bosques de pino y los bosques de nebliselva. <strong>Los riesgos de impacto incluyen la contaminación de los suelos y las fuentes hídricas</strong>, la pérdida de hábitats para la fauna y de la biodiversidad, el cambio de uso del suelo y la deforestación, así como la disminución del turismo local e internacional.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'La Perla', svg_id: 'la-perla', empresa: '—', pais: 'china', hectareas: '4,558.96 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -315,7 +361,7 @@ const AREAS_PROTEGIDAS = [
     ...COMUNES,
     id: 'ap-13-cerro-frio-la-cumplida',
     numero: '13',
-    nombre: 'Fila Cerro Frío – La Cumplida',
+    nombre: 'Fila Cerro Frío–La Cumplida',
     categoria: 'Reserva Natural',
     seccion: 'macizos',
     ubicacion: 'Matagalpa',
@@ -324,9 +370,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de altura', 'Bosques de nebliselva'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local e internacional'],
-    descripcion: 'La Reserva Natural Fila Cerro Frío - La Cumplida se ubica en el norte de Nicaragua, en el departamento de Matagalpa, fue creada en el año 1991 mediante el decreto 42-91. Dicha reserva forma parte de las zonas montañosas de Matagalpa con alta producción de café, turismo rural y recursos hídricos.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresa minera china que cubren el 52,05 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de altura y bosques de nebliselva, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local e internacional.',
+    descripcion: 'La Reserva Natural Fila Cerro Frío-La Cumplida se ubica en el norte de Nicaragua, en el departamento de Matagalpa. Fue declarado área protegida en el año 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Dicha reserva forma parte de las zonas montañosas de Matagalpa con alta producción de café, turismo rural y recursos hídricos.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a una empresa china, que abarca el 52.05% de su superficie. La actividad minera en la Reserva Natural Fila Cerro Frío-La Cumplida pone en riesgo ecosistemas como los bosques tropicales húmedos de altura y los bosques de nebliselva. <strong>Entre sus posibles impactos están el cambio de uso del suelo y la deforestación, la contaminación de los suelos</strong> y las fuentes hídricas, la pérdida de hábitats para la fauna y de la biodiversidad, así como la disminución del turismo local e internacional.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Santa Emilia', svg_id: 'santa-emilia', empresa: '—', pais: 'china', hectareas: '2,679.02 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -344,9 +394,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosque tropical húmedo de altura', 'Bosques de nebliselva'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local e internacional'],
-    descripcion: 'La Reserva Natural Cerro Apante se ubica en el norte de Nicaragua, en el departamento de Matagalpa, fue creada en el año 1991 mediante el decreto 42-91. Dicha reserva forma parte de las zonas montañosas de Matagalpa con alta producción de café, turismo rural y recursos hídricos.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresa minera china que cubren el 94,73 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques tropical húmedo de altura y bosques de nebliselva, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local e internacional.',
+    descripcion: 'La Reserva Natural Cerro Apante se ubica en el norte de Nicaragua, en el departamento de Matagalpa y fue declarada área protegida en el año 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Al estar ubicada en el entorno montañoso de Matagalpa, la reserva se caracteriza por la producción de café, el desarrollo del turismo rural y la presencia de recursos hídricos.',
+    concesion_minera: 'La Reserva Natural Cerro Apante alberga bosques tropicales húmedos de altura y bosques de nebliselva, ecosistemas que están expuestos a los riesgos de la actividad minera. <strong>Entre los posibles impactos de esta actividad están el cambio de uso del suelo y la deforestación, la contaminación de los suelos</strong> y las fuentes hídricas, la pérdida de hábitats para la fauna y de la biodiversidad, así como la disminución del turismo local e internacional. Dentro del área protegida se ha otorgado <strong>1 lote de concesión minera</strong> a una empresa china, que abarca el 94.73% de su superficie.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Santa Emilia', svg_id: 'santa-emilia', empresa: '—', pais: 'china', hectareas: '1,858.87 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -355,7 +409,7 @@ const AREAS_PROTEGIDAS = [
     ...COMUNES,
     id: 'ap-15-yasika',
     numero: '15',
-    nombre: 'Salto Río Yasika',
+    nombre: 'Salto Río Yasica',
     categoria: 'Reserva Natural',
     seccion: 'macizos',
     ubicacion: 'Matagalpa',
@@ -364,9 +418,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosque riberino', 'Río Yasika'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local e internacional'],
-    descripcion: 'La Reserva Natural Salto Río Yasika se ubica en el norte de Nicaragua, en el departamento de Matagalpa, fue creada en el año 1991 mediante el decreto 42-91. Dicha reserva forma parte de las zonas montañosas de Matagalpa con alta producción de café, turismo rural y recursos hídricos.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren 100 % de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques riberino y el río Yasika, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local e internacional.',
+    descripcion: 'La Reserva Natural Salto Río Yasica está ubicada en el norte de Nicaragua, en el departamento de Matagalpa. Se declaró área protegida en 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Dicha reserva forma parte de las zonas montañosas de Matagalpa con alta producción de café, turismo rural y recursos hídricos.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa minera china, y <strong>cubre el 100% de su superficie</strong>. La actividad minera en la Reserva Natural Salto Río Yasica pone en riesgo sus principales ecosistemas de bosques de ribera y el Río Yasica. <strong>Sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo</strong> y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local e internacional.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Santa Emilia', svg_id: 'santa-emilia', empresa: '—', pais: 'china', hectareas: '410.70 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -375,7 +433,7 @@ const AREAS_PROTEGIDAS = [
     ...COMUNES,
     id: 'ap-16-arenal',
     numero: '16',
-    nombre: 'Cerro Arenal',
+    nombre: 'Cerro El Arenal',
     categoria: 'Reserva Natural',
     seccion: 'macizos',
     ubicacion: 'Matagalpa',
@@ -384,9 +442,13 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosques nubosos', 'Sistemas agroforestales'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local e internacional'],
-    descripcion: 'La Reserva Natural Cerro El Arenal se ubica en el norte de Nicaragua, en el departamento de Matagalpa, fue creada en el año 1991 mediante el decreto 42-91. Dicha reserva forma parte de las zonas montañosas de Matagalpa con alta producción de café, turismo rural y recursos hídricos.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesiones mineras a 1 empresas mineras chinas que cubren 17,11 % de su superficie. Dicha concesión afecta las fincas, Las Brisas, San Luis, San Antonio y Verona; vecinas a la finca Selva Negra, sitio de referencia nacional e internacional. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques nubosos y sistemas agroforestales, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local e internacional.',
+    descripcion: 'La Reserva Natural Cerro El Arenal está ubicada en el departamento de Matagalpa, al norte de Nicaragua. Se declaró área protegida en 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Su entorno montañoso se caracteriza por la producción de café, el turismo rural y la presencia de importantes recursos hídricos.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa minera china que cubre 17.11% de su superficie. La concesión minera afecta las fincas Las Brisas, San Luis, San Antonio y Verona, ubicadas en las cercanías de la finca Selva Negra, un sitio de referencia turística nacional e internacional. <strong>La actividad minera pone en riesgo ecosistemas como los bosques nubosos y los sistemas agroforestales</strong>. Entre sus posibles impactos están el cambio de uso del suelo y la deforestación, la contaminación de los suelos y las fuentes hídricas, la pérdida de hábitats para la fauna y de la biodiversidad, así como las afectaciones al turismo local e internacional.',
     paises: ['china'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Santa Emilia', svg_id: 'santa-emilia', empresa: '—', pais: 'china', hectareas: '242.08 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
@@ -395,7 +457,7 @@ const AREAS_PROTEGIDAS = [
     ...COMUNES,
     id: 'ap-17-quiabuc-las-brisas',
     numero: '17',
-    nombre: 'Cerro Quiabuc – Las Brisas',
+    nombre: 'Cerro Quiabuc–Las Brisas',
     categoria: 'Reserva Natural',
     seccion: 'macizos',
     ubicacion: 'Estelí',
@@ -404,56 +466,39 @@ const AREAS_PROTEGIDAS = [
     ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosques de pino y robles', 'Bosques nubosos'],
     impactos: [...IMPACTOS_BASE, 'Afectaciones al turismo local'],
-    descripcion: 'La Reserva Natural Cerro Quiabuc - Las Brisas se ubica en el norte de Nicaragua, en el departamento de Estelí, fue creada en el año 1991 mediante el decreto 42-91. Esta área protegida alberga los picos gemelos más altos del departamento, el Cerro La Fila y el cerro Las Brisas ambos con 1,603.8 msnm.',
-    concesion_minera: 'Dentro del área protegida se han otorgado 1 lote de concesión minera a 1 empresa británica que cubren el 40,38% de su superficie. La actividad minera en esta área protegida pone en riesgos sus principales ecosistemas de bosques de pino y robles, y bosques nubosos, sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local.',
-    paises: ['reino-unido'],
+    descripcion: 'La Reserva Natural Cerro Quiabuc-Las Brisas se ubica en el norte de Nicaragua, en el departamento de Estelí. Se declaró área protegida en el año 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Esta área protegida alberga los picos gemelos más altos del departamento, el Cerro La Fila y el Cerro Las Brisas ambos con 1,603.8 msnm.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa británica que cubre el 40.38% de su superficie. La actividad minera en la Reserva Natural Cerro Quiabuc-Las Brisas pone en riesgo sus principales ecosistemas de bosques de pino y robles, y bosques nubosos. <strong>Sus principales impactos serían el cambio de uso de suelo</strong> y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local.',
+    paises: ['canada'],
+    concesiones: [
+      // Lotes según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'Achuapa', svg_id: 'achuapa', empresa: '—', pais: 'canada', hectareas: '5,906.42 dentro del área' },
+    ],
     territorios_relacionados: [],
   },
 
-  /* ── 18 ── Cerro Cumaica – Cerro Alegre ─ texto pendiente ─────────────── */
+  /* ── 18 ── Serranías de Yolaina ──────────────────────────────────────── */
   {
     ...COMUNES,
-    id: 'ap-18-cumaica-cerro-alegre',
+    id: 'ap-18-yolaina',
     numero: '18',
-    nombre: 'Cerro Cumaica – Cerro Alegre',
-    categoria: 'Reserva Natural',
-    seccion: 'centro',
-    ubicacion: 'Boaco',
-    pueblos: [],
-    stats: { hectareas_area: '13,463.23', concesiones: 1, hectareas_concesiones: '204.73', porcentaje: '1.52' },
-    ficha: { creacion: '1991', instrumento: 'Decreto 42-91', biosfera: null, ramsar: null },
-    ecosistemas: [],
-    impactos: ['Afecta 9 quebradas y 16 ríos', '213.08 km de red hídrica superficial'],
-    // ⚠️ FDR: descripción incompleta en el documento fuente.
-    descripcion: 'La Reserva Natural Cerro Cumaica - Cerro Alegre se ubica en el centro de Nicaragua, entre el departamento de Boaco, fue creada en el año 1991 mediante el decreto 42-91.',
-    concesion_minera: 'Dentro del área protegida se ha otorgado 1 lote de concesión minera a 1 empresa minera chinas que cubren 1,52 % de su superficie. Dichas concesiones mineras afectan de forma directa 9 quebradas y 16 ríos, para un total de 213.08 kilómetros de longitud de la red hídrica superficial.',
-    paises: ['china'],
-    territorios_relacionados: [],
-  },
-
-  /* ── 19 ── Serranías de Yolaina ──────────────────────────────────────── */
-  {
-    ...COMUNES,
-    id: 'ap-19-yolaina',
-    numero: '19',
     nombre: 'Serranías de Yolaina',
     categoria: 'Reserva Natural',
-    seccion: 'sur',
+    seccion: 'caribe_sur',
     // ⚠️ FDR: el documento dice «Región de la Costa Caribe Sur» (sin «Autónoma»).
     ubicacion: 'Región Autónoma de la Costa Caribe Sur',
     pueblos: [],
-    assets: assetsDe('ap-19-yolaina', 'ap-19-Yolaina'),
+    assets: assetsDe('ap-18-yolaina', 'ap-18-Yolaina'),
     // ⚠️ FDR: el texto dice 26.27 %, pero 4,533.8 / 17,347.1 = 26.14 %. Se deja la cifra del documento.
     stats: { hectareas_area: '17,347.1', concesiones: 1, hectareas_concesiones: '4,533.8', porcentaje: '26.27' },
     ficha: { creacion: '1991', instrumento: 'Decreto Ejecutivo 42-91', biosfera: null, ramsar: null },
     ecosistemas: ['Bosque húmedo tropical', 'Nebliselva'],
     impactos: [...IMPACTOS_BASE, 'Turismo local'],
     descripcion: 'La Reserva Natural Serranías de Yolaina está ubicada en el sureste de Nicaragua, en la Región de la Costa Caribe Sur. Se declaró área protegida en 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Su entorno forma parte de la meseta central montañosa y se caracteriza por la producción turismo rural y la presencia de importantes recursos hídricos.',
-    concesion_minera: 'Dentro del área protegida se otorgó 1 lote de concesión minera a 1 empresa china que cubre el 26.27% de su superficie. La actividad minera en la Reserva Natural Serranías de Yolaina pone en riesgo sus principales ecosistemas de bosques húmedo tropical y nebliselva. Sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local.',
+    concesion_minera: 'Dentro del área protegida se otorgó <strong>1 lote de concesión minera</strong> a 1 empresa china que cubre el 26.27% de su superficie. La actividad minera en la Reserva Natural Serranías de Yolaina pone en riesgo sus principales ecosistemas de bosques húmedo tropical y nebliselva. Sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local.',
     paises: ['china'],
     concesiones: [
-      // ⚠️ FDR: el documento no trae nombre del lote ni empresa.
-      { nombre: 'Lote minero en Yolaina', svg_id: 'lote-yolaina', empresa: '—', pais: 'china', hectareas: '4,533.8 dentro del área' },
+      // Lote según la leyenda del mapa del documento. ⚠️ FDR: empresa.
+      { nombre: 'El Pijibaye', svg_id: 'el-pijibaye', empresa: '—', pais: 'china', hectareas: '4,533.8 dentro del área' },
     ],
     territorios_relacionados: [],
   },

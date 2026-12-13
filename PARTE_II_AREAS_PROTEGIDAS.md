@@ -80,11 +80,11 @@ Sigue el orden del documento de contenido de FDR, agrupado por región:
 
 | Sección | Áreas |
 |---|---|
-| Reserva de Biosfera Río San Juan y Caribe Sur | 01 Indio Maíz · 02 Cerro Silva · 03 Humedales de Bluefields · 04 Río San Juan · **19 Serranías de Yolaina** (se agregó al final para no renumerar) |
+| Reserva de Biosfera Río San Juan y Caribe Sur | 01 Indio Maíz · 02 Cerro Silva · 03 Humedales de Bluefields · 04 Río San Juan |
 | Región de Bosawás | **05 Bosawás** · 06 Bana Cruz · 07 Cola Blanca · 08 Pis Pis · 09 Saslaya |
 | Caribe Norte | 10 Yulu |
-| Macizos del norte: Matagalpa y Estelí | 11 Yucul · 12 Guabule · 13 Cerro Frío–La Cumplida · 14 Apante · 15 Yasika · 16 Arenal · 17 Quiabuc–Las Brisas |
-| Centro | 18 Cumaica–Cerro Alegre |
+| Macizos del norte: Matagalpa y Estelí | 11 Yucul · 12 Guabule · 13 Cerro Frío–La Cumplida · 14 Apante · 15 Salto Río Yasica · 16 Cerro El Arenal · 17 Quiabuc–Las Brisas |
+| Caribe Sur | **18 Serranías de Yolaina** (último, como en el documento) |
 
 ---
 
@@ -227,7 +227,7 @@ línea antigua, que no calza.
 Ricardo dejó las capas exportadas por separado (`mapas-svg/ap-20/`: límite, lote, ríos y
 rayado, cada una en su artboard) y el fondo con logos (`mapas-raster/20/mpas-reservas.png`).
 `scripts/ap/armar-yolaina.py` las junta usando el SVG de Bosawás como plantilla y escribe
-`mapas-svg/ap-19-yolaina/desktop-ap-19-Yolaina.svg`. El calce sobre el fondo se calculó
+`mapas-svg/ap-18-yolaina/desktop-ap-18-Yolaina.svg`. El calce sobre el fondo se calculó
 (lote sobre límite, ríos dentro del límite, límite sobre el relieve del `.ai` y ese relieve
 sobre el PNG). Cambios respecto a Bosawás por el fondo nuevo: título a 25 px y barra más
 corta (para no tapar el logo de Heinrich Böll) y leyenda de países 130 px más abajo (la punta
@@ -237,8 +237,8 @@ este de la reserva cae donde iba). Sin comunidades: se quitó la leyenda «Símb
 instalada). Desde que se edite en Illustrator, ese archivo pasa a ser el original: no volver a
 correr `armar-yolaina.py`, porque lo pisaría. Al guardar, Illustrator renombra clases y quita
 grupos vacíos (`poblado-marcadores`); la página lo tolera. Lo que tiene que conservar su nombre:
-`territorio-borde`, `rios`, `concesiones › china › lote-yolaina › area-main, area-main-hover,
-border-lote-yolaina (trazado, no grupo), area-hover-target`, y los `pais-*`.
+`territorio-borde`, `rios`, `concesiones › china › el-pijibaye › area-main, area-main-hover,
+border-el-pijibaye (trazado, no grupo), area-hover-target`, y los `pais-*`.
 
 ### Lo que aprendimos: la forma económica para el próximo mapa
 
@@ -262,13 +262,50 @@ y de la columna de la leyenda (x > 790 · y 330–760).
 
 ---
 
+## Método QGIS → web (sin Illustrator)
+
+Desde Cola Blanca, los mapas salen directo de la exportación SVG del Print Layout de QGIS
+(la misma hoja A4 de siempre, con ficha, cuadrícula y relieve incrustado). Dos comandos:
+
+```bash
+python3 scripts/ap/qgis-a-web.py ~/Documents/FDR/2026/svgnov22/04-COLABLANCA.svg \
+    --id ap-07-cola-blanca --archivo ap-07-Cola-Blanca --titulo "Cerro Cola Blanca"
+python3 scripts/ap/componer-fondo.py --id ap-07-cola-blanca --archivo ap-07-Cola-Blanca
+```
+
+Después, en `js/ap/data-areas-protegidas.js`: `assets: assetsDe(...)` y `concesiones` con el
+`svg_id` que imprime el primer comando; y la página `areas-protegidas/<id>/index.html`.
+
+**Qué hace `qgis-a-web.py`** (reglas en `scripts/ap/qgis_extract.py`, sin índices fijos):
+- Reconoce por estilo: relieve (tiles de imagen), máscara blanca, límite (negro ≥ 8),
+  ríos (#1f78b4), poblados, cuadrícula (#9e9e9e) y concesiones (cualquier otro color).
+  Descarta solo la ficha, leyenda, cuadrícula, escala, norte, máscara y su borde gris.
+- Nombre de cada lote y país: de la leyenda de QGIS (texto junto al parche y bandera).
+- Encuadra la reserva en 927 × 980 (caja 560 × 700 centrada en 400, 525) para dejar libres
+  el título y la columna de la leyenda; si igual la pisa, baja la leyenda.
+- Recorta las concesiones al límite de la reserva (en QGIS a veces se salen).
+- Ubica el círculo del minimapa con la cuadrícula UTM de QGIS (NAD27 16N) y las hectáreas.
+- Deja `mapas-raster/<id>/relieve-<archivo>.png`: el relieve ya encuadrado, para el fondo.
+
+**Qué hace `componer-fondo.py`:** placa (papel + ilustraciones + logos) × tinte verde según
+la luminosidad del relieve. Placa y tinte salieron de los fondos de Bosawás y Yolaina: el
+Yolaina sintético difiere del real ~9/255 dentro del relieve. `--boll` usa la placa con el
+logo de Heinrich Böll. ⚠️ Las placas (`scripts/ap/fondo/placa-*.png`) son recomposiciones con
+papel sintético al centro: cuando haya una placa limpia exportada del PSD, reemplazarlas.
+
+**Probado en los 17 SVG de `svgnov22`:** todos generan. Avisos: 07 Saslaya tiene un segundo
+mapa de zoom encimado (la concesión casi no se ve: rehacer ese layout en QGIS); 20 Yolaina trae
+una capa de relleno #b7484b que se ignora. Si el diseño del fondo se quiere a mano, se puede
+partir del `relieve-*.png` en Photoshop en vez de usar `componer-fondo.py`.
+
+---
+
 ## Pendientes
 
 **De FDR**
 - Nombre y empresa de cada concesión (solo Bosawás tiene nombre de lote, tomado del SVG).
 - Qué territorios de la Parte I corresponden a cada área (por ahora solo los que nombra el texto: Rama y Kriol, Creole de Bluefields).
 - Texto de presentación de la Parte II (el actual es borrador, marcado en la página).
-- Descripción completa e imagen de Cerro Cumaica – Cerro Alegre.
 - Yolaina: nombre del lote y empresa; el texto dice 26.27 % pero 4,533.8 / 17,347.1 da 26.14 %; «producción turismo rural» (falta una palabra); confirmar el número (los archivos venían como «20»).
 - Correcciones al documento fuente: "suroeste" → sureste (Humedales de Bluefields); concordancias ("1 empresas mineras chinas"); "Bosawas" sin tilde.
 

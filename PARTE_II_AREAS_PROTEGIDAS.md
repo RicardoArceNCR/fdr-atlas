@@ -293,6 +293,21 @@ Yolaina sintético difiere del real ~9/255 dentro del relieve. `--boll` usa la p
 logo de Heinrich Böll. ⚠️ Las placas (`scripts/ap/fondo/placa-*.png`) son recomposiciones con
 papel sintético al centro: cuando haya una placa limpia exportada del PSD, reemplazarlas.
 
+**Título:** el «de la Reserva Natural / Biológica…» sale de `categoria` en data (o `--prefijo`), y
+la letra se achica sola si el nombre no entra antes del logo. `--omitir "LOTE"` deja afuera un lote
+de la leyenda de QGIS que no está en el documento (Quiabuc: `--omitir "ACHUAPA (INECOSA)"`).
+
+**Logos y header (dic 2026):** todos los mapas llevan Heinrich Böll Centroamérica y Fundación del
+Río arriba a la derecha. No están en ningún PSD: `componer-fondo.py` los pone sobre la placa sin
+logos (`scripts/ap/fondo/placa-sin-logos.png`) según `scripts/ap/fondo/logos.json` (archivo, x, y,
+ancho en el lienzo 927 × 980). Para cambiar o sumar un logo: editar esa lista y volver a correr
+`componer-fondo.py` en todos los mapas. El título va a 25 px con barra de 620 px como máximo, para
+dejar libre la franja de logos (x ≥ 640). Bosawás se ajustó a mano igual; Yolaina queda como la
+aprobó la diseñadora.
+
+**Mapas generados así (dic 2026):** 01–04, 06–08, 10–17. A mano: 05 Bosawás y 18 Yolaina. Falta 09
+Saslaya (rehacer su layout en QGIS).
+
 **Probado en los 17 SVG de `svgnov22`:** todos generan. Avisos: 07 Saslaya tiene un segundo
 mapa de zoom encimado (la concesión casi no se ve: rehacer ese layout en QGIS); 20 Yolaina trae
 una capa de relleno #b7484b que se ignora. Si el diseño del fondo se quiere a mano, se puede

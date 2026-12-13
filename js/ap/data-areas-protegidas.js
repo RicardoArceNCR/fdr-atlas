@@ -430,6 +430,33 @@ const AREAS_PROTEGIDAS = [
     paises: ['china'],
     territorios_relacionados: [],
   },
+
+  /* ── 19 ── Serranías de Yolaina ──────────────────────────────────────── */
+  {
+    ...COMUNES,
+    id: 'ap-19-yolaina',
+    numero: '19',
+    nombre: 'Serranías de Yolaina',
+    categoria: 'Reserva Natural',
+    seccion: 'sur',
+    // ⚠️ FDR: el documento dice «Región de la Costa Caribe Sur» (sin «Autónoma»).
+    ubicacion: 'Región Autónoma de la Costa Caribe Sur',
+    pueblos: [],
+    assets: assetsDe('ap-19-yolaina', 'ap-19-Yolaina'),
+    // ⚠️ FDR: el texto dice 26.27 %, pero 4,533.8 / 17,347.1 = 26.14 %. Se deja la cifra del documento.
+    stats: { hectareas_area: '17,347.1', concesiones: 1, hectareas_concesiones: '4,533.8', porcentaje: '26.27' },
+    ficha: { creacion: '1991', instrumento: 'Decreto Ejecutivo 42-91', biosfera: null, ramsar: null },
+    ecosistemas: ['Bosque húmedo tropical', 'Nebliselva'],
+    impactos: [...IMPACTOS_BASE, 'Turismo local'],
+    descripcion: 'La Reserva Natural Serranías de Yolaina está ubicada en el sureste de Nicaragua, en la Región de la Costa Caribe Sur. Se declaró área protegida en 1991 mediante el Decreto Ejecutivo 42-91, sobre la Declaración de Áreas Protegidas en varios Cerros Macizos Montañosos, Volcanes y Lagunas del País. Su entorno forma parte de la meseta central montañosa y se caracteriza por la producción turismo rural y la presencia de importantes recursos hídricos.',
+    concesion_minera: 'Dentro del área protegida se otorgó 1 lote de concesión minera a 1 empresa china que cubre el 26.27% de su superficie. La actividad minera en la Reserva Natural Serranías de Yolaina pone en riesgo sus principales ecosistemas de bosques húmedo tropical y nebliselva. Sus principales impactos serían el cambio de uso de suelo y deforestación, contaminación del suelo y fuentes hídricas, pérdida del hábitat de la fauna y la biodiversidad, y el turismo local.',
+    paises: ['china'],
+    concesiones: [
+      // ⚠️ FDR: el documento no trae nombre del lote ni empresa.
+      { nombre: 'Lote minero en Yolaina', svg_id: 'lote-yolaina', empresa: '—', pais: 'china', hectareas: '4,533.8 dentro del área' },
+    ],
+    territorios_relacionados: [],
+  },
 ];
 
 function getArea(id) {
